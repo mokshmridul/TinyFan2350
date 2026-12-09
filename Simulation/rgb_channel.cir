@@ -1,0 +1,45 @@
+* TinyFan2350 v1.4: one channel of the RGB port: WS2811 output -> 4.7 k to 5 V -> 74HC14 -> 500 ohm -> AO3400A
+* The WS2811 pulls its output low while a channel is on (taken as a 20 ohm switch; it can sink 18.5 mA).
+* 17 pF on that node (WS2811 pin, 74HC14 input, track). 74HC14 at 5 V: switches at 2.7 V rising and 1.6 V falling
+* (typical), 40 ohm output assumed. Load: an LED strip that draws 1 A from 24 V, 1 uH of wire.
+* The WS2811 switches at about 2 kHz, so one step of its 256 is about 2 us. Printed for on-times of 2 us, 4 us
+* and 20 us: how long the strip current is above half (strip_on_us), and the delays of both edges.
+.model AO3400A NMOS (LEVEL=1 VTO=0.9 KP=15.4 RD=6m RS=4m CGSO=580n CGDO=50n CBD=60p IS=1e-12 PB=0.8 MJ=0.4 W=1m L=1m)
+.model WSOUT SW (VT=2.5 VH=0.1 RON=20 ROFF=100Meg)
+.model HC14_HIGH SW (VT=2.85 VH=0.55 RON=40 ROFF=100Meg)
+.model HC14_LOW SW (VT=2.15 VH=0.55 RON=40 ROFF=100Meg)
+V5 v5 0 5
+V24 v24 0 24
+VCMD cmd 0 PWL(0 0 10u 0 10.01u 5 12u 5 12.01u 0 40u 0 40.01u 5 44u 5 44.01u 0 80u 0 80.01u 5 100u 5 100.01u 0)
+SWS out 0 cmd 0 WSOUT
+R33 v5 out 4.7k
+COUT out 0 17p
+* Schmitt inverter: output high once the input is below 1.6 V, low once it is above 2.7 V
+SHI v5 inv v5 out HC14_HIGH OFF
+SLO inv 0 out 0 HC14_LOW ON
+CINV inv 0 5p
+R39 inv gate 500
+M1 drain gate 0 0 AO3400A
+LSTRIP strip drain 1u
+RSTRIP v24 strip 24
+.control
+tran 5n 130u 0 5n
+let strip_a = (v(v24) - v(strip)) / 24
+meas tran on1 when strip_a=0.5 rise=1
+meas tran off1 when strip_a=0.5 fall=1
+meas tran on2 when strip_a=0.5 rise=2
+meas tran off2 when strip_a=0.5 fall=2
+meas tran on3 when strip_a=0.5 rise=3
+meas tran off3 when strip_a=0.5 fall=3
+let strip_on_us_for_2us = (off1 - on1) * 1e6
+let strip_on_us_for_4us = (off2 - on2) * 1e6
+let strip_on_us_for_20us = (off3 - on3) * 1e6
+let turn_on_delay_us = (on3 - 80.01u) * 1e6
+let turn_off_delay_us = (off3 - 100.01u) * 1e6
+meas tran node_low find v(out) at=95u
+meas tran gate_high find v(gate) at=99u
+meas tran drain_on find v(drain) at=99u
+meas tran drain_peak max v(drain) from=100u to=130u
+print strip_on_us_for_2us strip_on_us_for_4us strip_on_us_for_20us turn_on_delay_us turn_off_delay_us node_low gate_high drain_on drain_peak
+.endc
+.end

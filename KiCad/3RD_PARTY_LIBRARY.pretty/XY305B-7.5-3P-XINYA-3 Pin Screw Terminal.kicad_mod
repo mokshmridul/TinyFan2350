@@ -1,0 +1,117 @@
+(footprint "XY305B-7.5-3P-XINYA-3 Pin Screw Terminal"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 4.9 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "6feeb186-364c-45fd-bfff-6d3cb54c8239")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "XY305B-7.5-3P-XINYA-3 Pin Screw Terminal"
+		(at 0 6.4 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "a3cd51fb-60d1-4195-a983-5a4fba530697")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "32746c59-5ff9-47f9-81f7-882d3ec51677")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "eb295611-537d-4bf0-ad57-57282b0d6198")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -11.25 -5.1)
+		(end 11.25 3.9)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "10d7fc13-8d09-4fdd-a16c-c122037aa76c")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 7.9 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "7802946b-c50c-49f2-a69c-7fc0d546977e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at -7.5 0)
+		(size 2.8 2.8)
+		(drill 1.4)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "8385cb6d-cc2b-4b12-a0cd-9fbae3f6c9ca")
+	)
+	(pad "2" thru_hole circle
+		(at 0 0)
+		(size 2.8 2.8)
+		(drill 1.4)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "6e7f1520-1e9c-4fa9-acce-00be984690fd")
+	)
+	(pad "3" thru_hole circle
+		(at 7.5 0)
+		(size 2.8 2.8)
+		(drill 1.4)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ffd99d07-67ea-4804-a03e-787961df1d41")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/3RD_PARTY_LIBRARY.3dshapes/DG360-7.5-03P-12-00AH.STEP"
+		(offset
+			(xyz -11.25 5 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -90 -0 -0)
+		)
+	)
+)

@@ -1,4 +1,9 @@
 (fp_lib_table
-  (version 7)
-  (lib (name "TinyFan2350")(type "KiCad")(uri "${KIPRJMOD}/TinyFan2350.pretty")(options "")(descr "Project footprints"))
+	(version 7)
+	(lib (name "Samacsys") (type "KiCad") (uri "${KICAD_3RD_PARTY}/Samacsys.pretty") (options "") (descr ""))
+	(lib (name "Snapeda") (type "KiCad") (uri "${KICAD_3RD_PARTY}/Snapeda.pretty") (options "") (descr ""))
+	(lib (name "UltraLibrarian") (type "KiCad") (uri "${KICAD_3RD_PARTY}/UltraLibrarian.pretty") (options "") (descr ""))
+	(lib (name "EasyEDA") (type "KiCad") (uri "${KICAD_3RD_PARTY}/EasyEDA.pretty") (options "") (descr ""))
+	(lib (name "3RD_PARTY_LIBRARY") (type "KiCad") (uri "${KIPRJMOD}/3RD_PARTY_LIBRARY.pretty") (options "") (descr ""))
+	(lib (name "Library") (type "KiCad") (uri "${KIPRJMOD}/Custom Footprints/Library.pretty") (options "") (descr ""))
 )

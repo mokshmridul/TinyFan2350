@@ -1,9 +1,10 @@
 """Draw the documentation pictures of the TinyFan2350 (pinout, jumpers, wiring, flashing).
 
 Run after a board change:
-    1. <KiCad python>  dump_layout.py          (reads ../KiCad/TinyFan2350.kicad_pcb, writes layout.json)
+    1. <KiCad python>  dump_layout.py          (reads the board in ../KiCad, writes layout.json)
     2. python          make_illustrations.py   (needs matplotlib; writes the PNG files into ../Images)
 """
+import math
 from pathlib import Path
 
 import tinyfan_art as art
@@ -11,122 +12,139 @@ from tinyfan_art import BLUE, GREEN, INK, NOTE, RED, YELLOW, WIRE_BLACK
 
 IMAGES = Path(__file__).resolve().parent.parent / "Images"
 
-FAN_PORTS = ["J3", "J4", "J5", "J6", "J7"]
-LED_PORTS = ["J8", "J9"]
-THERMISTOR_PORTS = ["J10", "J11", "J12", "J13"]
+# GPIO of every port, as the schematic wires the RP2350-Zero
+FAN_GPIO = [("GP0", "GP1"), ("GP2", "GP3"), ("GP4", "GP5"), ("GP6", "GP7"), ("GP9", "GP8")]     # PWM, TACH
+THERMISTOR_GPIO = ["GP29", "GP28", "GP27", "GP26"]
+LED_NAMES = [("ARGB1", "GP13"), ("ARGB2", "GP12")]
+RGB_GPIO = "GP10"
+CELL = 2.54
 
 
 def title(axes, width, content):
     art.label(axes, width / 2, 62, content, size=46, ha="center")
 
 
+def body_centre(reference):
+    left, top, right, bottom = art.FOOTPRINTS[reference]["fab"]
+    return (left + right) / 2, (top + bottom) / 2
+
+
 # ---------------------------------------------------------------------------------------------
 # Pinout
 # ---------------------------------------------------------------------------------------------
 def make_pinout():
-    width, height = 2000, 1400
+    width, height = 2000, 1560
     figure, axes = art.new_sheet(width, height)
-    title(axes, width, "TinyFan2350 Pinout")
+    title(axes, width, "TinyFan2350 v1.4 Pinout")
 
-    frame = art.Frame(450, 330, 11)
+    frame = art.Frame(500, 330, 12)
     art.draw_board(axes, frame)
+    board_left, board_top = frame.p(0, 0)
+    board_right, board_bottom = frame.p(art.BOARD_LENGTH, art.BOARD_WIDTH)
 
-    # Fan ports along the top edge
-    for index, reference in enumerate(FAN_PORTS):
+    # Power inputs and USB along the top edge
+    inputs = [
+        (art.POWER_5V, "5V in", "", [(2, "+5V"), (1, "GND")]),
+        (art.POWER_VIN, "VIN in", "12V or 24V", [(2, "GND"), (1, "VIN +")]),
+    ]
+    for reference, heading, volts, screws in inputs:
         left, top, right, _ = art.FOOTPRINTS[reference]["fab"]
-        centre_x, top_y = frame.p((left + right) / 2, top)
-        art.label(axes, centre_x, 222, "FAN%d" % (index + 1), size=27, ha="center")
-        art.label(axes, centre_x, 257, "PWM  GP%d" % (2 * index), size=15, ha="center")
-        art.label(axes, centre_x, 281, "TACH  GP%d" % (2 * index + 1), size=15, ha="center")
-        art.leader(axes, [(centre_x, top_y + 14), (centre_x, 297)])
+        centre_x = frame.p((left + right) / 2, 0)[0]
+        art.label(axes, centre_x, 150, heading, size=24, ha="center")
+        art.label(axes, centre_x, 180, volts, size=15, ha="center", colour=NOTE)
+        for number, name in screws:
+            pad_x, pad_y = frame.p(*art.pad_position(reference, number))
+            art.leader(axes, [(pad_x, pad_y - 34), (pad_x, 240)], dot=False)
+            art.label(axes, pad_x, 222, name, size=19, ha="center")
+    module = art.FOOTPRINTS[art.MODULE_REFERENCE]
+    module_left, module_top, module_right, module_bottom = art.module_box(module)
+    usb_x = frame.p((module_left + module_right) / 2, 0)[0]
+    art.label(axes, usb_x, 124, "Waveshare RP2350-Zero", size=20, ha="center")
+    art.label(axes, usb_x, 152, "in a socket", size=15, ha="center", colour=NOTE)
+    art.label(axes, usb_x, 214, "USB-C", size=20, ha="center")
+    art.label(axes, usb_x, 240, "power and data", size=14, ha="center", colour=NOTE)
+    art.leader(axes, [(usb_x, frame.p(0, module_top + 1.4)[1]), (usb_x, 256)])
+
+    # Thermistor ports on the left edge
+    for index, reference in enumerate(art.THERMISTOR_PORTS):
+        left, top, _, bottom = art.FOOTPRINTS[reference]["fab"]
+        edge_x, centre_y = frame.p(left, (top + bottom) / 2)
+        art.leader(axes, [(edge_x + 12, centre_y - 14), (330, centre_y - 14)])
+        art.label(axes, 318, centre_y - 30, "TH%d" % (index + 1), size=27, ha="right")
+        art.label(axes, 318, centre_y + 3, THERMISTOR_GPIO[index], size=15, ha="right")
+    art.label(axes, 318, 404, "TH pins:  1 (inner) = signal", size=15, ha="right", colour=NOTE)
+    art.label(axes, 318, 430, "2 (outer) = GND", size=15, ha="right", colour=NOTE)
+    art.label(axes, 318, 456, "4.7k pull-up to 3.3V", size=15, ha="right", colour=NOTE)
+
+    # ARGB1 on the left, ARGB2 and RGB along the bottom
+    left, top, right, bottom = art.FOOTPRINTS["J22"]["fab"]
+    edge_x, centre_y = frame.p(left, (top + bottom) / 2)
+    art.leader(axes, [(edge_x + 16, centre_y + 30), (330, centre_y + 30)])
+    art.label(axes, 318, centre_y + 14, "ARGB1", size=27, ha="right")
+    art.label(axes, 318, centre_y + 47, LED_NAMES[0][1], size=15, ha="right")
+    art.label(axes, 318, centre_y + 73, "1 V+   2 DATA   3 GND", size=15, ha="right")
+    below = [
+        ("J23", "ARGB2", "1 V+   2 DATA   3 GND      %s" % LED_NAMES[1][1], 640),
+        (art.RGB_PORT, "RGB", "1 V+   2 B   3 G   4 R      %s" % RGB_GPIO, 1020),
+    ]
+    for reference, name, pins, label_x in below:
+        left, top, right, bottom = art.FOOTPRINTS[reference]["fab"]
+        start_x, start_y = frame.p((left + right) / 2, bottom - 0.9)
+        art.leader(axes, [(start_x, start_y), (start_x, 1262), (label_x, 1296)])
+        art.label(axes, label_x, 1322, name, size=27, ha="center")
+        art.label(axes, label_x, 1355, pins, size=15, ha="center")
+    art.label(axes, 1020, 1383, "plain 4-wire RGB strip, driven by a WS2811 on the board", size=14, ha="center", colour=NOTE)
+
+    # Fan ports on the right edge
+    for index, reference in enumerate(art.FAN_PORTS):
+        silk = next(item for item in art.LAYOUT["silk"] if item["text"] == "FAN%d" % (index + 1))
+        start_x, start_y = frame.p(silk["centre"][0] + 2.2, silk["centre"][1])
+        art.leader(axes, [(start_x, start_y), (1500, start_y)], dot=False)
+        art.label(axes, 1512, start_y - 15, "FAN%d" % (index + 1), size=27)
+        art.label(axes, 1512, start_y + 18, "PWM  %s     TACH  %s" % FAN_GPIO[index], size=15)
 
     # Fan port detail, top right
-    detail = art.frame_for("J7", 1670, 128, 15)
-    art.draw_jst(axes, detail, art.FOOTPRINTS["J7"])
-    art.label(axes, 1714, 100, "Fan port", size=22, ha="center")
-    for number, name in [(1, "GND"), (2, "V+"), (3, "TACH"), (4, "PWM")]:
-        pad_x, pad_y = detail.p(*art.pad_position("J7", number))
-        art.leader(axes, [(pad_x, pad_y), (1780, pad_y)], dot=False)
-        art.label(axes, 1788, pad_y, "%d  %s" % (number, name), size=17)
-    fan5_left, fan5_top, fan5_right, fan5_bottom = art.FOOTPRINTS["J7"]["fab"]
-    art.leader(axes, [frame.p(fan5_right, fan5_top + 3.0), (1670, 200)])
-    art.label(axes, 1670, 345, "V+ = VIN or 5V (VOLT jumper)", size=14, colour=NOTE)
+    detail = art.frame_for("J5", 1500, 142, 22)
+    art.draw_jst(axes, detail, art.FOOTPRINTS["J5"])
+    art.label(axes, 1636, 114, "Fan port", size=22, ha="center")
+    for number, name in [(4, "PWM"), (3, "TACH"), (2, "GND"), (1, "V+")]:
+        pad_x, pad_y = detail.p(*art.pad_position("J5", number))
+        art.leader(axes, [(pad_x, pad_y), (pad_x, 284)], dot=False)
+        art.label(axes, pad_x, 302, str(number), size=17, ha="center")
+        art.label(axes, pad_x, 326, name, size=14, ha="center")
+    art.label(axes, 1800, 190, "V+ = VIN or 5V", size=14, colour=NOTE)
+    art.label(axes, 1800, 214, "(VOLT jumper)", size=14, colour=NOTE)
+    art.label(axes, 1500, 362, "Pin 1 is V+, not GND as on v1.3", size=15, colour=RED)
 
-    # LED ports on the right edge
-    for index, reference in enumerate(LED_PORTS):
-        left, top, right, bottom = art.FOOTPRINTS[reference]["fab"]
-        edge_x, centre_y = frame.p(right, (top + bottom) / 2)
-        art.leader(axes, [(edge_x - 10, centre_y), (1585, centre_y)])
-        art.label(axes, 1595, centre_y - 17, "LED%d" % (index + 1), size=27)
-        art.label(axes, 1595, centre_y + 17, "1 GND   2 V+   3 DATA  GP%d" % (10 + index), size=15)
-
-    # Thermistor ports along the bottom edge
-    for index, reference in enumerate(THERMISTOR_PORTS):
-        left, _, right, bottom = art.FOOTPRINTS[reference]["fab"]
-        centre_x, bottom_y = frame.p((left + right) / 2, bottom)
-        art.leader(axes, [(centre_x, bottom_y - 12), (centre_x, 1068)])
-        art.label(axes, centre_x, 1090, "TH%d" % (index + 1), size=27, ha="center")
-        art.label(axes, centre_x, 1123, "GP%d" % (26 + index), size=15, ha="center")
-    art.label(
-        axes, frame.p(55.75, 0)[0], 1162, "TH pins:  1 = signal,  2 = GND   (4.7k pull-up to 3.3V on the board)",
-        size=15, ha="center", colour=NOTE,
-    )
-
-    # EXP header detail, top left
-    cell = 2.54
-    exp = art.Frame(86, 218, 20)
-    exp_names = ["GND", "3V3", "GP12", "GP13", "GP14", "GP15"]
-    for index, name in enumerate(exp_names):
-        art.draw_header_cell(axes, exp, (index * cell, 0))
-        art.label(axes, exp.p(index * cell, 0)[0], 262, name, size=15, ha="center")
-    art.label(axes, 61, 172, "EXP header", size=22)
-    art.label(axes, 61, 262, "1", size=13, ha="right", colour=NOTE)
-    exp_left, exp_top, exp_right, _ = art.FOOTPRINTS["J14"]["fab"]
-    exp_x, exp_y = frame.p((exp_left + exp_right) / 2, exp_top + 0.6)
-    art.leader(axes, [(exp_x, exp_y), (exp_x, 296), (372, 232)])
-
-    # MCU module and USB
-    module_left, module_top, _, module_bottom = art.FOOTPRINTS["U1"]["fab"]
-    art.label(axes, 40, 432, "Waveshare RP2350-Zero", size=20)
-    art.label(axes, 40, 460, "(plugged into a socket)", size=15, colour=NOTE)
-    art.leader(axes, [frame.p(module_left + 3.4, module_top + 1.6), (330, 446)])
-    art.label(axes, 330, 520, "USB-C", size=20, ha="right")
-    art.label(axes, 330, 548, "power and data", size=14, ha="right", colour=NOTE)
-    art.leader(axes, [frame.p(module_left + 0.9, (module_top + module_bottom) / 2 + 2.2), (340, 520)])
-
-    # Power input detail, left
-    power = art.frame_for("J1", 232, 650, 21)
-    for reference in ("J1", "J2"):
-        art.draw_terminal(axes, power, art.FOOTPRINTS[reference])
-    art.label(axes, 336, 622, "Power in", size=22, ha="center")
-    power_names = [("J1", 1, "GND (-)"), ("J1", 2, "VIN 12-24V (+)"), ("J2", 1, "GND (-)"), ("J2", 2, "5V (+)")]
-    for reference, number, name in power_names:
-        _, pad_y = power.p(*art.pad_position(reference, number))
-        art.leader(axes, [(232, pad_y), (215, pad_y)], dot=False)
-        art.label(axes, 207, pad_y, name, size=18, ha="right")
-    j1 = art.FOOTPRINTS["J1"]["fab"]
-    j2 = art.FOOTPRINTS["J2"]["fab"]
-    art.leader(axes, [power.p(j1[2], j1[1]), frame.p(j1[0], j1[1])], dot=False)
-    art.leader(axes, [power.p(j2[2], j2[3]), frame.p(j2[0], j2[3])], dot=False)
-    art.label(axes, 40, 1215, "+ is the lower screw of each terminal", size=16, colour=NOTE)
-    art.label(axes, 40, 1245, "F1 / F2: mini blade fuses, 5A max", size=16, colour=NOTE)
-    art.label(axes, 40, 1275, "The RP2350-Zero is powered by its USB-C cable only", size=16, colour=NOTE)
+    # Notes, bottom left
+    notes = [
+        "F1 (VIN) and F2 (5V): soldered 1206 fuses, 5A in the parts list",
+        "The RP2350-Zero is powered by its USB-C cable only",
+        "The 5V input also feeds the fan and LED drivers:",
+        "without it no port can be switched",
+        "GP11, GP14 and GP15 are not connected",
+    ]
+    for index, content in enumerate(notes):
+        art.label(axes, 40, 1404 + index * 28, content, size=16, colour=NOTE)
 
     # Jumper legend, bottom right
-    art.label(axes, 1500, 1090, "Jumpers", size=24)
-    art.label(axes, 1500, 1372, "per fan: MODE + VOLT      per LED port: VOLT", size=14, colour=NOTE)
-    legend = [
-        (1135, BLUE, "MODE", "upper = 4P :  4-pin PWM fan", "lower = 2/3 :  2-pin or 3-pin fan"),
-        (1262, RED, "VOLT", "upper = VIN :  12V / 24V input", "lower = 5V :  5V input"),
-    ]
-    for top_y, colour, name, upper_text, lower_text in legend:
-        jumper = art.Frame(1528, top_y, 15)
-        for row in range(3):
-            art.draw_header_cell(axes, jumper, (0, row * cell))
-        art.draw_jumper_cap(axes, jumper, (0, 0), (0, cell), colour)
-        art.label(axes, 1570, top_y - 2, name, size=19)
-        art.label(axes, 1570, top_y + 34, upper_text, size=15)
-        art.label(axes, 1570, top_y + 64, lower_text, size=15)
+    art.label(axes, 1440, 1262, "Jumpers", size=24)
+    mode = art.Frame(1468, 1326, 15)
+    for column in range(3):
+        art.draw_header_cell(axes, mode, (column * CELL, 0))
+    art.draw_jumper_cap(axes, mode, (CELL, 0), (2 * CELL, 0), BLUE)
+    art.label(axes, 1600, 1300, "MODE  (under each fan port)", size=17)
+    art.label(axes, 1600, 1328, "right pair = 4P :  4-pin PWM fan", size=15)
+    art.label(axes, 1600, 1354, "left pair = 2P :  2- or 3-pin fan", size=15)
+    volt = art.Frame(1506, 1410, 15)
+    for row in range(3):
+        art.draw_header_cell(axes, volt, (0, row * CELL))
+    art.draw_jumper_cap(axes, volt, (0, 0), (0, CELL), RED)
+    art.label(axes, 1600, 1410, "VOLT  (right of each fan port)", size=17)
+    art.label(axes, 1600, 1438, "upper pair = VIN  (printed +24V)", size=15)
+    art.label(axes, 1600, 1464, "lower pair = 5V", size=15)
+    art.label(axes, 1600, 1504, "LED ports: one VOLT jumper each,", size=14, colour=NOTE)
+    art.label(axes, 1600, 1528, "printed  +5V  V  +24V", size=14, colour=NOTE)
 
     art.save_sheet(figure, IMAGES / "TinyFan2350_Pinout.png")
 
@@ -134,79 +152,117 @@ def make_pinout():
 # ---------------------------------------------------------------------------------------------
 # Jumpers
 # ---------------------------------------------------------------------------------------------
-def option_card(axes, x, y, colour, upper, print_upper, print_lower, heading, lines):
-    """One jumper position: a 3-pin header on a piece of board, plus its meaning."""
-    card_width, card_height = 690, 372
+def option_card(axes, x, y, colour, horizontal, capped, prints, heading, lines):
+    """One jumper position: a 3-pin header on a piece of board, plus its meaning.
+
+    capped = which two of the three pins carry the cap (0 = first two, 1 = last two);
+    prints = the board's print at the two ends of the header.
+    """
+    card_width, card_height = 690, 330
     art.rect(axes, x, y, card_width, card_height, "#fafafa", radius=14, line=1.4, edge="#9a9a9a", z=1)
-    art.rect(axes, x + 28, y + 22, 190, 328, art.BOARD, radius=10, line=1.8, z=2)
-    header = art.Frame(x + 123, y + 110, 30)
-    cell = 2.54
-    for row in range(3):
-        art.draw_header_cell(axes, header, (0, row * cell))
-    first, second = ((0, 0), (0, cell)) if upper else ((0, cell), (0, 2 * cell))
-    art.draw_jumper_cap(axes, header, first, second, colour)
-    art.label(axes, x + 123, y + 47, print_upper, size=20, ha="center", colour=art.BOARD_PRINT)
-    art.label(axes, x + 123, y + 326, print_lower, size=20, ha="center", colour=art.BOARD_PRINT)
-    art.label(axes, x + 250, y + 66, heading, size=25)
+    art.rect(axes, x + 22, y + 22, 204, 286, art.BOARD, radius=10, line=1.8, z=2)
+    scale = 27
+    if horizontal:
+        scale = 23
+        header = art.Frame(x + 124 - scale * CELL, y + 150, scale)
+        cells = [(index * CELL, 0) for index in range(3)]
+        art.label(axes, x + 66, y + 222, prints[0], size=19, ha="center", colour=art.BOARD_PRINT)
+        art.label(axes, x + 182, y + 222, prints[1], size=19, ha="center", colour=art.BOARD_PRINT)
+    else:
+        header = art.Frame(x + 124, y + 165 - scale * CELL, scale)
+        cells = [(0, index * CELL) for index in range(3)]
+        art.label(axes, x + 124, y + 52, prints[0], size=19, ha="center", colour=art.BOARD_PRINT)
+        art.label(axes, x + 124, y + 280, prints[1], size=19, ha="center", colour=art.BOARD_PRINT)
+    for cell in cells:
+        art.draw_header_cell(axes, header, cell)
+    art.draw_jumper_cap(axes, header, cells[capped], cells[capped + 1], colour)
+    art.label(axes, x + 250, y + 62, heading, size=25)
     for index, content in enumerate(lines):
-        is_code = content.startswith("  ")
-        if is_code:
-            art.code_text(axes, x + 262, y + 126 + index * 38, content.strip(), size=18, colour=INK)
+        if content.startswith("  "):
+            art.code_text(axes, x + 262, y + 116 + index * 36, content.strip(), size=18, colour=INK)
         else:
-            art.label(axes, x + 250, y + 126 + index * 38, content, size=17)
+            art.label(axes, x + 250, y + 116 + index * 36, content, size=17)
 
 
 def make_jumpers():
-    width, height = 2000, 1200
+    width, height = 2000, 1330
     figure, axes = art.new_sheet(width, height)
-    title(axes, width, "TinyFan2350 Jumpers")
+    title(axes, width, "TinyFan2350 v1.4 Jumpers")
 
     # One fan channel, enlarged
-    region = (29.6, 0.6, 42.4, 29.0)
-    channel = art.Frame(110 - 26 * region[0], 150 - 26 * region[1], 26)
-    art.draw_board_piece(axes, channel, region, ["J3", "JP6", "JP1"])
-    art.draw_jumper_cap(axes, channel, *art.jumper_pads("JP6", upper=True), colour=BLUE)
-    art.draw_jumper_cap(axes, channel, *art.jumper_pads("JP1", upper=True), colour=RED)
-    art.label(axes, 276, 122, "One fan channel (FAN1)", size=20, ha="center")
-    mode_x, mode_y = channel.p(*art.pad_position("JP6", 3))
-    volt_x, volt_y = channel.p(*art.pad_position("JP1", 3))
-    art.leader(axes, [(mode_x, mode_y + 62), (170, 962)], dot=False)
-    art.leader(axes, [(volt_x, volt_y + 62), (385, 962)], dot=False)
-    art.label(axes, 170, 988, "MODE jumper", size=21, ha="center")
-    art.label(axes, 170, 1018, "(left, blue)", size=15, ha="center", colour=NOTE)
-    art.label(axes, 385, 988, "VOLT jumper", size=21, ha="center")
-    art.label(axes, 385, 1018, "(right, red)", size=15, ha="center", colour=NOTE)
+    region = (53.6, 8.4, 77.6, 23.4)
+    scale = 21
+    channel = art.Frame(40 - scale * region[0], 180 - scale * region[1], scale)
+    art.draw_board_piece(axes, channel, region, ["J5", "J6", "J7"])
+    art.draw_jumper_cap(axes, channel, *art.jumper_pads("J6", 1, 2), colour=BLUE)
+    art.draw_jumper_cap(axes, channel, *art.jumper_pads("J7", 2, 3), colour=RED)
+    art.label(axes, 292, 150, "One fan channel (FAN1)", size=20, ha="center")
+    mode_x, mode_y = channel.p(*art.pad_position("J6", 2))
+    volt_x, volt_y = channel.p(*art.pad_position("J7", 2))
+    art.leader(axes, [(mode_x, mode_y + 52), (mode_x - 30, 566)], dot=False)
+    art.leader(axes, [(volt_x, volt_y + 110), (volt_x, 566)], dot=False)
+    art.label(axes, mode_x - 30, 592, "MODE jumper", size=21, ha="center")
+    art.label(axes, mode_x - 30, 622, "(under the port, blue)", size=15, ha="center", colour=NOTE)
+    art.label(axes, volt_x, 592, "VOLT jumper", size=21, ha="center")
+    art.label(axes, volt_x, 622, "(beside it, red)", size=15, ha="center", colour=NOTE)
 
-    # The four positions
-    art.label(axes, 570, 124, "MODE jumper  -  what kind of fan", size=22)
-    art.label(axes, 1280, 124, "VOLT jumper  -  which supply", size=22)
+    # LED ports: where their jumpers are
+    art.label(axes, 40, 700, "LED ports: one VOLT jumper each", size=20)
+    led_region = (2.4, 45.6, 44.0, 66.6)
+    led_scale = 12.6
+    leds = art.Frame(40 - led_scale * led_region[0], 728 - led_scale * led_region[1], led_scale)
+    art.draw_board_piece(axes, leds, led_region, ["J21", "J22", "J23", "J24", art.RGB_PORT, art.RGB_VOLT_JUMPER], skip=("V", "D", "G", "B", "R"))
+    for reference in art.LED_VOLT_JUMPERS + [art.RGB_VOLT_JUMPER]:
+        art.draw_jumper_cap(axes, leds, *art.jumper_pads(reference, 1, 2), colour=RED)
+    led_notes = [
+        "The cap sits on the middle pin and on the",
+        "pin printed +5V or +24V.",
+        "+5V is at the top of the ARGB1 jumper and",
+        "at the bottom of the fan jumpers:",
+        "read the print, not the position.",
+    ]
+    for index, content in enumerate(led_notes):
+        art.label(axes, 40, 1030 + index * 30, content, size=16)
+
+    # The four positions of a fan channel
+    art.label(axes, 600, 150, "MODE jumper  -  what kind of fan", size=22)
+    art.label(axes, 1306, 150, "VOLT jumper  -  which supply", size=22)
     option_card(
-        axes, 560, 150, BLUE, True, "4P", "2/3", "4P  =  4-pin PWM fan",
-        ["Fan GND is always connected,", "the MOSFET pulls the PWM wire.", "In Klipper:",
+        axes, 590, 176, BLUE, True, 1, ("2P", "4P"), "4P  =  4-pin PWM fan",
+        ["The fan's minus is always connected,", "the MOSFET pulls the PWM wire.", "In Klipper:",
          "  pin: !tinyfan:FAN1_PWM", "  cycle_time: 0.00004"],
     )
     option_card(
-        axes, 560, 545, BLUE, False, "4P", "2/3", "2/3  =  2- or 3-pin fan",
-        ["The MOSFET switches the fan GND.", "", "In Klipper:",
+        axes, 590, 526, BLUE, True, 0, ("2P", "4P"), "2P  =  2- or 3-pin fan",
+        ["The MOSFET switches the fan's minus.", "Leave the tach wire out of the plug!", "In Klipper:",
          "  pin: tinyfan:FAN1_PWM", "  cycle_time: 0.01"],
     )
     option_card(
-        axes, 1270, 150, RED, True, "VIN", "5V", "VIN  =  12V or 24V",
-        ["The port is fed from the VIN input,", "so it gets whatever you connect", "there: 12V or 24V.", "",
-         "12V / 24V fans, 12V LED strips"],
+        axes, 1296, 176, RED, False, 0, ("+24V", "+5V"), "VIN  =  12V or 24V",
+        ["The port is fed from the VIN input,", "so it gets whatever you connect", "there: 12V or 24V. The board", "prints it as +24V.",
+         "12V / 24V fans and LED strips"],
     )
     option_card(
-        axes, 1270, 545, RED, False, "VIN", "5V", "5V  =  5V input",
+        axes, 1296, 526, RED, False, 1, ("+24V", "+5V"), "5V  =  5V input",
         ["The port is fed from the 5V input.", "", "", "",
          "5V fans, WS2812B / SK6812 strips"],
     )
 
     # Warnings
-    art.rect(axes, 560, 945, 1400, 215, "#fff4f2", radius=14, line=1.8, edge=RED, z=1)
-    art.label(axes, 590, 987, "Set every jumper BEFORE power-on!", size=27, colour=RED)
-    art.label(axes, 590, 1034, "A 5V fan or a 5V LED strip on VIN (12V / 24V) will be destroyed  -  check twice.", size=18)
-    art.label(axes, 590, 1074, "No MODE jumper = the fan never runs.     No VOLT jumper = the port has no power.", size=18)
-    art.label(axes, 590, 1114, "A 2- or 3-pin fan set to 4P runs at full speed whenever its supply is on.     LED ports only have a VOLT jumper.", size=18)
+    art.rect(axes, 590, 890, 1396, 400, "#fff4f2", radius=14, line=1.8, edge=RED, z=1)
+    art.label(axes, 620, 934, "Set every jumper BEFORE power-on!", size=27, colour=RED)
+    warnings = [
+        "A 5V fan or a 5V LED strip on VIN (12V / 24V) will be destroyed  -  check twice.",
+        "No MODE jumper = the fan never runs.     No VOLT jumper = the port has no power.",
+        "A 2- or 3-pin fan set to 4P runs at full speed whenever its supply is on.",
+        "2P with the tach wire connected puts the fan voltage on the RP2350: on 12V or 24V that can destroy it.",
+        "A 3-pin fan: on 4P its RPM can be read, but it always runs at full speed. On 2P its speed can be set,",
+        "but its tach wire has to stay out of the plug.",
+        "Nothing can be switched without the 5V input: it feeds the drivers of the fan and LED outputs.",
+        "+24V on the board means VIN: the port gets 12V if that is what you feed into VIN.",
+    ]
+    for index, content in enumerate(warnings):
+        art.label(axes, 620, 984 + index * 38, content, size=17.5)
 
     art.save_sheet(figure, IMAGES / "TinyFan2350_Jumpers.png")
 
@@ -217,8 +273,6 @@ def make_jumpers():
 def fan_icon(axes, x, y, radius):
     art.rect(axes, x - radius, y - radius, 2 * radius, 2 * radius, "#4a4a4c", radius=radius * 0.22, line=1.6, z=4)
     art.circle(axes, x, y, radius * 0.86, "#e9e9e9", line=1.4, z=4.1)
-    import math
-
     for blade in range(5):
         angle = 2 * math.pi * blade / 5
         tip = (x + radius * 0.78 * math.cos(angle), y + radius * 0.78 * math.sin(angle))
@@ -227,132 +281,181 @@ def fan_icon(axes, x, y, radius):
     art.circle(axes, x, y, radius * 0.3, "#4a4a4c", line=1.3, z=4.3)
 
 
-def fan_case(axes, x, y, wires, heading, lines):
-    """A fan port with the plugged wires; wires = list of (pin number, colour)."""
-    port = art.frame_for("J3", x + 92, y, 16)
-    art.draw_jst(axes, port, art.FOOTPRINTS["J3"])
-    names = {1: "1  GND", 2: "2  V+", 3: "3  TACH", 4: "4  PWM"}
+FAN_PIN_NAMES = {1: "V+", 2: "GND", 3: "TACH", 4: "PWM"}
+
+
+def fan_case(axes, x, y, wires, heading, lines, loose=None):
+    """A fan port, as it sits on the board, with the plugged wires; wires = list of (pin number, colour).
+
+    loose = (pin number, colour) of a wire that must stay out of the plug.
+    """
+    port = art.frame_for("J5", x + 10, y + 62, 21)
+    art.draw_jst(axes, port, art.FOOTPRINTS["J5"])
     used = {number for number, _ in wires}
-    fan_x, fan_y = x + 284, y + 100
+    fan_x, fan_y = x + 140, y + 318
     for number in (1, 2, 3, 4):
-        pad_x, pad_y = port.p(*art.pad_position("J3", number))
-        art.label(axes, x + 82, pad_y, names[number], size=15, ha="right", colour=INK if number in used else "#b0b0b0")
+        pad_x, pad_y = port.p(*art.pad_position("J5", number))
+        colour = INK if number in used else "#b0b0b0"
+        art.label(axes, pad_x, y + 16, str(number), size=16, ha="center", colour=colour)
+        art.label(axes, pad_x, y + 40, FAN_PIN_NAMES[number], size=13, ha="center", colour=colour)
     for number, colour in wires:
-        pad_x, pad_y = port.p(*art.pad_position("J3", number))
-        end_y = fan_y - 24 + 16 * (number - 1)
+        pad_x, pad_y = port.p(*art.pad_position("J5", number))
+        end_x = fan_x - 27 + 18 * (4 - number)
         art.curve(
-            axes, [(pad_x, pad_y), (pad_x + 60, pad_y), (fan_x - 110, end_y), (fan_x - 40, end_y)],
+            axes, [(pad_x, pad_y), (pad_x, pad_y + 70), (end_x, fan_y - 120), (end_x, fan_y - 40)],
             colour, width=5.5, z=5,
         )
+    if loose:
+        number, colour = loose
+        end_x = fan_x - 27 + 18 * (4 - number)
+        free_x, free_y = x + 8, fan_y - 62
+        art.curve(
+            axes, [(free_x, free_y), (free_x + 60, free_y - 6), (end_x, fan_y - 100), (end_x, fan_y - 40)],
+            colour, width=5.5, z=5,
+        )
+        art.line(axes, [(free_x - 16, free_y - 16), (free_x + 16, free_y + 16)], width=3.4, colour=RED, z=9)
+        art.line(axes, [(free_x - 16, free_y + 16), (free_x + 16, free_y - 16)], width=3.4, colour=RED, z=9)
+        art.label(axes, free_x - 4, free_y + 38, "tach", size=14, colour=NOTE)
     fan_icon(axes, fan_x, fan_y, 48)
-    art.label(axes, x + 10, y + 250, heading, size=23)
+    art.label(axes, x + 10, y + 412, heading, size=23)
     for index, content in enumerate(lines):
-        art.label(axes, x + 10, y + 290 + index * 30, content, size=16)
+        art.label(axes, x + 10, y + 450 + index * 28, content, size=16, colour=RED if content.startswith("!") else INK)
 
 
 def make_wiring():
-    width, height = 2000, 1330
+    width, height = 2000, 1500
     figure, axes = art.new_sheet(width, height)
-    title(axes, width, "TinyFan2350 Wiring")
+    title(axes, width, "TinyFan2350 v1.4 Wiring")
 
     # --- power ---------------------------------------------------------------------------
     art.label(axes, 40, 150, "Power inputs", size=28)
-    region = (0.0, 27.2, 31.0, 65.0)
-    power = art.Frame(330, 195 - 17 * region[1], 17)
-    art.draw_board_piece(axes, power, region, ["J1", "J2", "C1", "C2", "F1", "F2", "H3"])
+    region = (0.0, -0.2, 80.0, 25.6)
+    power = art.Frame(40, 330 - 10.4 * region[1], 10.4)
+    art.draw_board_piece(
+        axes, power, region,
+        [art.POWER_5V, art.POWER_VIN, art.MODULE_REFERENCE, "F1", "F2", "H1", "H3", "C1", "C2", "C3", "C4"],
+        skip=("P", "T", "G", "V", "FAN1", "TH1", "2P    4P", "+24V", "+5V", "GND"),
+    )
     supply = [
-        ("J1", 1, BLUE, "GND"),
-        ("J1", 2, RED, "+12V  or  +24V"),
-        ("J2", 1, BLUE, "GND"),
-        ("J2", 2, RED, "+5V"),
+        (art.POWER_5V, 2, RED, "+5V", -1), (art.POWER_5V, 1, BLUE, "GND", 1),
+        (art.POWER_VIN, 2, BLUE, "GND", -1), (art.POWER_VIN, 1, RED, "+12V or +24V", 1),
     ]
-    for reference, number, colour, name in supply:
+    for reference, number, colour, name, side in supply:
         pad_x, pad_y = power.p(*art.pad_position(reference, number))
-        entry_x = power.p(art.FOOTPRINTS[reference]["fab"][0], 0)[0]
+        top_y = power.p(0, art.FOOTPRINTS[reference]["fab"][1])[1]
         art.curve(
-            axes, [(40, pad_y + 26), (150, pad_y + 26), (170, pad_y), (entry_x - 62, pad_y)],
+            axes, [(pad_x + side * 30, 196), (pad_x + side * 30, 250), (pad_x, 250), (pad_x, top_y - 50)],
             colour, width=8.0, z=5,
         )
-        art.rect(axes, entry_x - 66, pad_y - 10, 42, 20, colour, radius=4, line=1.5, z=6)
-        art.rect(axes, entry_x - 24, pad_y - 5, 26, 10, art.SILVER, line=1.3, z=6)
-        art.label(axes, 46, pad_y - 6, name, size=19)
+        art.rect(axes, pad_x - 10, top_y - 54, 20, 36, colour, radius=4, line=1.5, z=6)
+        art.rect(axes, pad_x - 5, top_y - 18, 10, 24, art.SILVER, line=1.3, z=6)
+        art.label(axes, pad_x + side * 46, 208, name, size=19, ha="left" if side > 0 else "right")
+    module = art.FOOTPRINTS[art.MODULE_REFERENCE]
+    module_left, module_top, module_right, _ = art.module_box(module)
+    usb_x, usb_y = power.p((module_left + module_right) / 2, module_top - 1.0)
+    art.curve(axes, [(usb_x, 196), (usb_x, 240), (usb_x, 270), (usb_x, usb_y + 4)], "#4a4a4c", width=16, z=3)
+    art.label(axes, usb_x, 172, "USB to the Pi", size=17, ha="center")
     notes = [
         "VIN takes 12V or 24V. The board does not convert voltages:",
         "VIN ports get what you feed into VIN, 5V ports need the 5V input.",
-        "+ is the lower screw of each terminal, GND the upper one.",
-        "F1 / F2 are mini blade fuses, 5A max. Check the polarity before power-up.",
+        "The 5V input is needed in every case: it feeds the drivers of all fan",
+        "and LED outputs. Without it nothing can be switched.",
+        "+ is the outer screw of each terminal, GND the one next to the module.",
+        "F1 (VIN) and F2 (5V) are soldered 1206 fuses, 5A in the parts list.",
+        "Neither input is protected against reversed polarity: check it first.",
         "The RP2350-Zero is powered by its USB-C cable, not by these inputs.",
     ]
     for index, content in enumerate(notes):
-        art.label(axes, 40, 896 + index * 32, content, size=17)
+        art.label(axes, 40, 650 + index * 32, content, size=17)
 
-    art.rect(axes, 40, 1060, 830, 228, "#fff9e6", radius=14, line=1.6, edge="#c9a227", z=1)
-    art.label(axes, 66, 1100, "Before the first power-up", size=24)
+    art.rect(axes, 40, 930, 850, 262, "#fff9e6", radius=14, line=1.6, edge="#c9a227", z=1)
+    art.label(axes, 66, 970, "Before the first power-up", size=24)
     checklist = [
         "1.  Every used port has its jumpers set (see the jumper picture).",
         "2.  Polarity checked on both terminals with a multimeter.",
-        "3.  Fuses fitted, loaded to 75% at most (5 fans x 0.6A = 3A -> 4A fuse).",
-        "4.  RP2350-Zero in its socket, USB-C pointing off the board edge.",
+        "3.  No fan on 2P has its tach wire in the plug.",
+        "4.  Each input loaded to 3.75A at most with its 5A fuse (5 fans x 0.6A = 3A).",
+        "5.  RP2350-Zero in its socket, USB-C pointing off the board edge.",
     ]
     for index, content in enumerate(checklist):
-        art.label(axes, 66, 1146 + index * 34, content, size=16)
+        art.label(axes, 66, 1016 + index * 34, content, size=16)
+
+    art.rect(axes, 40, 1220, 850, 240, "#fff4f2", radius=14, line=1.8, edge=RED, z=1)
+    art.label(axes, 66, 1260, "Fan plugs are wired differently from v1.3", size=24, colour=RED)
+    changed = [
+        "Pin 1 is V+ and pin 2 is GND now, the other way round than on v1.3",
+        "and on a PC fan plug. A plug wired for v1.3 puts reversed voltage",
+        "on the fan. The LED ports changed too: 1 V+, 2 DATA, 3 GND.",
+        "The board prints the order next to FAN1, ARGB1, ARGB2 and RGB.",
+    ]
+    for index, content in enumerate(changed):
+        art.label(axes, 66, 1308 + index * 34, content, size=16)
 
     # --- fans -----------------------------------------------------------------------------
-    art.label(axes, 950, 150, "Fan ports  (FAN1 - FAN5)", size=28)
+    art.label(axes, 960, 150, "Fan ports  (FAN1 - FAN5)", size=28)
     fan_case(
-        axes, 940, 205, [(1, WIRE_BLACK), (2, RED), (3, YELLOW), (4, BLUE)],
+        axes, 950, 190, [(1, RED), (2, WIRE_BLACK), (3, YELLOW), (4, BLUE)],
         "4-pin PWM fan", ["MODE jumper: 4P", "speed control and RPM", "at every speed"],
     )
     fan_case(
-        axes, 1280, 205, [(1, WIRE_BLACK), (2, RED), (3, YELLOW)],
-        "3-pin fan", ["MODE jumper: 2/3", "RPM reading is only", "valid at 100%"],
+        axes, 1300, 190, [(1, RED), (2, WIRE_BLACK)],
+        "3-pin fan", ["MODE jumper: 2P", "! tach wire NOT in the plug", "no RPM reading"],
+        loose=(3, YELLOW),
     )
     fan_case(
-        axes, 1620, 205, [(1, WIRE_BLACK), (2, RED)],
-        "2-pin fan", ["MODE jumper: 2/3", "wires in positions 1-2"],
+        axes, 1650, 190, [(1, RED), (2, WIRE_BLACK)],
+        "2-pin fan", ["MODE jumper: 2P", "wires in positions 1-2"],
     )
-    art.label(axes, 950, 620, "max 0.6A per fan.  VOLT jumper: VIN for 12V / 24V fans, 5V for 5V fans.", size=17, colour=NOTE)
-    art.label(axes, 950, 652, "Every fan plugs in with a 4-position JST-XH housing; unused positions stay empty.", size=17, colour=NOTE)
+    fan_notes = [
+        "Seen as on the board: pin 1 (V+) is on the right, next to the VOLT jumper. The print reads  P T G V.",
+        "max 1A per fan on VIN, 0.5A on 5V.  VOLT jumper: VIN for 12V / 24V fans, 5V for 5V fans.",
+        "Every fan plugs in with a 4-position JST-XH housing; unused positions stay empty.",
+        "A 3-pin fan can also sit on 4P with all three wires: full speed all the time, with RPM reading.",
+    ]
+    for index, content in enumerate(fan_notes):
+        art.label(axes, 960, 760 + index * 28, content, size=15.5, colour=NOTE)
 
-    # --- LED strip ------------------------------------------------------------------------
-    art.label(axes, 950, 720, "LED ports  (LED1, LED2)", size=28)
-    led = art.frame_for("J8", 1042, 770, 16)
-    art.draw_jst(axes, led, art.FOOTPRINTS["J8"])
-    strip_x, strip_y = 1300, 800
-    art.rect(axes, strip_x, strip_y, 330, 60, "#f1f1f1", radius=6, line=1.6, z=4)
+    # --- LED strips -----------------------------------------------------------------------
+    art.label(axes, 960, 912, "LED ports  (ARGB1, ARGB2, RGB)", size=28)
+    led = art.frame_for("J23", 990, 986, 19)
+    art.draw_jst(axes, led, art.FOOTPRINTS["J23"])
+    strip_x, strip_y = 1330, 968
+    art.rect(axes, strip_x, strip_y, 300, 56, "#f1f1f1", radius=6, line=1.6, z=4)
     for pixel in range(5):
-        art.rect(axes, strip_x + 28 + pixel * 62, strip_y + 14, 32, 32, "#ffffff", radius=4, line=1.3, z=4.1)
-        art.circle(axes, strip_x + 44 + pixel * 62, strip_y + 30, 9, [RED, GREEN, BLUE, YELLOW, RED][pixel], line=1.0, z=4.2)
-    led_wires = [(1, WIRE_BLACK, "1  GND"), (2, RED, "2  V+"), (3, GREEN, "3  DATA")]
-    for number, colour, name in led_wires:
-        pad_x, pad_y = led.p(*art.pad_position("J8", number))
-        end_y = strip_y + 12 + 18 * (number - 1)
-        art.curve(axes, [(pad_x, pad_y), (pad_x + 70, pad_y), (strip_x - 90, end_y), (strip_x, end_y)], colour, width=5.5, z=5)
-        art.label(axes, 1032, pad_y, name, size=15, ha="right")
+        art.rect(axes, strip_x + 22 + pixel * 56, strip_y + 12, 32, 32, "#ffffff", radius=4, line=1.3, z=4.1)
+        art.circle(axes, strip_x + 38 + pixel * 56, strip_y + 28, 9, [RED, GREEN, BLUE, YELLOW, RED][pixel], line=1.0, z=4.2)
+    for number, colour, name in [(1, RED, "V+"), (2, GREEN, "DATA"), (3, WIRE_BLACK, "GND")]:
+        pad_x, pad_y = led.p(*art.pad_position("J23", number))
+        end_y = strip_y + 10 + 18 * (number - 1)
+        art.curve(axes, [(pad_x, pad_y), (pad_x, pad_y - 90 + 12 * number), (strip_x - 150, end_y), (strip_x, end_y)], colour, width=5.5, z=5)
+        art.label(axes, pad_x, 1116, str(number), size=16, ha="center")
+        art.label(axes, pad_x, 1140, name, size=13, ha="center")
+    art.label(axes, 1660, 984, "ARGB1, ARGB2:", size=17)
+    art.label(axes, 1660, 1012, "addressable strips", size=15, colour=NOTE)
+
+    rgb = art.frame_for(art.RGB_PORT, 990, 1206, 19)
+    art.draw_jst(axes, rgb, art.FOOTPRINTS[art.RGB_PORT])
+    strip_y = 1190
+    art.rect(axes, strip_x, strip_y, 300, 56, "#f1f1f1", radius=6, line=1.6, z=4)
+    for pixel in range(5):
+        art.rect(axes, strip_x + 22 + pixel * 56, strip_y + 12, 32, 32, "#ffffff", radius=4, line=1.3, z=4.1)
+        art.circle(axes, strip_x + 38 + pixel * 56, strip_y + 28, 9, "#c77dff", line=1.0, z=4.2)
+    for number, colour, name in [(1, "#f1f1f1", "V+"), (2, BLUE, "B"), (3, GREEN, "G"), (4, RED, "R")]:
+        pad_x, pad_y = rgb.p(*art.pad_position(art.RGB_PORT, number))
+        end_y = strip_y + 6 + 14.6 * (number - 1)
+        art.curve(axes, [(pad_x, pad_y), (pad_x, pad_y - 96 + 12 * number), (strip_x - 150, end_y), (strip_x, end_y)], colour, width=5.0, z=5)
+        art.label(axes, pad_x, 1336, str(number), size=16, ha="center")
+        art.label(axes, pad_x, 1360, name, size=13, ha="center")
+    art.label(axes, 1660, 1206, "RGB:", size=17)
+    art.label(axes, 1660, 1234, "plain 4-wire RGB strip", size=15, colour=NOTE)
+    art.label(axes, 1660, 1258, "(common +)", size=15, colour=NOTE)
     led_notes = [
-        "Addressable strips: WS2812B, SK6812 (5V), WS2811 (12V).  Data is level-shifted to 5V.",
-        "VOLT jumper: 5V for 5V strips, VIN for 12V strips.  Both need the 5V input powered (LED data).",
-        "Keep the data wire to the first LED short: about 1 m at most (simulated, not measured).",
-        "max 3A per port; all 5V loads share the 5V fuse.  20 LEDs at full white: 1.2A (RGB), 1.6A (RGBW).",
+        "ARGB: WS2812B, SK6812 (5V), WS2811 (12V).  RGB: one colour for the whole strip, set like one pixel.",
+        "VOLT jumper: 5V for 5V strips, VIN for 12V / 24V strips.  max 3A per port.",
+        "Data is driven with 5V. Keep the wire to the first LED short: about 1.5 m at most (simulated).",
     ]
     for index, content in enumerate(led_notes):
-        art.label(axes, 950, 966 + index * 28, content, size=15.5)
-
-    # --- thermistor -----------------------------------------------------------------------
-    art.label(axes, 950, 1114, "Thermistor ports  (TH1 - TH4)", size=28)
-    thermistor = art.frame_for("J10", 1010, 1160, 16)
-    art.draw_jst(axes, thermistor, art.FOOTPRINTS["J10"])
-    bead_x, bead_y = 1420, 1207
-    for number, offset in [(1, -9), (2, 9)]:
-        pad_x, pad_y = thermistor.p(*art.pad_position("J10", number))
-        art.curve(
-            axes, [(pad_x, pad_y), (pad_x, pad_y - 70 - 25 * number), (bead_x - 190, bead_y + offset), (bead_x - 8, bead_y + offset)],
-            "#f1f1f1", width=4.5, z=5,
-        )
-    art.circle(axes, bead_x + 6, bead_y, 17, "#3a3a3c", line=1.6, z=6)
-    art.label(axes, 1470, 1190, "NTC 100k thermistor", size=17)
-    art.label(axes, 1470, 1222, "(polarity does not matter)", size=15, colour=NOTE)
-    art.label(axes, 950, 1285, "pin 1 = signal, pin 2 = GND.  Keep the wires away from 12V / 24V wiring.", size=16)
+        art.label(axes, 960, 1404 + index * 27, content, size=15.5, colour=NOTE)
 
     art.save_sheet(figure, IMAGES / "TinyFan2350_Wiring.png")
 
@@ -377,36 +480,38 @@ def make_flashing():
     figure, axes = art.new_sheet(width, height)
     title(axes, width, "Flashing: Katapult + Klipper")
 
-    # The module with its two buttons
-    module = art.frame_for("U1", 150, 250, 20)
-    footprint = art.FOOTPRINTS["U1"]
+    # The module with its two buttons, USB-C up as on the board
+    footprint = art.FOOTPRINTS[art.MODULE_REFERENCE]
+    module_left, module_top, module_right, module_bottom = art.module_box(footprint)
+    scale = 20
+    module = art.Frame(190 - scale * module_left, 300 - scale * module_top, scale)
     art.draw_module(axes, module, footprint, highlight="BOOT")
     buttons = art.module_buttons(footprint)
-    art.label(axes, 395, 196, "Waveshare RP2350-Zero", size=22, ha="center")
+    usb_x = module.p((module_left + module_right) / 2, 0)[0]
+    art.label(axes, usb_x, 826, "Waveshare RP2350-Zero", size=22, ha="center")
+    art.curve(axes, [(usb_x, 136), (usb_x, 190), (usb_x, 230), (usb_x, 282)], "#4a4a4c", width=16, z=3)
+    art.label(axes, usb_x + 26, 156, "USB to the Pi", size=16)
     boot_x, boot_y = module.p(*buttons["BOOT"])
     run_x, run_y = module.p(*buttons["RUN"])
-    art.leader(axes, [(boot_x, boot_y + 32), (boot_x, 700)], dot=False)
-    art.label(axes, boot_x, 728, "BOOT", size=27, ha="center")
-    art.label(axes, boot_x, 762, "hold it while plugging in", size=15, ha="center", colour=NOTE)
-    art.leader(axes, [(run_x + 50, run_y), (680, run_y), (680, 700)], dot=False)
-    art.label(axes, 680, 728, "RUN", size=27, ha="center")
-    art.label(axes, 680, 762, "= reset", size=15, ha="center", colour=NOTE)
-    usb_y = module.p(0, (footprint["fab"][1] + footprint["fab"][3]) / 2)[1]
-    art.curve(axes, [(20, usb_y + 40), (70, usb_y + 40), (80, usb_y), (148, usb_y)], "#4a4a4c", width=16, z=3)
-    art.label(axes, 20, usb_y + 82, "USB to the Pi", size=16)
+    art.leader(axes, [(boot_x - 34, boot_y), (120, boot_y), (120, 806)], dot=False)
+    art.label(axes, 120, 834, "BOOT", size=27, ha="center")
+    art.label(axes, 120, 868, "hold it while", size=15, ha="center", colour=NOTE)
+    art.label(axes, 120, 892, "plugging in", size=15, ha="center", colour=NOTE)
+    art.leader(axes, [(run_x + 34, run_y), (620, run_y), (620, 806)], dot=False)
+    art.label(axes, 620, 834, "RUN", size=27, ha="center")
+    art.label(axes, 620, 868, "= reset", size=15, ha="center", colour=NOTE)
 
-    art.rect(axes, 40, 860, 650, 300, "#fff9e6", radius=14, line=1.6, edge="#c9a227", z=1)
-    art.label(axes, 66, 902, "Good to know", size=24)
+    art.rect(axes, 40, 940, 660, 250, "#fff9e6", radius=14, line=1.6, edge="#c9a227", z=1)
+    art.label(axes, 66, 980, "Good to know", size=24)
     hints = [
         "Double-click RUN (twice within half a second):",
         "the board waits in Katapult for a firmware.",
         "It then shows up as  usb-katapult_rp2350_...",
-        "",
         "The RGB LED on the module cannot be used",
         "as Katapult status LED - leave that option off.",
     ]
     for index, content in enumerate(hints):
-        art.label(axes, 66, 948 + index * 32, content, size=16)
+        art.label(axes, 66, 1026 + index * 32, content, size=16)
 
     # The three steps
     card_x, card_width = 760, 1200

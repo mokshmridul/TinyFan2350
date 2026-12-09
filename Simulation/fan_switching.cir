@@ -1,48 +1,80 @@
-* TinyFan2350 v1.3: one fan channel in 2/3 mode switching a 0.6 A fan (24 V and 26.4 V supply)
+* TinyFan2350 v1.4: one fan channel in 2P mode switching a 0.6 A fan (24 V and 12 V supply)
 * (a) a fan with its own input capacitor: 40 ohm with 1 uF (0.2 ohm ESR), 0.5 uH and 0.15 ohm of cable
 * (b) a fan that looks inductive: 40 ohm in series with 1 mH, no capacitor
-* D4 / D5 are the flyback diodes (B5819W). The gate is driven for 200 us; 1 ns steps resolve both edges.
-* inrush_peak is the current that recharges the capacitor of fan (a) at turn-on; it depends on the fan.
+* The gate is driven from 5 V by a 74AHCT125 (25 ohm assumed) through 500 ohm, for 200 us.
+* v1.4 has no flyback diode. Copy (d) has a B5819W from the switched pin to the fan supply, as v1.3 had,
+* for comparison. The indicator LED (D5) and its 150 ohm sit between +5 V and the switched pin.
+* The AO3400A model has no breakdown of its own: DAVAL stands for the avalanche of its drain, taken as 34 V
+* (the data sheet guarantees 30 V and gives no avalanche rating). The 1 mohm resistors only measure current.
 .model AO3400A NMOS (LEVEL=1 VTO=0.9 KP=15.4 RD=6m RS=4m CGSO=580n CGDO=50n CBD=60p IS=1e-12 PB=0.8 MJ=0.4 W=1m L=1m)
+.model DAVAL D (IS=1e-13 N=1 BV=34 IBV=250u RS=0.05)
 .model DB5819 D (IS=31.7u RS=0.051 N=1.373 CJO=110p M=0.35 EG=0.69 XTI=2 BV=40 IBV=1m TT=5n)
+* green 0603 LED: 2.9 V at 15 mA. Its reverse breakdown is not a data sheet value (5 V is the rated limit);
+* 60 V here keeps it out of the way, indicator_led.cir looks at what happens when it is lower.
+.model DLED D (IS=1e-20 N=2.6 RS=8 CJO=20p BV=60 IBV=10u)
 .options cshunt=1e-13
 
 VIN vin 0 24
 RSUP vin fanv 60m
-VG gdrv 0 PULSE(0 3.3 10u 20n 20n 200u 1)
+V5 v5 0 5
+VG gdrv 0 PULSE(0 5 10u 5n 5n 200u 1)
+ROUT gdrv gbuf 25
 
-* (a) capacitive fan
+* (a) capacitive fan, as built
 CFAN fanv c1 1u
 RESR c1 fgnd 0.2
 RLOAD fanv fgnd 40
 LCABLE fgnd swc 0.5u
-RCABLE swc sw 0.15
-D4 sw fanv DB5819
-VSENSE sw drain 0
+RCABLE swc drain 0.15
 M1 drain gate 0 0 AO3400A
-RG gdrv gate 40
-RPD gate 0 4.7k
+RAV 0 av 1m
+DAV av drain DAVAL
+RG gbuf gate 500
+RLED v5 led 150
+DLED1 led drain DLED
 
-* (b) inductive fan
+* (b) inductive fan, as built
 RLOADB fanv fb1 40
-LFANB fb1 swb 1m
-D5 swb fanv DB5819
-VSENSEB swb drainb 0
+LFANB fb1 drainb 1m
 M2 drainb gateb 0 0 AO3400A
-RGB gdrv gateb 40
-RPDB gateb 0 4.7k
+RAVB 0 avb 1m
+DAVB avb drainb DAVAL
+RGB gbuf gateb 500
+RLEDB v5 ledb 150
+DLEDB ledb drainb DLED
+
+* (d) inductive fan with a flyback diode, for comparison
+RLOADD fanv fd1 40
+LFAND fd1 swd 1m
+DFLY swd fanv DB5819
+M3 swd gated 0 0 AO3400A
+RAVD 0 avd 1m
+DAVD avd swd DAVAL
+RGD gbuf gated 500
+RLEDD v5 ledd 150
+DLEDD ledd swd DLED
 .control
-foreach supply 24 26.4
+foreach supply 24 12
   alter vin = $supply
-  tran 1n 600u 0 1n
-  meas tran drain_peak_capacitive_fan max v(drain) from=205u to=600u
-  meas tran drain_peak_inductive_fan max v(drainb) from=205u to=600u
-  meas tran inrush_peak max i(vsense) from=5u to=100u
-  meas tran inrush_start when i(vsense)=5 rise=1
-  meas tran inrush_end when i(vsense)=5 fall=1
-  let inrush_above_5a_ns = (inrush_end - inrush_start) * 1e9
+  tran 2n 700u 0 2n
+  meas tran drain_peak_capacitive_fan max v(drain) from=205u to=700u
+  meas tran drain_peak_inductive_fan max v(drainb) from=205u to=700u
+  meas tran drain_peak_with_diode max v(swd) from=205u to=700u
+  let i_avalanche = v(avb) / 1m
+  let p_avalanche = v(drainb) * i_avalanche
+  meas tran avalanche_joule integ p_avalanche from=205u to=700u
+  let avalanche_uj = avalanche_joule * 1e6
+  meas tran avalanche_peak_a max i_avalanche from=205u to=700u
+  let led_reverse = v(drainb) - v(ledb)
+  meas tran led_reverse_peak max led_reverse from=205u to=700u
+  let led_reverse_c = v(drain) - v(led)
+  meas tran led_reverse_steady find led_reverse_c at=690u
+  let i_fan = (v(swc) - v(drain)) / 0.15
+  meas tran inrush_peak max i_fan from=5u to=100u
+  meas tran gate_on_time trig v(gate) val=0.5 rise=1 targ v(gate) val=4.5 rise=1
+  let gate_rise_us = gate_on_time * 1e6
   echo supply $supply V
-  print drain_peak_capacitive_fan drain_peak_inductive_fan inrush_peak inrush_above_5a_ns
+  print drain_peak_capacitive_fan drain_peak_inductive_fan drain_peak_with_diode avalanche_uj avalanche_peak_a led_reverse_peak led_reverse_steady inrush_peak gate_rise_us
 end
 .endc
 .end

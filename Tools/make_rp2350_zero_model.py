@@ -1,12 +1,18 @@
-"""Simplified 3D model of the Waveshare RP2350-Zero for the KiCad 3D view and STEP export.
+"""Simplified 3D model of the Waveshare RP2350-Zero for the KiCad 3D view, the board pictures and the STEP export.
 
-It replaces the manufacturer's 20 MB STEP with a light one (outline, pads, USB-C, buttons, LED and the
-larger chips only). Same origin as before, so the footprint's model offset does not change:
-X across the module (0..18 mm, 5V/BOOT side at X = 0), Y along it (0..23.5 mm, USB-C at the +Y end),
-Z = 0 is the top face of the module's PCB.
+The board's footprint (3RD_PARTY_LIBRARY:MODULE_RP2040-ZERO) asks for the model file
+KiCad/3RD_PARTY_LIBRARY.3dshapes/RP2040-ZERO.step.gz, which was not part of the delivered project. This script
+writes a light stand-in under that name: outline, pads, USB-C, buttons, LED, the larger chips and the two pin
+header strips the module is soldered to. The footprint itself is not changed.
 
-Run with CadQuery 2.x:  python make_rp2350_zero_model.py   ->  ../KiCad/3d/RP2350-Zero.step
+The footprint turns the model by -90 degrees about X and lifts it by 8.5 mm, the height of the female headers
+on the board. So the file is written in this frame: X across the module (5V / BOOT side at -9 mm), Y up
+(0 = top of the female headers), Z along the module (USB-C at -11.75 mm).
+
+Run with CadQuery 2.x:  python make_rp2350_zero_model.py
 """
+import gzip
+import tempfile
 from pathlib import Path
 
 import cadquery as cq
@@ -15,8 +21,11 @@ WIDTH = 18.0
 LENGTH = 23.5
 PCB_THICKNESS = 0.8
 PAD_INSET = 1.389           # pad row to the long edges
-FIRST_PAD_Y = 21.91         # pad 1 (5V), next to the USB-C connector
+FIRST_PAD_Y = 21.91         # pad next to the USB-C connector (5V on one side, GP0 on the other)
 PAD_PITCH = 2.54
+HEADER_HEIGHT = 2.54        # plastic body of the male pin headers under the module
+PIN_SIZE = 0.64
+PIN_BELOW_HEADER = 3.0      # the rest of the pin is inside the female header
 
 BLUE = cq.Color(0.09, 0.25, 0.55)
 GOLD = cq.Color(0.86, 0.69, 0.25)
@@ -31,6 +40,7 @@ def box(x0, x1, y0, y1, z0, z1):
 
 
 def pad_positions():
+    """Module frame: X across (5V side at 0), Y along (USB-C at the +Y end), Z = 0 is the top of the module's PCB."""
     positions = []
     for index in range(9):                                  # 5V, GND, 3V3, GP29 ... GP14
         positions.append((PAD_INSET, FIRST_PAD_Y - PAD_PITCH * index))
@@ -42,8 +52,14 @@ def pad_positions():
     return positions
 
 
+def to_footprint_frame(shape):
+    """Module frame -> the frame the footprint's model entry expects (see the top of this file)."""
+    return shape.rotate((0, 0, 0), (1, 0, 0), -90).translate((-WIDTH / 2, PCB_THICKNESS + HEADER_HEIGHT, LENGTH / 2))
+
+
 def build():
     pads = pad_positions()
+    last_row_y = FIRST_PAD_Y - PAD_PITCH * 8
 
     board = box(0, WIDTH, 0, LENGTH, -PCB_THICKNESS, 0).edges("|Z").fillet(0.5)
     board = board.faces(">Z").workplane(origin=(0, 0, 0)).pushPoints(pads).hole(1.0)
@@ -60,9 +76,7 @@ def build():
     usb = shell.cut(cavity)
 
     button_bodies = box(3.0, 6.0, 5.22, 9.87, 0.0, 1.6).union(box(12.0, 15.0, 5.22, 9.87, 0.0, 1.6))
-    button_caps = (
-        cq.Workplane("XY").pushPoints([(4.5, 7.545), (13.5, 7.545)]).circle(0.95).extrude(2.5)
-    )
+    button_caps = cq.Workplane("XY").pushPoints([(4.5, 7.545), (13.5, 7.545)]).circle(0.95).extrude(2.5)
 
     led = box(8.25, 9.75, 7.14, 8.94, 0.0, 1.0)
     chips = (
@@ -72,20 +86,35 @@ def build():
         .union(box(6.15, 8.25, 15.22, 16.83, -PCB_THICKNESS - 1.0, -PCB_THICKNESS))    # crystal (underside)
     )
 
+    # male pin headers under the module: two strips of 9 and one of 5 between them
+    half = PAD_PITCH / 2
+    under = -PCB_THICKNESS - HEADER_HEIGHT
+    headers = (
+        box(PAD_INSET - half, PAD_INSET + half, last_row_y - half, FIRST_PAD_Y + half, under, -PCB_THICKNESS)
+        .union(box(WIDTH - PAD_INSET - half, WIDTH - PAD_INSET + half, last_row_y - half, FIRST_PAD_Y + half, under, -PCB_THICKNESS))
+        .union(box(PAD_INSET + half, WIDTH - PAD_INSET - half, last_row_y - half, last_row_y + half, under, -PCB_THICKNESS))
+    )
+    pins = cq.Workplane("XY")
+    for x, y in pads:
+        pin = box(x - PIN_SIZE / 2, x + PIN_SIZE / 2, y - PIN_SIZE / 2, y + PIN_SIZE / 2, under - PIN_BELOW_HEADER, 0.6)
+        pins = pins.union(pin)
+
     assembly = cq.Assembly(name="RP2350-Zero")
-    assembly.add(board, name="pcb", color=BLUE)
-    assembly.add(rings, name="pads", color=GOLD)
-    assembly.add(usb, name="usb_c_shell", color=METAL)
-    assembly.add(tongue, name="usb_c_tongue", color=DARK)
-    assembly.add(button_bodies, name="button_bodies", color=METAL)
-    assembly.add(button_caps, name="button_caps", color=BUTTON)
-    assembly.add(led, name="rgb_led", color=WHITE)
-    assembly.add(chips, name="chips", color=DARK)
+    for name, shape, colour in (
+        ("pcb", board, BLUE), ("pads", rings, GOLD), ("usb_c_shell", usb, METAL), ("usb_c_tongue", tongue, DARK),
+        ("button_bodies", button_bodies, METAL), ("button_caps", button_caps, BUTTON), ("rgb_led", led, WHITE),
+        ("chips", chips, DARK), ("pin_header_bodies", headers, DARK), ("pins", pins, GOLD),
+    ):
+        assembly.add(to_footprint_frame(shape), name=name, color=colour)
     return assembly
 
 
 if __name__ == "__main__":
-    output = Path(__file__).resolve().parent.parent / "KiCad" / "3d" / "RP2350-Zero.step"
-    output.parent.mkdir(parents=True, exist_ok=True)
-    build().save(str(output))
-    print("wrote", output, "(%d kB)" % (output.stat().st_size // 1024))
+    output = Path(__file__).resolve().parent.parent / "KiCad" / "3RD_PARTY_LIBRARY.3dshapes" / "RP2040-ZERO.step.gz"
+    with tempfile.TemporaryDirectory() as folder:
+        plain = Path(folder) / "RP2350-Zero.step"
+        build().save(str(plain))
+        with gzip.GzipFile(filename="RP2040-ZERO.step", mode="wb", fileobj=open(output, "wb"), mtime=0) as packed:
+            packed.write(plain.read_bytes())
+        size = plain.stat().st_size
+    print("wrote %s (%d kB, %d kB unpacked)" % (output, output.stat().st_size // 1024, size // 1024))

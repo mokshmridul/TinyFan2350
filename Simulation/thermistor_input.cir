@@ -1,0 +1,55 @@
+* TinyFan2350 v1.4: a thermistor input (TH1 - TH4)
+* 4.7 k pull-up to the module's 3.3 V, then 2.37 k, a BAV99 to 3.3 V and to ground, 2.37 k and 100 nF at the ADC pin.
+* (1) A 100 k NTC (beta 3950) at 25, 60 and 100 C: the voltage at the pin and the error the BAV99's leakage causes,
+*     with the board at 25 C and at 60 C. Each diode leaks 30 nA at 25 C here, the data sheet's maximum (at 25 V).
+*     The two leak in opposite directions and nearly cancel (error_mv). error_one_diode_mv is the same input with
+*     the diode to 3.3 V left out, as a worst case. A 100 k NTC changes the pin by 7 mV per kelvin at 25 C.
+* (2) The thermistor wire touching 12 V and 24 V: the voltage the clamp leaves at the ADC pin, the current through
+*     the clamp and into the module's 3.3 V rail, and the heat in R1 and R2. A 0603 resistor is rated for 0.1 W.
+.model BAV99 D (IS=30n RS=0.6 N=1.9 CJO=1.5p M=0.3 EG=1.1 XTI=3 TT=4n BV=100)
+V33 v33 0 3.3
+R1 v33 th 4.7k
+RNTC th 0 100k
+R2 th mid 2.37k
+DHI mid v33 BAV99
+DLO 0 mid BAV99
+R3 mid adc 2.37k
+C1 adc 0 100n
+* the same input with only the diode to ground
+R1B v33 thb 4.7k
+RNTCB thb 0 100k
+R2B thb midb 2.37k
+DLOB 0 midb BAV99
+R3B midb adcb 2.37k
+* fault source: disconnected by 1 G unless the wire is "touched"
+VF fault 0 0
+RF fault th 1G
+.control
+foreach board_c 25 60
+  option temp=$board_c
+  foreach ntc 100k 24.9k 6.71k
+    alter rntc = $ntc
+    alter rntcb = $ntc
+    op
+    let ideal = 3.3 * $ntc / ($ntc + 4700)
+    let error_mv = (v(adc) - ideal) * 1e3
+    let error_one_diode_mv = (v(adcb) - ideal) * 1e3
+    echo board at $board_c C, thermistor $ntc ohm
+    print v(adc) error_mv error_one_diode_mv
+  end
+end
+option temp=25
+alter rntc = 100k
+alter rf = 1m
+foreach touched 12 24
+  alter vf = $touched
+  op
+  let r1_mw = (v(th) - v(v33)) * (v(th) - v(v33)) / 4.7k * 1e3
+  let r2_mw = (v(th) - v(mid)) * (v(th) - v(mid)) / 2.37k * 1e3
+  let clamp_ma = (v(th) - v(mid)) / 2.37k * 1e3
+  let into_3v3_ma = clamp_ma + (v(th) - v(v33)) / 4.7k * 1e3
+  echo thermistor wire at $touched V
+  print v(adc) clamp_ma into_3v3_ma r1_mw r2_mw
+end
+.endc
+.end

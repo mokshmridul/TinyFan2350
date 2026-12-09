@@ -1,219 +1,243 @@
-TinyFan2350 v1.3 - output of the decks in this folder
+TinyFan2350 v1.4 - output of the decks in this folder
 ngspice as bundled with KiCad 10.0.8, default options, 27 C unless a deck sets a temperature.
-Volts, amps, watts, seconds; *_ns values are nanoseconds, *_ma values are milliamps.
-
-== power_two_20_led_rgb_strips.cir
-    fan1_v = 2.373886e+01
-    fan2_v = 2.373290e+01
-    fan3_v = 2.374545e+01
-    fan4_v = 2.374424e+01
-    fan5_v = 2.376024e+01
-    led1_v = 4.827069e+00
-    led2_v = 4.832149e+00
-    i_vin = 3.000000e+00
-    i_5v = 2.400000e+00
-    p_in = 8.400000e+01
-    p_loss = 1.175931e+00
-
-== power_two_20_led_rgbw_strips.cir
-    fan1_v = 2.373886e+01
-    fan2_v = 2.373290e+01
-    fan3_v = 2.374545e+01
-    fan4_v = 2.374424e+01
-    fan5_v = 2.376024e+01
-    led1_v = 4.766225e+00
-    led2_v = 4.772999e+00
-    i_vin = 3.000000e+00
-    i_5v = 3.200000e+00
-    p_in = 8.800000e+01
-    p_loss = 1.504234e+00
-
-== power_every_port_at_its_limit.cir
-    fan1_v = 4.758465e+00
-    fan2_v = 4.748237e+00
-    fan3_v = 2.364693e+01
-    fan4_v = 2.364145e+01
-    fan5_v = 2.365317e+01
-    led1_v = 2.361285e+01
-    led2_v = 4.661414e+00
-    i_vin = 4.800000e+00
-    i_5v = 4.200000e+00
-    p_in = 1.362000e+02
-    p_loss = 3.108258e+00
-
-== thermal_estimate.cir
-case 1: five fans on VIN and two 20-LED RGB strips on 5 V
-    v(fuse1) = 8.131195e+00
-    v(fuse2) = 6.985740e+00
-    v(left) = 5.704314e+00
-    v(mid) = 3.921470e+00
-    v(right) = 2.473252e+00
-case 2: every port at its limit
-    v(fuse1) = 2.389247e+01
-    v(fuse2) = 2.169702e+01
-    v(left) = 1.597672e+01
-    v(mid) = 9.698582e+00
-    v(right) = 5.885036e+00
+Volts, amps, watts, seconds; *_ns values are nanoseconds, *_us microseconds, *_ma milliamps, *_mv millivolts,
+*_mw milliwatts, *_uj microjoules.
 
 == fan_switching.cir
 supply 24 V
-    drain_peak_capacitive_fan = 2.399872e+01
-    drain_peak_inductive_fan = 2.439106e+01
-    inrush_peak = 2.241487e+01
-    inrush_above_5a_ns = 2.002940e+03
-supply 26.4 V
-    drain_peak_capacitive_fan = 2.639859e+01
-    drain_peak_inductive_fan = 2.679799e+01
-    inrush_peak = 2.463869e+01
-    inrush_above_5a_ns = 2.037870e+03
-
-== fan_pwm_line.cir
-    pwm_low = -3.71611e-02
-    pwm_high = 5.243506e+00
-    rise_time = 1.010068e-06
-    fall_time = 4.799664e-09
+    drain_peak_capacitive_fan = 2.399988e+01
+    drain_peak_inductive_fan = 3.423004e+01
+    drain_peak_with_diode = 2.434428e+01
+    avalanche_uj = 2.384919e+02
+    avalanche_peak_a = 5.802425e-01
+    led_reverse_peak = 2.923003e+01
+    led_reverse_steady = 1.899984e+01
+    inrush_peak = 2.245569e+01
+    gate_rise_us = 9.648528e-01
+supply 12 V
+    drain_peak_capacitive_fan = 1.199994e+01
+    drain_peak_inductive_fan = 3.419615e+01
+    drain_peak_with_diode = 1.232264e+01
+    avalanche_uj = 4.653185e+01
+    avalanche_peak_a = 2.819009e-01
+    led_reverse_peak = 2.919615e+01
+    led_reverse_steady = 6.999922e+00
+    inrush_peak = 1.129842e+01
+    gate_rise_us = 8.743432e-01
 
 == tach_input.cir
-tach wire at 0.2 V at 0 C
-    v(pina) = 4.665103e-01
-    v(pinb) = 4.669751e-01
-    v(pinc) = 7.159802e-01
-tach wire at 0.2 V at 25 C
-    v(pina) = 4.665274e-01
-    v(pinb) = 4.670576e-01
-    v(pinc) = 6.558969e-01
-tach wire at 0.2 V at 60 C
-    v(pina) = 4.665527e-01
-    v(pinb) = 4.671790e-01
-    v(pinc) = 5.711650e-01
-tach wire at 0.4 V at 0 C
-    v(pina) = 6.493385e-01
-    v(pinb) = 6.504896e-01
-    v(pinc) = 9.127124e-01
-tach wire at 0.4 V at 25 C
-    v(pina) = 6.493577e-01
-    v(pinb) = 6.506717e-01
-    v(pinc) = 8.524183e-01
-tach wire at 0.4 V at 60 C
-    v(pina) = 6.493860e-01
-    v(pinb) = 6.509400e-01
-    v(pinc) = 7.674114e-01
-tach wire at 26.4 V at 0 C
-    v(pina) = 3.300044e+00
-    v(pinb) = 3.300044e+00
-    v(pinc) = 3.300011e+00
-tach wire at 26.4 V at 25 C
-    v(pina) = 3.300424e+00
-    v(pinb) = 3.300424e+00
-    v(pinc) = 3.300107e+00
-tach wire at 26.4 V at 60 C
-    v(pina) = 3.305894e+00
-    v(pinb) = 3.305894e+00
-    v(pinc) = 3.301706e+00
-fan output switching at 200 Hz with 150 pF on the wire
-    pin_low = 4.670454e-01
-    pin_high = 3.299799e+00
-    rise_time = 3.955870e-05
-    fall_time = 7.064336e-06
+supply 24 V, fan and tach output am
+    pin_max = 2.400674e+01
+    pin_min = -1.34215e+00
+    pin_while_off = 2.397494e+01
+    out_of_pin_ma = 1.056418e+02
+supply 24 V, fan and tach output an
+    pin_max = 2.320394e+01
+    pin_min = -8.55396e-01
+    pin_while_off = 2.318301e+01
+    out_of_pin_ma = 1.793342e+01
+supply 24 V, fan and tach output bm
+    pin_max = 3.430308e+01
+    pin_min = 2.411977e-03
+    pin_while_off = 2.397509e+01
+    out_of_pin_ma = 7.529960e+00
+supply 24 V, fan and tach output bn
+    pin_max = 2.345861e+01
+    pin_min = 1.042000e-02
+    pin_while_off = 2.318300e+01
+    out_of_pin_ma = 8.126213e+00
+supply 24 V, fan and tach output am, pin conducting above 6 V
+    into_pin_ma = 3.625761e+02
+supply 24 V, fan and tach output an, pin conducting above 6 V
+    into_pin_ma = 1.438947e+00
+supply 24 V, fan and tach output bm, pin conducting above 6 V
+    into_pin_ma = 5.911038e+02
+supply 24 V, fan and tach output bn, pin conducting above 6 V
+    into_pin_ma = 1.193125e+00
+supply 12 V, fan and tach output am
+    pin_max = 1.202025e+01
+    pin_min = -9.78342e-01
+    pin_while_off = 1.198945e+01
+    out_of_pin_ma = 3.837940e+01
+supply 12 V, fan and tach output an
+    pin_max = 1.200341e+01
+    pin_min = -8.43028e-01
+    pin_while_off = 1.198441e+01
+    out_of_pin_ma = 1.606134e+01
+supply 12 V, fan and tach output bm
+    pin_max = 3.422498e+01
+    pin_min = -5.71875e-01
+    pin_while_off = 1.198953e+01
+    out_of_pin_ma = 7.488717e+00
+supply 12 V, fan and tach output bn
+    pin_max = 2.259011e+01
+    pin_min = -5.37288e-01
+    pin_while_off = 1.198449e+01
+    out_of_pin_ma = 8.001033e+00
+supply 12 V, fan and tach output am, pin conducting above 6 V
+    into_pin_ma = 1.084524e+02
+supply 12 V, fan and tach output an, pin conducting above 6 V
+    into_pin_ma = 1.013252e+00
+supply 12 V, fan and tach output bm, pin conducting above 6 V
+    into_pin_ma = 2.950314e+02
+supply 12 V, fan and tach output bn, pin conducting above 6 V
+    into_pin_ma = 1.131171e+00
+supply 5 V, fan and tach output am
+    pin_max = 5.026804e+00
+    pin_min = -7.03534e-01
+    pin_while_off = 4.997922e+00
+    out_of_pin_ma = 4.190621e+00
+supply 5 V, fan and tach output an
+    pin_max = 5.024417e+00
+    pin_min = -6.87772e-01
+    pin_while_off = 5.003542e+00
+    out_of_pin_ma = 3.242171e+00
+supply 5 V, fan and tach output bm
+    pin_max = 3.416518e+01
+    pin_min = -5.88821e-01
+    pin_while_off = 4.997954e+00
+    out_of_pin_ma = 7.463831e+00
+supply 5 V, fan and tach output bn
+    pin_max = 1.906934e+01
+    pin_min = -5.66826e-01
+    pin_while_off = 5.003574e+00
+    out_of_pin_ma = 7.976922e+00
+supply 5 V, fan and tach output am, pin conducting above 6 V
+    into_pin_ma = 1.764757e+00
+supply 5 V, fan and tach output an, pin conducting above 6 V
+    into_pin_ma = 7.544743e-01
+supply 5 V, fan and tach output bm, pin conducting above 6 V
+    into_pin_ma = 1.223243e+02
+supply 5 V, fan and tach output bn, pin conducting above 6 V
+    into_pin_ma = 1.060443e+00
 
-== tach_pwm_edges.cir
-fan a with an open-drain tach output
-    v12_pin_max = 3.414088e+00
-    v12_pin_min = -1.25012e+00
-    v12_clamp_ma = 8.812226e+01
-    alone_pin_max = 3.973846e+00
-    alone_pin_min = -1.38895e+00
-    alone_clamp_ma = 1.144684e+02
-    v13_pin_max = 3.300560e+00
-    v13_pin_min = 3.868757e-01
-    v13_clamp_ma = 1.062691e-03
-fan a with an NPN tach output
-    v12_pin_max = 3.388248e+00
-    v12_pin_min = -8.54481e-01
-    v12_clamp_ma = 1.771021e+01
-    alone_pin_max = 3.797304e+00
-    alone_pin_min = -8.57629e-01
-    alone_clamp_ma = 1.819349e+01
-    v13_pin_max = 3.300547e+00
-    v13_pin_min = 3.962398e-01
-    v13_clamp_ma = 9.228523e-04
-fan b with an open-drain tach output
-    v12_pin_max = 6.612668e+00
-    v12_pin_min = -7.24173e-01
-    v12_clamp_ma = 2.436133e+00
-    alone_pin_max = 7.948364e+00
-    alone_pin_min = 2.619154e-03
-    alone_clamp_ma = 2.466505e-01
-    v13_pin_max = 3.300594e+00
-    v13_pin_min = 3.536530e-01
-    v13_clamp_ma = 1.753889e-03
-fan b with an NPN tach output
-    v12_pin_max = 3.783467e+00
-    v12_pin_min = -6.80958e-01
-    v12_clamp_ma = 6.767030e-01
-    alone_pin_max = 5.805703e+00
-    alone_pin_min = 1.284180e-02
-    alone_clamp_ma = 1.164017e-01
-    v13_pin_max = 3.300571e+00
-    v13_pin_min = 3.633096e-01
-    v13_clamp_ma = 1.503672e-03
+== indicator_led.cir
+supply 24 V, LED breaks down at 60 V
+    reverse_v = 1.899971e+01
+    led_ma = 1.899975e-08
+    fan_v = 2.879988e-04
+supply 24 V, LED breaks down at 20 V
+    reverse_v = 1.899971e+01
+    led_ma = 2.246797e-08
+    fan_v = 2.879992e-04
+supply 24 V, LED breaks down at 15 V
+    reverse_v = 1.558169e+01
+    led_ma = 1.265940e+01
+    fan_v = 1.519398e+00
+supply 24 V, LED breaks down at 10 V
+    reverse_v = 1.078288e+01
+    led_ma = 3.043288e+01
+    fan_v = 3.652190e+00
+supply 24 V, LED breaks down at 7 V
+    reverse_v = 7.888891e+00
+    led_ma = 4.115141e+01
+    fan_v = 4.938398e+00
+supply 12 V, LED breaks down at 60 V
+    reverse_v = 6.999928e+00
+    led_ma = 6.999965e-09
+    fan_v = 7.199999e-05
+supply 12 V, LED breaks down at 20 V
+    reverse_v = 6.999928e+00
+    led_ma = 6.999965e-09
+    fan_v = 7.199999e-05
+supply 12 V, LED breaks down at 15 V
+    reverse_v = 6.999928e+00
+    led_ma = 6.999965e-09
+    fan_v = 7.199999e-05
+supply 12 V, LED breaks down at 10 V
+    reverse_v = 6.999928e+00
+    led_ma = 6.999965e-09
+    fan_v = 7.199999e-05
+supply 12 V, LED breaks down at 7 V
+    reverse_v = 6.997895e+00
+    led_ma = 9.680692e-03
+    fan_v = 6.528376e-04
+
+== fan_pwm_line.cir
+    pwm_low = 1.792884e-04
+    pwm_high = 5.190738e+00
+    rise_time = 9.764824e-07
+    fall_time = 2.905082e-08
+    low_time_us = 4.597970e+00
+    led_ma = 1.386383e+01
 
 == led_data.cir
-series resistor 100 ohm load 50p
-    width200_ns = 1.635283e+02
-    width250_ns = 2.136260e+02
-    width833_ns = 7.966740e+02
-    low_level = 4.197832e-01
-series resistor 100 ohm load 100p
-    width200_ns = 1.395820e+02
-    width250_ns = 1.902110e+02
-    width833_ns = 7.738460e+02
-    low_level = 4.197832e-01
-series resistor 100 ohm load 150p
-    width200_ns = 1.140193e+02
-    width250_ns = 1.655270e+02
-    width833_ns = 7.508360e+02
-    low_level = 4.197832e-01
-series resistor 100 ohm load 200p
-    width200_ns = 8.709060e+01
-    width250_ns = 1.396020e+02
-    width833_ns = 7.277040e+02
-    low_level = 4.197832e-01
-series resistor 330 ohm load 50p
-    width200_ns = 1.504471e+02
-    width250_ns = 2.007540e+02
-    width833_ns = 7.839470e+02
-    low_level = 4.197832e-01
-series resistor 330 ohm load 100p
-    width200_ns = 1.091957e+02
-    width250_ns = 1.612550e+02
-    width833_ns = 7.469510e+02
-    low_level = 4.197832e-01
-series resistor 330 ohm load 150p
-    width200_ns = 6.328260e+01
-    width250_ns = 1.181240e+02
-    width833_ns = 7.103360e+02
-    low_level = 4.197832e-01
-series resistor 330 ohm load 200p
-    width200_ns = 1.226080e+01
-    width250_ns = 7.100100e+01
-    width833_ns = 6.733710e+02
-    low_level = 4.197832e-01
+load 50p
+    width200_ns = 1.849533e+02
+    width250_ns = 2.349540e+02
+    width833_ns = 8.179540e+02
+    low_level = 0.000000e+00
+    high_level = 5.000000e+00
+load 100p
+    width200_ns = 1.697856e+02
+    width250_ns = 2.198820e+02
+    width833_ns = 8.029140e+02
+    low_level = 0.000000e+00
+    high_level = 5.000000e+00
+load 150p
+    width200_ns = 1.536136e+02
+    width250_ns = 2.043850e+02
+    width833_ns = 7.878740e+02
+    low_level = 0.000000e+00
+    high_level = 4.999999e+00
+load 200p
+    width200_ns = 1.354547e+02
+    width250_ns = 1.877030e+02
+    width833_ns = 7.728340e+02
+    low_level = 0.000000e+00
+    high_level = 4.999957e+00
+load 400p
+    width200_ns = 3.985210e+01
+    width250_ns = 1.029920e+02
+    width833_ns = 7.122910e+02
+    low_level = 0.000000e+00
+    high_level = 4.985360e+00
 
-== led_low_level.cir
-    v(bufa) = 4.197832e-01
-    v(bufb) = 1.092237e+00
-    v(bufc) = 5.045794e-01
-    v(bufd) = 2.911912e+00
-    pad_current_ma = 9.745142e+00
+== rgb_channel.cir
+    strip_on_us_for_2us = 2.649610e+00
+    strip_on_us_for_4us = 4.650910e+00
+    strip_on_us_for_20us = 2.065087e+01
+    turn_on_delay_us = 2.018300e-01
+    turn_off_delay_us = 8.527000e-01
+    node_low = 2.118644e-02
+    gate_high = 4.999998e+00
+    drain_on = 2.585619e-02
+    drain_peak = 2.478133e+01
 
-== usb_only_leakage.cir
-rail load 10 ohm
-    v(rail) = 1.007254e-01
-    pin_current_ma = 5.036269e+00
-rail load 250 ohm
-    v(rail) = 1.336976e+00
-    pin_current_ma = 2.673952e+00
-rail load 10k ohm
-    v(rail) = 2.772824e+00
-    pin_current_ma = 1.386412e-01
+== thermistor_input.cir
+board at 25 C, thermistor 100k ohm
+    v(adc) = 3.151840e+00
+    error_mv = -2.25932e-02
+    error_one_diode_mv = -1.75243e-01
+board at 25 C, thermistor 24.9k ohm
+    v(adc) = 2.776002e+00
+    error_mv = -1.11642e-02
+    error_one_diode_mv = -1.61564e-01
+board at 25 C, thermistor 6.71k ohm
+    v(adc) = 1.940661e+00
+    error_mv = -5.37229e-03
+    error_one_diode_mv = -1.31161e-01
+board at 60 C, thermistor 100k ohm
+    v(adc) = 3.151701e+00
+    error_mv = -1.61074e-01
+    error_one_diode_mv = -2.22753e+00
+board at 60 C, thermistor 24.9k ohm
+    v(adc) = 2.775999e+00
+    error_mv = -1.40828e-02
+    error_one_diode_mv = -2.05368e+00
+board at 60 C, thermistor 6.71k ohm
+    v(adc) = 1.940661e+00
+    error_mv = -5.46198e-03
+    error_one_diode_mv = -1.66727e+00
+thermistor wire at 12 V
+    v(adc) = 3.878408e+00
+    clamp_ma = 3.426830e+00
+    into_3v3_ma = 5.277892e+00
+    r1_mw = 1.610424e+01
+    r2_mw = 2.783129e+01
+thermistor wire at 24 V
+    v(adc) = 3.925609e+00
+    clamp_ma = 8.470202e+00
+    into_3v3_ma = 1.287445e+01
+    r1_mw = 9.116797e+01
+    r2_mw = 1.700340e+02

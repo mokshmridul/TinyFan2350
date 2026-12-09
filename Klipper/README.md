@@ -8,6 +8,10 @@
 6. [Pinout](#6-pinout)
 7. [Notes](#7-notes)
 
+This page is for board **v1.4**. The connectors are wired differently from v1.3, and so are several GPIOs:
+a plug or a config file made for v1.3 does not fit. The v1.3 pages are in
+[release v1.31](https://github.com/mokshmridul/TinyFan2350/tree/v1.31).
+
 ## 1. Flash the RP2350-Zero
 
 [Katapult](https://github.com/Arksine/katapult) is a small bootloader that stays on the RP2350. With it, Klipper is
@@ -94,7 +98,8 @@ Klipper is flashed directly with the BOOT button.
 
 ## 2. Set the jumpers
 
-Every fan has a MODE and a VOLT jumper below its connector, every LED port has a VOLT jumper.
+Every fan has a MODE jumper under its connector (printed `2P  4P`) and a VOLT jumper beside it (printed `+24V  V  +5V`).
+Each of the three LED ports has a VOLT jumper (printed `+5V  V  +24V`). `+24V` on the board means the VIN input.
 
 ![Jumpers](../Images/TinyFan2350_Jumpers.png)
 
@@ -102,13 +107,19 @@ Every fan has a MODE and a VOLT jumper below its connector, every LED port has a
 
 ![Wiring](../Images/TinyFan2350_Wiring.png)
 
-- **Power:** the RP2350-Zero runs from its USB-C cable. VIN and 5V only feed the fans and LEDs, so the board works
-  with one of them, both, or (for the thermistors alone) neither.
-- **Fans:** every fan needs a **4-position JST-XH housing**. A 2-wire fan uses positions 1-2, a 3-wire fan 1-3; a PC fan
-  plug or a smaller XH housing does not fit the shrouded header properly. In 2/3 mode pin 1 is the switched side of
-  the fan, not ground: never connect it to the frame or to another ground.
-- **LED strips:** the data signal needs the **5V input powered**, also when the strip itself runs from VIN.
-  Keep the wire to the first LED short (about 1 m at most).
+- **Power:** the RP2350-Zero runs from its USB-C cable. The **5V input is always needed**: it feeds the drivers of
+  all fan and LED outputs, so without it no port can be switched. VIN (12V or 24V) is only needed for ports whose
+  VOLT jumper points to `+24V`. Neither input is protected against reversed polarity.
+- **Fans:** every fan needs a **4-position JST-XH housing**: pin 1 V+, pin 2 GND, pin 3 TACH, pin 4 PWM. That is
+  **not** the order of v1.3 or of a PC fan plug, where pin 1 is GND: a plug wired for v1.3 feeds the fan backwards.
+  A 2-wire fan uses positions 1-2.
+- **Fans on 2P: no tach wire.** On 2P the board switches the fan's minus wire. While the fan is off, its tach wire
+  then carries the fan voltage, and on this board that wire goes straight to the RP2350. With a 12V or 24V fan
+  that is two to four times what the pin is rated for and can destroy it. Pull the tach contact out of the plug,
+  or do not crimp it. See [Notes](#7-notes).
+- **LED strips:** ARGB1 and ARGB2 take addressable strips (pin 1 V+, pin 2 DATA, pin 3 GND). RGB takes a plain
+  4-wire strip with a common plus (pin 1 V+, pin 2 B, pin 3 G, pin 4 R). Keep the data wire to the first LED short
+  (about 1.5 m at most).
 - **Switch both supplies off and unplug USB** before you plug or unplug anything.
 
 ## 4. Klipper config
@@ -121,13 +132,12 @@ serial: /dev/serial/by-id/usb-Klipper_rp2350_XXXX-if00
 restart_method: command
 ```
 
-The file defines the MCU, its temperature sensor, the onboard LED and a name for every pin (`FAN1_PWM`, `FAN1_RPM`, `LED1`, `TH1`, `EXP1`, ...),
-plus a commented example for every port.
+The file defines the MCU, its temperature sensor, the onboard LED and a name for every pin (`FAN1_PWM`, `FAN1_RPM`,
+`ARGB1`, `RGB`, `TH1`, ...), plus a commented example for every port.
 
 ## 5. Ports in Klipper
 
-Examples, one per kind of port. They are alternatives: use each pin in one section only (FAN5, for instance,
-cannot be the cooling fan and a chamber fan at the same time).
+Examples, one per kind of port. They are alternatives: use each pin in one section only.
 
 **4-pin PWM fan** (MODE jumper 4P)
 ```
@@ -142,60 +152,50 @@ off_below: 0.10
 Every fan has its own GPIO and hardware PWM slice, so all 5 fans run at independent speeds.
 If the MCU is unpowered or resetting, 4-pin fans run at full speed.
 
-**3-pin fan** (MODE jumper 2/3)
+**2-pin or 3-pin fan** (MODE jumper 2P)
 ```
 [fan_generic tinyfan_fan2]
 pin: tinyfan:FAN2_PWM
-tachometer_pin: ^tinyfan:FAN2_RPM
-tachometer_ppr: 2
 hardware_pwm: true
 cycle_time: 0.01
 kick_start_time: 0.5
 off_below: 0.20
 ```
-The fan GND is switched, so the RPM reading is only valid at 100% speed. Below that the number is wrong; the fan
-and the board are fine.
+No `tachometer_pin` here: a fan on 2P must not have its tach wire connected. Keep `cycle_time` at 0.01 or longer.
+The outputs have no flyback diode, so every switch-off of an inductive fan loads the MOSFET; at 25 kHz that
+would overheat it.
 
-**2-pin fan** (MODE jumper 2/3)
+**3-pin fan with RPM reading** (MODE jumper 4P)
+
+A 3-pin fan on 4P runs at full speed whenever its supply is on, and its tach wire is safe to connect there.
+To read the RPM without controlling the fan:
 ```
 [fan_generic tinyfan_fan3]
 pin: tinyfan:FAN3_PWM
-hardware_pwm: true
-cycle_time: 0.01
-kick_start_time: 0.5
-off_below: 0.20
+tachometer_pin: ^tinyfan:FAN3_RPM
+tachometer_ppr: 2
 ```
+The `pin` only keeps Klipper satisfied; it does not change the fan's speed in this position.
 
-**Cooling fan for the board itself** (40 mm fan on the [fan bridge](../Mount#fan-bridge-optional))
-
-The simple and safe way needs no config at all: plug a 2- or 3-pin fan into any fan port and set that port's MODE
-jumper to **4P**. The fan then runs whenever its supply is on, whatever the MCU and Klipper are doing.
-That port counts as one of the five, and its current counts towards the fuse.
-
-If you would rather have it switched (2-pin fan on FAN5, MODE jumper 2/3):
+**Addressable LED strip** (ARGB1 / ARGB2)
 ```
-[temperature_fan tinyfan_cooling]
-pin: tinyfan:FAN5_PWM
-sensor_type: temperature_mcu
-sensor_mcu: tinyfan
-min_temp: 0
-max_temp: 100
-target_temp: 45
-control: watermark
-```
-The fan starts when the RP2350 reads more than 47 °C and stops below 43 °C. Mind what this does not do: the RP2350's
-own temperature says little about the fuses and connectors, and the fan stops whenever the MCU resets or Klipper is
-not running. The MCU temperature can only be read by one section: delete `[temperature_sensor TinyFan2350]` from
-`TinyFan2350.cfg` when you use this.
-
-**Addressable LED strip** (LED1 / LED2)
-```
-[neopixel tinyfan_led1]
-pin: tinyfan:LED1
+[neopixel tinyfan_argb1]
+pin: tinyfan:ARGB1
 chain_count: 20
 color_order: GRB
 ```
-`chain_count` is the number of LEDs on that port. The 5V input has to be on for the data signal, see [Wire it](#3-wire-it).
+`chain_count` is the number of LEDs on that port.
+
+**Plain RGB strip** (RGB)
+```
+[neopixel tinyfan_rgb]
+pin: tinyfan:RGB
+chain_count: 1
+color_order: RGB
+```
+A WS2811 on the board is the one "pixel"; its three outputs switch the strip's red, green and blue through MOSFETs.
+The whole strip shows one colour, set with `SET_LED LED=tinyfan_rgb RED=1 GREEN=0.4 BLUE=0`. If red and blue come
+out swapped, the strip is wired the other way round: use `color_order: BGR`.
 
 **Thermistor** (TH1 - TH4)
 ```
@@ -207,29 +207,40 @@ min_temp: -10
 max_temp: 100
 ```
 
-**EXP header** (GND, 3V3, GP12 - GP15, 3.3V logic only)
-```
-[gcode_button tinyfan_button]
-pin: ^!tinyfan:EXP1
-press_gcode:
-    M117 button pressed
-```
-
 ## 6. Pinout
 
 ![Pinout](../Images/TinyFan2350_Pinout.png)
 
+|Port|GPIO|Port|GPIO|
+|---|---|---|---|
+|FAN1 PWM / TACH|GP0 / GP1|ARGB1|GP13|
+|FAN2 PWM / TACH|GP2 / GP3|ARGB2|GP12|
+|FAN3 PWM / TACH|GP4 / GP5|RGB|GP10|
+|FAN4 PWM / TACH|GP6 / GP7|TH1 / TH2|GP29 / GP28|
+|FAN5 PWM / TACH|GP9 / GP8|TH3 / TH4|GP27 / GP26|
+
+GP11, GP14 and GP15 are not connected; GP16 is the LED on the module.
+
 ## 7. Notes
 
-- **RP2350 A2 errata (E9):** early RP2350 chips (marked `A2`) have a GPIO input leakage bug. The fan gates have 4.7k pull-downs and the tacho inputs use pull-ups, so they are fine. Check that the thermistors read room temperature correctly; modules with `A4` chips are not affected.
-- **Fail-safe behaviour:** without a running MCU (USB unplugged, reset, Klipper stopped), 2/3-mode fans are OFF and
-  4P-mode fans are at FULL speed. Use 4P for anything that must keep cooling.
-- **Fuses:** mini blade (ATM) fuses, 5A max each. Load a fuse to 75% of its rating at most, so 3.75A per input at the very
-  most (5 x 0.6A fans = 3A -> 4A fuse).
-- **LED ports:** 3A is the limit of one connector; all 5V loads together have to fit the 5V fuse. 20 LEDs at full white
-  take about 1.2A (RGB) or 1.6A (RGBW).
-- **Cooling:** in a warm electronics bay, or with the ports loaded close to their limits, fit a 40 mm fan on the
-  [fan bridge](../Mount#fan-bridge-optional). Klipper's temperature readings do not protect the board: a thermistor or
-  the MCU temperature can switch a fan, but neither watches the fuses or connectors.
-- **Thermistor inputs** are not protected against overvoltage: keep their wires away from 12/24V wiring.
+- **The tach inputs are not protected.** v1.0 - v1.3 had a diode or a transistor between each fan's tach wire and
+  the RP2350; v1.4 connects them directly. That is fine for a fan on 4P, whose tach output only ever pulls to
+  ground. On 2P the wire follows the fan's switched minus up to the fan voltage: simulated 24.0 V at the pin with a
+  24 V fan, and the fan can push several hundred mA into it ([Simulation](../Simulation#tach-input)). The RP2350
+  allows 5.5 V. So: tach only on 4P.
+- **Fail-safe behaviour:** without a running MCU (USB unplugged, reset, Klipper stopped), 2P fans are OFF and
+  4P fans are at FULL speed. Use 4P for anything that must keep cooling. The same happens while the 5V input is off.
+  LED strips keep their last colour as long as their supply stays on.
+- **RP2350 A2 errata (E9):** early RP2350 chips (marked `A2`) have a GPIO input leakage bug. The fan and LED outputs
+  have 4.7k pull-downs and the tacho inputs use pull-ups, so they are fine. Check that the thermistors read room
+  temperature correctly; modules with `A4` chips are not affected.
+- **Fuses:** two soldered 1206 chip fuses, 5A in the parts list. That makes 3.75A the most an input should carry
+  continuously, see [Build it](../Production#limits-and-safety). The board's print allows 12A per input; its
+  copper does not.
+- **Green LEDs:** the LED beside a fan port is lit while that port's MOSFET is on. On 2P it follows the fan's
+  speed. On 4P it is the other way round: dark at full speed, brightest when the fan is told to stop.
+- **LED ports:** 3A is the limit of one connector; all loads on an input together have to fit its fuse. 20 LEDs at
+  full white take about 1.2A (RGB) or 1.6A (RGBW).
+- **Thermistor inputs** are protected by two resistors and a diode pair each. A thermistor wire that touches 12V does
+  no harm; 24V overloads one resistor after a while. Keep the wires away from 12/24V wiring all the same.
 - More in [Limits and safety](../Production#limits-and-safety).

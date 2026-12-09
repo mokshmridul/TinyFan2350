@@ -1,5 +1,8 @@
 # Build it
 
+Board **v1.4**. Read [Known issues in v1.4](#known-issues-in-v14) before you order: the board has not been
+built yet, and three of the issues decide how it may be used.
+
 ## Order the PCB
 
 Files in this folder:
@@ -7,159 +10,203 @@ Files in this folder:
 |File|Use|
 |---|---|
 |[GERBER-TinyFan2350.zip](./GERBER-TinyFan2350.zip)|the PCB (Gerbers + drill)|
-|[JLC-Economic-BOM-bottom.csv](./JLC-Economic-BOM-bottom.csv)|JLCPCB assembly: parts list|
-|[JLC-Economic-CPL-bottom.csv](./JLC-Economic-CPL-bottom.csv)|JLCPCB assembly: part positions|
+|[JLC-Economic-BOM-top.csv](./JLC-Economic-BOM-top.csv)|JLCPCB assembly: parts list|
+|[JLC-Economic-CPL-top.csv](./JLC-Economic-CPL-top.csv)|JLCPCB assembly: part positions|
 |[TinyFan2350_Schematic.pdf](./TinyFan2350_Schematic.pdf)|schematic (one A2 page)|
 
 **PCB only** (e.g. [jlcpcb](https://jlcpcb.com/) or [pcbway](https://www.pcbway.com/)): upload the Gerber zip.
-2 layers, 1.6 mm, 1 oz copper, **black** solder mask.
+2 layers, 1.6 mm, 1 oz copper. The project names no solder mask colour, so pick one; the pictures show green.
 
 **PCB with the SMD parts fitted (JLCPCB Economic assembly)** - you only solder the through-hole parts:
-1. Upload the Gerber zip, enable **PCB Assembly**, choose **Economic**, assembly side **Bottom Side**.
+1. Upload the Gerber zip, enable **PCB Assembly**, choose **Economic**, assembly side **Top Side**.
 2. Upload the BOM and the CPL file.
-3. Check every part in the placement preview: Q1-Q12 (SOT-23) and the cathode bar of D1, D2 and D4-D8
-   (D14 works either way round). If JLC shows a part rotated, fix it in the preview (usually 180°).
+3. Check every part in the placement preview: Q1 - Q8 and D1 - D4 (SOT-23), the cathode mark of the LEDs D5 - D9,
+   and pin 1 of U2 - U5. If JLC shows a part rotated, fix it in the preview (usually 180° or 90°).
 
-All 47 SMD parts are JLCPCB **Basic** parts, so there are no extended-part fees. Check that again in the JLC BOM step:
-the library class and the stock of a part can change. If a part is out of stock, pick the same part from another
-maker rather than a different type.
+Of the 73 SMD parts, 54 are JLCPCB **Basic** parts (7 types). The other 19 are **Extended** parts (6 types), and
+JLCPCB charges a fee for every Extended type. The schematic names a value or a type for each part but no maker, so
+the BOM picks one: check each line in the JLC BOM step, where the library class and the stock can change. Two lines
+differ from the schematic on purpose:
+
+- **F1 F2:** the schematic gives the fuses no rating. The BOM fits 5 A, see [Limits and safety](#limits-and-safety).
+- **R14 R17 R20 R23 R26 R35 R37 R39:** the schematic says 500 Ω, which is not a standard value. The BOM fits 510 Ω.
 
 ## Parts
 
 |Reference|Qty|Part|LCSC|Fitted by|
 |---|---|---|---|---|
-|Q1 - Q5|5|AO3400A (SOT-23)|C20917|JLCPCB|
-|Q6 - Q12|7|2N7002 (SOT-23)|C8545|JLCPCB|
-|D4 - D8|5|B5819W SL (SOD-123)|C8598|JLCPCB|
-|D1 D2|2|SS54 (SMA)|C22452|JLCPCB|
-|D14|1|P6SMB6.8CA (SMB)|C78395|JLCPCB|
-|R3 - R11, R14 - R18|14|4.7k 0603|C23162|JLCPCB|
-|R1 R2|2|100R 0603|C22775|JLCPCB|
-|R12 R13|2|470R 0603|C23179|JLCPCB|
-|C4 - C7|4|100nF 0603|C14663|JLCPCB|
-|C8 - C12|5|1nF 50V X7R 0603|C1588|JLCPCB|
-|C1|1|100uF 35V radial 8mm, pitch 3.5|-|you|
-|C2|1|100uF 16V radial 6.3mm, pitch 2.5|-|you|
-|F1 F2|2|Keystone 3568 mini blade fuse holder|C5249699 (verify)|you|
-|F1 F2 fuse|2|ATM mini blade fuse, 3-5A|-|you|
-|J1 J2|2|Screw terminal 2-pin, 5.08mm|-|you|
-|J3 - J7|5|JST B4B-XH-A|C144395 (verify)|you|
-|J8 J9|2|JST B3B-XH-A|C144394 (verify)|you|
-|J10 - J13|4|JST B2B-XH-A|C158012 (verify)|you|
-|JP1 - JP12|12|Pin header 1x3 2.54mm + jumper cap|C2937625 (verify)|you|
-|J14|1|Pin header 1x6 2.54mm|C492405 (verify)|you|
+|Q1 - Q8|8|AO3400A (SOT-23)|C20917|JLCPCB|
+|D1 - D4|4|BAV99 (SOT-23)|C2500|JLCPCB|
+|R1 R4 R7 R10 R13 R16 R19 R22 R25 R28 - R33 R40 - R42|18|4.7k 0603|C23162|JLCPCB|
+|R14 R17 R20 R23 R26 R35 R37 R39|8|510R 0603|C23193|JLCPCB|
+|R15 R18 R21 R24 R27|5|150R 0603|C22808|JLCPCB|
+|R34 R36 R38|3|330R 0603|C23138|JLCPCB|
+|C1 - C8|8|100nF 50V X7R 0603|C14663|JLCPCB|
+|R2 R3 R5 R6 R8 R9 R11 R12|8|2.37k 1% 0603|C25964 (Extended, verify)|JLCPCB|
+|D5 - D9|5|LED green 0603 (XL-1608UGC-04)|C965804 (Extended, verify)|JLCPCB|
+|U3 U5|2|74AHCT125PW (TSSOP-14)|C148198 (Extended, verify)|JLCPCB|
+|U4|1|74HC14PW (TSSOP-14)|C5606 (Extended, verify)|JLCPCB|
+|U2|1|WS2811 (SOP-8)|C114581 (Extended, verify)|JLCPCB|
+|F1 F2|2|Fuse 5A 32V fast, 1206 (Bourns SF-1206F500-2)|C48332 (Extended, verify)|JLCPCB|
+|J25 J26|2|Screw terminal 2-pin, 7.5mm pitch, pins for 1.4mm holes (the footprint is XINYA XY305B-7.5-2P, the 3D model DEGSON DG365-7.5-02P)|-|you|
+|J5 J10 J13 J16 J19 J20|6|JST B4B-XH-A|C144395 (verify)|you|
+|J22 J23|2|JST B3B-XH-A|C144394 (verify)|you|
+|J1 - J4|4|JST B2B-XH-A|C158012 (verify)|you|
+|J6 - J9 J11 J12 J14 J15 J17 J18 J21 J24 J29|13|Pin header 1x3 2.54mm + jumper cap|C2937625 (verify)|you|
 |U1 socket|2|Female header 1x9 2.54mm, 8.5mm high|C39576 (verify)|you|
 |U1 socket|1|Female header 1x5 2.54mm, 8.5mm high|C50950 (verify)|you|
 |U1|1|Waveshare RP2350-Zero (with pin headers)|-|plug in|
 
-The ten LCSC numbers of the SMD parts were checked on 2026-11-24 against a public copy of the JLCPCB parts
-library: all are listed as Basic. The ones marked *verify* were not checked.
+The seven Basic numbers were checked on 2026-12-08 against a public copy of the JLCPCB parts library; the six
+Extended parts are not on its list of Basic parts. The numbers marked *verify* were looked up on the web and are
+not confirmed: check the part, the package and the stock before you order.
 
 ## Solder the through-hole parts
 
-All through-hole parts go on the **top**: C1 C2, the fuse holders, the screw terminals (wire entry to the board edge),
-the JST connectors, the jumper and EXP headers and the three female headers for the RP2350-Zero.
+Everything is on the **top**; the bottom has no parts at all. Solder the screw terminals (wire entry towards the
+board edge), the JST connectors (as drawn on the board), the 13 jumper headers and the three female headers for the
+RP2350-Zero.
 
 ![Top side without the RP2350-Zero](../Images/TinyFan2350_top_no_module.png)
 
-The three female headers are the socket; nothing else sits under the module on the top side. On the bottom, the
-tach parts (Q8 - Q12, C8 - C12) sit between and next to the socket pins. They are already fitted when you solder
-the socket, so use little solder there and check for bridges afterwards.
+U5 and five small parts (R13, R16, R19, R22, C5) sit between the socket rows, under the module. The 8.5 mm
+sockets hold the module well clear of them.
 
-Solder the male pin headers onto the RP2350-Zero, then plug it in with the USB-C pointing off the board edge.
+Solder the male pin headers onto the RP2350-Zero, then plug it in with the USB-C pointing off the board edge,
+between the two screw terminals.
 
 ## First power-up
 
 Nobody has built this board yet, so bring the first one up step by step.
 
-1. Nothing connected: measure between VIN, 5V and GND at the screw terminals. None of them may be shorted.
-2. Set every jumper and fit the fuses. Check the polarity of both supplies with a multimeter before you connect them
-   (+ is the lower screw of each terminal). See [Set it up](../Klipper).
-3. Power one input at a time, with no fans or LEDs plugged in. A bench supply with a current limit is ideal.
-4. Plug in USB, flash the RP2350-Zero and start Klipper.
-5. Add the loads one by one. With the LEDs dark and Klipper running, the DATA pin of each LED port should read about
-   0.4 V against GND. A reading above 1 V leaves too little margin: replace that port's 2N7002 (Q6 or Q7).
-6. Run everything at full load for 15 minutes in the place where the board will live. Then check, with a thermometer
-   or carefully by hand, that the fuses, the screw terminals and the LED connectors are warm at most, not hot.
+1. Nothing connected: measure between the two screws of each terminal, and from the 5V screw to the VIN screw.
+   None of them may be shorted.
+2. Set every jumper, see [Set it up](../Klipper#2-set-the-jumpers).
+3. Check the polarity of both supplies with a multimeter before you connect them: **+ is the outer screw of each
+   terminal, GND the one next to the RP2350-Zero**. The board has no protection against a reversed supply.
+4. Power the 5V input alone, with nothing plugged in and no RP2350-Zero. A bench supply with a current limit is
+   ideal. The board should draw a few mA and every LED should stay dark. Then add VIN: it should draw nothing.
+5. Plug in the RP2350-Zero and its USB cable, flash it and start Klipper.
+6. Switch every fan output on and off from Klipper with no fan plugged in. The green LED beside a port lights
+   while that port's MOSFET is on: with a `pin:` that has no `!` it follows the fan speed, with `!` (4-pin fans)
+   it is the other way round, brightest when the fan is told to stop.
+7. Add the loads one by one. For the first 12V or 24V fan on **2P**, without its tach wire: switch it off and
+   measure the voltage across the 150 Ω resistor below that port's LED (R15, R18, R21, R24, R27 for FAN1 - FAN5).
+   It has to read 0 mV. Every 150 mV is 1 mA that flows backwards through the LED into the 5V rail (see
+   [Known issues](#known-issues-in-v14)); do not run a board like that.
+8. Run everything at full load for 15 minutes in the place where the board will live. Then check, with a
+   thermometer or carefully by hand, that the fuses, the screw terminals and the right-hand board edge, where VIN
+   runs, are warm at most, not hot.
 
 ## Board
 
-- 100 x 65 mm, 4x M3 mounting holes 3.5 mm from the edges (93 x 58 mm)
-- 2 layers, 1 oz copper, 1.6 mm FR4, black solder mask, white silkscreen
-- All SMD parts on the bottom, all through-hole parts on the top
-- Tracks: 1.0 mm to every fan port; the VIN and 5V trunks are 1.2 - 2.0 mm wide (5V: 2.0 mm), the last piece from
-  each LED jumper to its connector is 1.2 mm.
-- KiCad 10 project: [KiCad](../KiCad). After a board change, [Tools](../Tools) regenerates the files in this folder.
+- 80 x 75 mm, 4x M3 mounting holes 3.5 mm from the edges (73 x 68 mm)
+- 2 layers, 1 oz copper, 1.6 mm FR4. The top layer is a 5V plane, the bottom layer a ground plane
+- All parts, SMD and through-hole, on the top
+- VIN runs to all ports in one 2.5 mm track along the right and the bottom edge
+- Designed by Biskut in KiCad 10: [KiCad](../KiCad). The project is in this repository exactly as it was
+  delivered. After a board change, [Tools](../Tools) regenerates the files in this folder
 
-### v1.3 (printed on the board)
+### New in v1.4
 
-- **New tach inputs.** Each fan's tach wire now goes through 4.7 kΩ (R14 - R18) and a 2N7002 pass transistor
-  (Q8 - Q12), with 1 nF at the RP2350 pin (C8 - C12). The series diodes D9 - D13 are gone. The RP2350 now sees
-  0.47 V when a fan pulls its tach wire to 0.2 V (0.57 - 0.72 V through the diode), and the pin stays inside its
-  ratings while a 2/3-mode fan is switched, see [Simulation](../Simulation#tach-input).
-- **D3 and its pads are gone.** Nothing on the board can power the module any more, see [USB power](#usb-power).
-- The copper changed, so v1.3 has new Gerber and drill files. A v1.2 board cannot be turned into a v1.3 board.
+v1.4 is a new board, not a v1.3 with changes. Compared with v1.3:
 
-Release v1.31 changed only the drawing of the schematic: one A2 page, the same circuit. The board is the v1.3
-board and still reads v1.3, and the Gerber, BOM and placement files are the v1.3 files.
+- **Smaller and one-sided:** 80 x 75 mm instead of 100 x 65 mm, every part on the top.
+- **RGB port** for a plain 4-wire strip, driven by a WS2811 on the board and three MOSFETs.
+- **5 V drivers:** the fan MOSFETs and both LED data lines are driven by 74AHCT125 buffers, not straight from the
+  RP2350.
+- **Protected thermistor inputs:** two resistors and a diode pair in front of every ADC pin.
+- **A green LED per fan port.**
+- **Different plugs and pins:** fan and LED connectors start with V+ at pin 1; FAN5, the LED ports and the
+  thermistor ports are on other GPIOs; the EXP header is gone. Plugs and config files made for v1.3 do not fit.
+- **Gone:** the flyback diodes, the tach protection, the reverse-polarity diodes, the 5V surge clamp, the input
+  capacitors and the blade fuse holders. The fuses are soldered 1206 chips now.
 
-Older boards: v1.2 stopped fitting D3 and changed R1 and R2 from 330 Ω to 100 Ω (longer LED data wire, see
-[Simulation](../Simulation#led-data)); its copper is the v1.1 copper. v1.1 widened the fan tracks to 1.0 mm
-(0.45 - 0.6 mm in v1.0) and the 5V trunk to 2.0 mm.
+### Known issues in v1.4
 
-### Checked for v1.3
+Found in a review of the design files and by [simulation](../Simulation). None of them has been seen on a real
+board, because there is none yet.
 
-- ERC and DRC without violations, with the zones refilled, and the board matches the schematic part by part.
-- The copper read back from the board file: no two nets closer than 0.2 mm, each of the 58 nets in one piece,
-  and the pads on every net are the pins the schematic puts there.
-- The Gerber and drill files in the zip match the board: both copper layers, 252 plated and 4 unplated holes.
-- No bottom-side pad of another net is closer than 0.75 mm to a through-hole pad that you solder by hand.
-- BOM and placement file: 47 parts, the same parts and positions as KiCad's own placement export.
-- Power paths, fan switching, PWM, LED data, the tach inputs and the USB-only case are simulated: [Simulation](../Simulation).
-- v1.31: the redrawn schematic passes ERC and has the same 82 parts and 58 nets, on the same pins, as the v1.3
-  schematic. The board still matches it part by part.
+1. **The tach inputs are unprotected.** A fan on 2P puts its supply voltage on its tach wire whenever it is off,
+   and that wire goes straight to an RP2350 pin rated for 5.5 V. Use the tach wire on 4P only
+   ([details](../Simulation#tach-input)).
+2. **No flyback diodes.** Switching off an inductive fan drives the MOSFET into breakdown. Keep a fan on 2P at a
+   `cycle_time` of 0.01 or longer ([details](../Simulation#fan-switching)).
+3. **The indicator LEDs see reverse voltage.** While a 12V or 24V fan on 2P is off, its port's LED is reverse
+   biased by 7 V or 19 V; it is rated for 5 V. If it conducts, VIN leaks through the fan into the 5V rail
+   ([details](../Simulation#indicator-leds)).
+4. **The printed current limits are too high.** The board says 12 A per rail. One 2.5 mm track carries all of VIN:
+   5 A is a sensible ceiling for it. The fuses have no rating in the schematic
+   ([details](../Simulation#power-paths)).
+5. **Pin 1 of every fan and LED plug is V+**, the opposite of v1.3 and of a PC fan plug, and of the five fan
+   ports only FAN1 has its pins printed on the board.
+6. **No protection on the inputs:** nothing against reversed polarity, no surge clamp, no capacitors.
+7. **Everything needs the 5V input:** it feeds all drivers. Without it no fan and no LED can be switched, even if
+   they run on VIN.
+8. **Live copper around the mounting holes:** the 5V plane comes within 0.25 mm of every hole, and the VIN track
+   passes 2.7 mm from the centre of the hole next to FAN5, just under the edge of an M3 screw head. Only solder mask
+   is in between. Use nylon washers.
+9. Smaller things: KiCad's ERC reports GP11 and GP14 of the module as unconnected pins without a no-connect mark.
+   The print says `+24V` where it means VIN, and the labels of the power terminals stand upside down. C1 - C8 use
+   an LED footprint, whose pads are within 0.03 mm of a 0603 capacitor's. GP11, GP14 and GP15 are unused, so
+   there is no EXP header.
+
+A next revision should fix 1 to 4 on the board. Until then they are rules for the user, and
+[Set it up](../Klipper) repeats them where they matter.
+
+### Checked for v1.4
+
+- KiCad ERC: two errors, both the unmarked unused pins above; the warnings are about libraries that are not part
+  of the project and seven wire ends off the grid. DRC: no errors, nothing unconnected, and the board matches
+  the schematic (105 parts, 94 nets); three warnings, two for overlapping print and one for a missing library.
+- The files in this folder are generated from the delivered board without changing it. The Gerber and drill files
+  match the board: both copper layers, 141 plated and 4 unplated holes.
+- BOM and placement file: 73 parts, the same parts, positions and angles as KiCad's own placement export.
+- Fan switching, the tach inputs, the indicator LEDs, the PWM line, LED data, the RGB port, the thermistor inputs
+  and the power paths are simulated: [Simulation](../Simulation).
 
 **The board has not been built or measured yet.**
 
 ## Limits and safety
 
-- **Load per input:** load a fuse to 75% of its rating at most, and never fit more than 5A. That makes **3.75A the most
-  an input should carry continuously**. Add up everything on that input: every fan whose VOLT jumper points to it,
-  the LED ports that use it, and the cooling fan if you fit the [fan bridge](../Mount#fan-bridge-optional).
-  Example: 5 fans x 0.6A = 3A on VIN -> 4A fuse. A fuse run at its full rating ages and opens without a fault,
-  sooner in a warm electronics bay.
-- **Fan ports:** 0.6A each. There is no protection per channel: a shorted fan cable in 2/3 mode can destroy that
-  channel's MOSFET before the fuse opens. Keep the fuse close to the real load.
-- **Tach inputs:** made for the usual open-collector tach output. The transistor blocks the fan voltage, so a tach
-  wire may sit at up to VIN. In 2/3 mode the fan's ground is switched, so the RPM reading is only valid at 100%.
-- **LED ports:** 3A is what one connector can carry, not what both ports can draw together: all 5V loads share the
-  5V fuse. 20 RGB LEDs at full white take about 1.2A (RGBW: 1.6A); check your strip's data sheet. With two such strips
-  and five fans the strips still get about 4.8V from a 5.0V supply (simulated).
-- **LED data:** the level shifter is powered from the 5V input, so that input must be on even when a strip takes its
-  power from VIN. Keep the data wire to the first LED short; about 1 m is a sensible limit (simulated, not measured).
-- **Wrong polarity:** a diode across each input (D1, D2) conducts if that input is connected backwards. It is there to
-  make the fuse open, but a supply that limits its current can overheat the diode instead. Check the polarity first.
-- **Wrong voltage:** D14 clamps short spikes on the 5V input. It does not make 12V or 24V on the 5V input survivable,
-  for the board or for anything plugged into a 5V port. A 5V fan or strip on a port set to VIN is destroyed as well.
-- **VIN:** 12V or 24V from a regulated supply. The fan MOSFETs are rated 30V and there is no surge clamp on VIN, so 24V
-  is the highest nominal supply (simulated peak at the MOSFET: 26.8V with the supply 10% high).
-- **Heat (a rough estimate, not a measurement):** with five fans and two 20-LED strips the model puts the fuses 7 - 8 °C
-  and the board 2 - 6 °C above the air around them; with every port at its limit the fuses are 20 - 25 °C warmer than
-  the air. The [fan bridge](../Mount#fan-bridge-optional) moves air over the fuses and terminals. How much that
-  helps has not been measured.
-- **Thermistor inputs** connect straight to the RP2350's ADC pins. Never route thermistor wires together with heater
-  or 24V wires.
+- **Load per input:** the parts list fits 5A fuses. Load a fuse to 75% of its rating at most, which makes **3.75A
+  the most an input should carry continuously**. Add up everything on that input: every fan whose VOLT jumper
+  points to it and every LED port that uses it. Example: 5 fans x 0.3A + an RGB strip of 2A = 3.5A on VIN.
+- **More than that:** a 7A fuse of the same series (Bourns SF-1206F700-2, 32V) allows about 5A, and that is the
+  end: at 5A the VIN track runs an estimated 12 °C warmer than the board, at the printed 12A it would be 86 °C.
+  Never fit a larger fuse because the board says 12A.
+- **The fuses are soldered.** A blown fuse means a soldering iron, so find the fault first. Their breaking
+  capacity is 50A: behind a large supply a dead short can exceed that.
+- **Fan ports:** 1A per fan on VIN and 0.5A on 5V, as printed. There is no protection per channel: a shorted fan
+  cable on 2P can destroy that channel's MOSFET before the fuse opens.
+- **Fans on 2P:** no tach wire, and a `cycle_time` of 0.01 or longer. Both follow from the known issues above.
+  To set a fan's speed and read its RPM as well, use a 4-pin PWM fan on 4P.
+- **Tach inputs:** for fans on 4P with the usual open-collector tach output, which only pulls the wire to ground.
+  A fan that pulls its tach wire up to its own 12V or 24V must not be connected on any setting.
+- **LED ports:** 3A is what one connector carries, not what all ports may draw together: every load on an input
+  shares its fuse. The RGB port feeds all three colours through one V+ pin, so its 3A are for the whole strip.
+  20 addressable LEDs at full white take about 1.2A (RGBW: 1.6A); check your strip's data sheet.
+- **LED data:** driven with 5V through 330 Ω. Keep the data wire to the first LED short; about 1.5 m is a sensible
+  limit (simulated, not measured).
+- **The 5V input must be on** whenever the board is in use. With VIN on and 5V off, fans on 2P stay off, fans on
+  4P run at full speed and no LED port answers.
+- **Wrong polarity:** nothing on the board forgives it. A reversed 5V input destroys the logic parts, a reversed
+  VIN feeds every fan and strip backwards. Check with a multimeter before you connect a supply.
+- **Wrong voltage:** 12V or 24V on the 5V input destroys the board and everything on a 5V port. A 5V fan or strip
+  on a port whose jumper points to `+24V` is destroyed as well.
+- **VIN:** 12V or 24V from a regulated supply. The MOSFETs are rated 30V and there is no surge clamp, so 24V is the
+  highest nominal supply.
+- **Mounting:** put nylon washers under the screw heads, or use nylon screws. On a metal plate or with metal
+  standoffs, a screw head that cuts through the solder mask connects 5V or VIN to the chassis.
+- **Thermistor inputs:** a thermistor wire that touches 12V does no harm. 24V overloads one resistor (170 mW in a
+  part rated for 100 mW), so do not leave it there. Keep thermistor wires away from heater and 24V wiring.
 
 ### USB power
 
-The RP2350-Zero is powered by its USB-C cable, not by this board.
+The RP2350-Zero is powered by its USB-C cable, not by this board: its 5V pin is not connected to anything here, so
+the board cannot feed power back into a USB host that is switched off.
 
-On the Waveshare module the 5V pin is wired directly to the USB socket. A diode from the board's 5V input to that pin
-(D3, fitted up to v1.1) therefore also feeds the USB cable: a Raspberry Pi that is switched off gets powered backwards
-through its USB port. v1.2 left D3 out. v1.3 has no pads for it: the module's 5V pin is not connected to anything
-on the board, and the 5V input feeds only the fans and LEDs.
-
-- No USB, no MCU: fans in 2/3 mode are off, fans in 4P mode run at full speed, the LEDs stay as they are.
-- USB connected and the 5V input off: nothing is fed back, except up to 5 mA from an LED data pin while it is high.
-- To run the board without a USB host, for example with Klipper on a UART at the EXP header, plug any 5V USB
-  supply into the module's USB-C socket.
+- No USB, no MCU: fans on 2P are off, fans on 4P run at full speed, and every LED port keeps its last colour
+  (dark, if it has not been set since power-on).
+- USB connected and the 5V input off: nothing can be switched, and nothing is fed back into the board's 5V rail.
+- To run the board without a USB host, plug any 5V USB supply into the module's USB-C socket.

@@ -9,6 +9,9 @@ Top side with the RP2350-Zero unplugged:
 
 ![](./TinyFan2350_top_no_module.png)
 
+The board pictures are renders of the KiCad project. The project names no solder mask colour, so they show
+KiCad's default green, and the RP2350-Zero in them is a simplified stand-in model.
+
 ### Pinout, jumpers, wiring
 ![](./TinyFan2350_Pinout.png)
 ![](./TinyFan2350_Jumpers.png)
@@ -26,7 +29,3 @@ The menuconfig pictures are drawings of the screens, not screenshots.
 ![](./TinyFan2350_DIN_Mount_BOM.png)
 ![](./TinyFan2350_DIN_Mount_Assembly.png)
 ![](./TinyFan2350_DIN_Mount.png)
-
-### Fan bridge
-![](./TinyFan2350_Fan_Bridge_BOM.png)
-![](./TinyFan2350_Fan_Bridge.png)

@@ -1,61 +1,106 @@
-* TinyFan2350 v1.3: fan tach input
-* Fan tach wire -> R14 4.7 k -> 2N7002 pass transistor Q8 (gate on 3.3 V) -> RP2350 pin, C8 1 nF from the pin to ground.
-* The only pull-up is the pin's own (50 k here, the strong end of its 50 - 80 k range).
-* a: typical 2N7002      b: 2N7002 at its maximum threshold      c: the 1N4148WS diode of v1.0 - v1.2, for comparison
-* Low:  the fan pulls its wire to 0.2 V or 0.4 V. The RP2350 guarantees a low only below 0.8 V.
-* High: 26.4 V on the wire, as from a fan that pulls its tach output up to a 24 V + 10 % supply.
-* Edge: a fan output switching at 200 Hz with 150 pF of cable on the wire. rise_time and fall_time are the
-*       times the pin takes between 0.8 V and 2.0 V (guaranteed low and guaranteed high).
-* 2N7002 (Changjiang, LCSC C8545), fitted to the typical datasheet curves:
-* Vgs(th) 1.6 V at 250 uA, 0.1 A at Vgs 2.5 V, 0.27 A at 3 V; body diode 0.55 V at 1 mA
-.model N2N7002 VDMOS (Vto=1.72 Kp=0.33 Lambda=0.02 Rd=0.3 Rs=0.2 Rg=10 ksubthres=0.12
-+ Cgdmax=20p Cgdmin=4p A=1 Cgs=40p Cjo=45p M=0.4 Vj=0.7 Is=1e-8 N=1.85 Rb=0.5)
-* The same part at the datasheet maximum threshold (2.5 V at 250 uA)
-.model N2N7002_MAXVTH VDMOS (Vto=2.62 Kp=0.33 Lambda=0.02 Rd=0.3 Rs=0.2 Rg=10 ksubthres=0.12
-+ Cgdmax=20p Cgdmin=4p A=1 Cgs=40p Cjo=45p M=0.4 Vj=0.7 Is=1e-8 N=1.85 Rb=0.5)
-.model D1N4148 D (IS=2.52n RS=0.568 N=1.752 CJO=4p M=0.4 TT=20n BV=100 IBV=100u)
-.model FANOUT SW (VT=0.5 VH=0.1 RON=10 ROFF=1G)
-.options method=gear
+* TinyFan2350 v1.4: what the RP2350 sees on the tach wire of a fan in 2P mode
+* The tach pin of every fan connector goes straight to a GPIO (RPM_1 ... RPM_5). There is no diode, resistor or
+* transistor in between (v1.0 - v1.2 had a diode, v1.3 a resistor, a pass transistor and a capacitor).
+* In 2P mode the board switches the fan's negative wire. The fan's tach output hangs on that wire, so the tach
+* wire follows it: to the fan voltage whenever the channel is off, and below ground or above the supply on the edges.
+* One 200 us on-pulse of a fan channel. Fans and tach outputs as in the v1.3 deck, all of them assumed:
+* Fan a: 40 ohm with a 1 uF input capacitor, 0.25 uH in each supply wire. Fan b: 40 ohm in series with 1 mH.
+* Tach output, switched on: m = open-drain MOSFET (20 ohm, with its body diode), n = NPN with 0.1 mA of base current.
+* The RP2350 pin as Klipper sets it up: 50 k pull-up, 5 pF (plus 50 pF of wire) and a clamp diode to ground.
+* It is rated for -0.5 V to 5.5 V, and for more than 3.6 V only while the chip's own 3.3 V is on.
+* First pass, a pin that does not conduct upwards: pin_max, pin_min and pin_while_off are the voltages it would
+*   see; out_of_pin_ma is the current pulled out of it through its clamp diode to ground.
+* Second pass, a pin that starts to conduct at 6 V: into_pin_ma is the current the fan then pushes into it.
+.model AO3400A NMOS (LEVEL=1 VTO=0.9 KP=15.4 RD=6m RS=4m CGSO=580n CGDO=50n CBD=60p IS=1e-12 PB=0.8 MJ=0.4 W=1m L=1m)
+.model DAVAL D (IS=1e-13 N=1 BV=34 IBV=250u RS=0.05)
+.model DPAD D (IS=1e-14 N=1.05 RS=5 CJO=1p BV=1000 IBV=10u)
+.model DBODY D (IS=1e-13 N=1.1 RS=2 CJO=10p)
+.model QTACH NPN (BF=150 BR=3 IS=1e-14 VAF=80 RC=5 CJC=5p CJE=8p TF=0.5n)
+.options cshunt=1e-13
 
+* fan a with its channel: gate through 500 ohm from the 5 V buffer, no flyback diode
+.subckt FAN_A fanv gbuf fgnd
+LP fanv fplus 0.25u
+CF fplus c1 1u
+RESR c1 fgnd 0.2
+RL fplus fgnd 40
+LM fgnd swc 0.25u
+RC swc sw 0.15
+M1 sw gate 0 0 AO3400A
+DAV 0 sw DAVAL
+RG gbuf gate 500
+.ends
+.subckt FAN_B fanv gbuf fgnd
+RL fanv f1 40
+LF f1 fgnd 1m
+RC fgnd sw 0.15
+M1 sw gate 0 0 AO3400A
+DAV 0 sw DAVAL
+RG gbuf gate 500
+.ends
+.subckt TACH_M fgnd wire
+RON wire fgnd 20
+DBD fgnd wire DBODY
+.ends
+.subckt TACH_N fgnd wire
+IB fgnd b 0.1m
+QT wire b fgnd QTACH
+.ends
+.subckt PIN pin v33
+RPU v33 pin 50k
+CP pin 0 55p
+DN 0 pin DPAD
+.ends
+
+VIN vin 0 24
+RSUP vin fanv 60m
 V33 v33 0 3.3
-VFAN tach 0 0.2
-RSA tach da 4.7k
-MA da v33 pina N2N7002
-CA pina 0 1n
-RPA v33 pina 50k
-RSB tach db 4.7k
-MB db v33 pinb N2N7002_MAXVTH
-CB pinb 0 1n
-RPB v33 pinb 50k
-DC pinc tach D1N4148
-RPC v33 pinc 50k
+VG gdrv 0 PULSE(0 5 10u 5n 5n 200u 1)
+ROUT gdrv gbuf 25
 
-* Edge: open-collector fan output (0.2 V when on), 150 pF of cable
-VPULSE ctl 0 PULSE(0 1 1m 1u 1u 2.5m 5m)
-VSAT sat 0 0.2
-SFAN wire sat ctl 0 FANOUT
-CWIRE wire 0 150p
-RSE wire de 4.7k
-ME de v33 pine N2N7002
-CE pine 0 1n
-RPE v33 pine 50k
+XF_am fanv gbuf g_am FAN_A
+XT_am g_am w_am TACH_M
+RS_am w_am p_am 1m
+XP_am p_am v33 PIN
+
+XF_an fanv gbuf g_an FAN_A
+XT_an g_an w_an TACH_N
+RS_an w_an p_an 1m
+XP_an p_an v33 PIN
+
+XF_bm fanv gbuf g_bm FAN_B
+XT_bm g_bm w_bm TACH_M
+RS_bm w_bm p_bm 1m
+XP_bm p_bm v33 PIN
+
+XF_bn fanv gbuf g_bn FAN_B
+XT_bn g_bn w_bn TACH_N
+RS_bn w_bn p_bn 1m
+XP_bn p_bn v33 PIN
 .control
-foreach wire_volts 0.2 0.4 26.4
-  alter vfan = $wire_volts
-  foreach celsius 0 25 60
-    set temp = $celsius
-    op
-    echo tach wire at $wire_volts V at $celsius C
-    print v(pina) v(pinb) v(pinc)
+foreach supply 24 12 5
+  alter vin = $supply
+  altermod dpad bv = 1000
+  tran 2n 700u 0 2n
+  foreach case am an bm bn
+    meas tran pin_max max v(p_$case) from=1u to=700u
+    meas tran pin_min min v(p_$case) from=1u to=700u
+    meas tran pin_while_off find v(p_$case) at=690u
+    let pulled = (v(p_$case) - v(w_$case)) / 1m
+    meas tran out_of_pin max pulled from=1u to=700u
+    let out_of_pin_ma = out_of_pin * 1e3
+    echo supply $supply V, fan and tach output $case
+    print pin_max pin_min pin_while_off out_of_pin_ma
+  end
+  altermod dpad bv = 6
+  tran 2n 700u 0 2n
+  foreach case am an bm bn
+    let through = (v(w_$case) - v(p_$case)) / 1m
+    meas tran into_pin max through from=1u to=700u
+    let into_pin_ma = into_pin * 1e3
+    echo supply $supply V, fan and tach output $case, pin conducting above 6 V
+    print into_pin_ma
   end
 end
-set temp = 25
-tran 1u 12m 0 1u
-meas tran pin_low find v(pine) at=8m
-meas tran pin_high find v(pine) at=10.9m
-meas tran rise_time trig v(pine) val=0.8 rise=2 targ v(pine) val=2.0 rise=2
-meas tran fall_time trig v(pine) val=2.0 fall=2 targ v(pine) val=0.8 fall=2
-echo fan output switching at 200 Hz with 150 pF on the wire
-print pin_low pin_high rise_time fall_time
 .endc
 .end

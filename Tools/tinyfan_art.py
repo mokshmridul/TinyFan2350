@@ -8,6 +8,7 @@ from layout.json (written by dump_layout.py from the KiCad board), in millimetre
 top-left corner, and placed on a sheet with a Frame.
 """
 import json
+import math
 from pathlib import Path
 
 import matplotlib
@@ -25,17 +26,17 @@ FOOTPRINTS = {footprint["ref"]: footprint for footprint in LAYOUT["footprints"]}
 
 DPI = 100
 INK = "#141414"
-BOARD = "#3b3b3d"
+BOARD = "#2f6748"
 BOARD_PRINT = "#f4f4f4"
 CREAM = "#f3f0e2"
 CREAM_SHADE = "#d9d5c3"
 HEADER = "#2a2a2c"
 GOLD = "#e3b84f"
-TERMINAL = "#7fd39b"
-TERMINAL_SHADE = "#3c8f5c"
+TERMINAL = "#4b93e6"
+TERMINAL_SHADE = "#2d68b4"
 MODULE = "#234f96"
 SILVER = "#d5d7da"
-FUSE = "#e2a55c"
+CHIP = "#2b2b2d"
 RED = "#e02b20"
 BLUE = "#1d5fd6"
 GREEN = "#2fa33a"
@@ -43,8 +44,23 @@ YELLOW = "#f2c318"
 WIRE_BLACK = "#2b2b2b"
 NOTE = "#555555"
 
-BOARD_LENGTH = 100.0
-BOARD_WIDTH = 65.0
+BOARD_LENGTH, BOARD_WIDTH = LAYOUT["board"]
+BOARD_CORNER = 3.5
+MODULE_WIDTH = 18.0
+MODULE_LENGTH = 23.5
+
+# The ports of the board, by reference
+FAN_PORTS = ["J5", "J10", "J13", "J16", "J19"]
+FAN_MODE_JUMPERS = ["J6", "J9", "J12", "J15", "J18"]         # pads: 1 GND, 2 fan, 3 MOSFET -> 4P = 1-2, 2P = 2-3
+FAN_VOLT_JUMPERS = ["J7", "J8", "J11", "J14", "J17"]         # pads: 1 +5V, 2 fan, 3 VIN
+THERMISTOR_PORTS = ["J1", "J2", "J3", "J4"]
+LED_PORTS = ["J22", "J23"]                                   # ARGB1, ARGB2
+LED_VOLT_JUMPERS = ["J21", "J24"]                            # pads: 1 +5V, 2 port, 3 VIN
+RGB_PORT = "J20"
+RGB_VOLT_JUMPER = "J29"
+POWER_VIN = "J25"
+POWER_5V = "J26"
+MODULE_REFERENCE = "U1"
 
 
 # ---------------------------------------------------------------------------------------------
@@ -195,90 +211,94 @@ def draw_jumper_cap(axes, frame, first, second, colour, z=5):
 
 
 def draw_terminal(axes, frame, footprint, z=4):
-    """Screw terminal; the wire entry is on the side nearest the board edge (left)."""
+    """Screw terminal at the top edge of the board; the wires enter from above."""
     left, top, right, bottom = footprint["fab"]
     x, y = frame.p(left, top)
     width, height = frame.s(right - left), frame.s(bottom - top)
     rect(axes, x, y, width, height, TERMINAL, z=z)
-    shade = frame.s(3.1)
-    rect(axes, x + width - shade, y, shade, height, TERMINAL_SHADE, line=1.3, z=z + 0.1)
-    line(axes, [(x, y + height / 2), (x + width - shade, y + height / 2)], width=1.1, z=z + 0.2)
+    shade = frame.s(2.6)
+    rect(axes, x, y + height - shade, width, shade, TERMINAL_SHADE, line=1.3, z=z + 0.1)
+    line(axes, [(x + width / 2, y), (x + width / 2, y + height - shade)], width=1.1, z=z + 0.2)
     for pad in footprint["pads"]:
         pad_x, pad_y = frame.p(*pad["at"])
-        radius = frame.s(1.85)
-        circle(axes, pad_x, pad_y, radius, "#ffffff", line=1.4, z=z + 0.3)
-        line(axes, [(pad_x - radius * 0.72, pad_y), (pad_x + radius * 0.72, pad_y)], width=1.6, z=z + 0.4)
+        radius = frame.s(2.3)
+        circle(axes, pad_x, pad_y - frame.s(0.6), radius, "#ffffff", line=1.4, z=z + 0.3)
+        line(axes, [(pad_x - radius * 0.72, pad_y - frame.s(0.6)), (pad_x + radius * 0.72, pad_y - frame.s(0.6))], width=1.6, z=z + 0.4)
 
 
-def draw_fuse_holder(axes, frame, footprint, text_on_fuse="5A", z=4):
-    left, top, right, bottom = footprint["fab"]
-    x, y = frame.p(left, top)
-    width, height = frame.s(right - left), frame.s(bottom - top)
-    rect(axes, x, y, width, height, HEADER, radius=frame.s(0.4), z=z)
-    fuse_width, fuse_height = frame.s(3.9), frame.s(10.9)
-    fuse_x, fuse_y = x + (width - fuse_width) / 2, y + (height - fuse_height) / 2
-    rect(axes, fuse_x, fuse_y, fuse_width, fuse_height, FUSE, radius=frame.s(0.5), line=1.3, z=z + 0.1)
-    if text_on_fuse and frame.scale >= 9:
-        label(
-            axes, fuse_x + fuse_width / 2, fuse_y + fuse_height / 2, text_on_fuse,
-            size=frame.s(1.9), ha="center", rotation=90, z=z + 0.2,
-        )
+def module_box(footprint):
+    """Outline of the module's own PCB in board mm: left, top, right, bottom (the USB-C end is the top)."""
+    centre_x, centre_y = footprint["at"]
+    return (centre_x - MODULE_WIDTH / 2, centre_y - MODULE_LENGTH / 2, centre_x + MODULE_WIDTH / 2, centre_y + MODULE_LENGTH / 2)
 
 
-def draw_capacitor(axes, frame, footprint, z=4):
-    left, top, right, bottom = footprint["fab"]
-    centre_x, centre_y = frame.p((left + right) / 2, (top + bottom) / 2)
-    radius = frame.s((right - left) / 2)
-    circle(axes, centre_x, centre_y, radius, "#3d63c4", z=z)
-    circle(axes, centre_x, centre_y, radius * 0.7, SILVER, line=1.1, z=z + 0.1)
-    line(axes, [(centre_x - radius * 0.45, centre_y), (centre_x + radius * 0.45, centre_y)], width=1.1, z=z + 0.2)
+def module_buttons(footprint):
+    """Board-mm centres of the two buttons: BOOT on the 5V side (left), RUN (reset) on the GP0 side (right)."""
+    left, top, right, bottom = module_box(footprint)
+    return {
+        "BOOT": (left + 4.5, bottom - 7.545),
+        "RUN": (right - 4.5, bottom - 7.545),
+    }
 
 
 def draw_module(axes, frame, footprint, highlight=None, z=4):
-    """Waveshare RP2350-Zero as it sits on the TinyFan2350: USB-C to the left, GP0-GP8 along the top."""
-    left, top, right, bottom = footprint["fab"]
-    body_left = right - 23.5
-    x, y = frame.p(body_left, top)
-    width, height = frame.s(23.5), frame.s(bottom - top)
-    rect(axes, x, y, width, height, MODULE, radius=frame.s(0.5), z=z)
+    """Waveshare RP2350-Zero as it sits on the TinyFan2350: USB-C at the top edge of the board."""
+    left, top, right, bottom = module_box(footprint)
+    x, y = frame.p(left, top)
+    rect(axes, x, y, frame.s(MODULE_WIDTH), frame.s(MODULE_LENGTH), MODULE, radius=frame.s(0.5), z=z)
     for pad in footprint["pads"]:
         pad_x, pad_y = frame.p(*pad["at"])
         circle(axes, pad_x, pad_y, frame.s(0.85), GOLD, line=1.0, z=z + 0.1)
         circle(axes, pad_x, pad_y, frame.s(0.4), "#0f2a55", line=0, z=z + 0.2)
-    middle = (top + bottom) / 2
-    usb_x, usb_y = frame.p(left, middle - 4.47)
-    rect(axes, usb_x, usb_y, frame.s(7.4), frame.s(8.94), SILVER, radius=frame.s(0.9), z=z + 0.3)
-    line(axes, [frame.p(left + 2.0, middle - 1.5), frame.p(left + 2.0, middle + 1.5)], width=1.6, z=z + 0.4)
-    line(axes, [frame.p(left + 3.4, middle - 1.5), frame.p(left + 3.4, middle + 1.5)], width=1.6, z=z + 0.4)
-    regulator_x, regulator_y = frame.p(body_left + 9.3, middle - 0.8)
-    rect(axes, regulator_x, regulator_y, frame.s(3.0), frame.s(1.6), INK, line=0, z=z + 0.3)
-    buttons = module_buttons(footprint)
-    for name, (button_x, button_y) in buttons.items():
+    middle = (left + right) / 2
+    usb_x, usb_y = frame.p(middle - 4.47, top - 1.07)
+    rect(axes, usb_x, usb_y, frame.s(8.94), frame.s(7.4), SILVER, radius=frame.s(0.9), z=z + 0.3)
+    line(axes, [frame.p(middle - 1.5, top + 0.9), frame.p(middle + 1.5, top + 0.9)], width=1.6, z=z + 0.4)
+    line(axes, [frame.p(middle - 1.5, top + 2.3), frame.p(middle + 1.5, top + 2.3)], width=1.6, z=z + 0.4)
+    regulator_x, regulator_y = frame.p(middle - 0.8, bottom - 14.2)
+    rect(axes, regulator_x, regulator_y, frame.s(1.6), frame.s(3.0), INK, line=0, z=z + 0.3)
+    for name, (button_x, button_y) in module_buttons(footprint).items():
         centre_x, centre_y = frame.p(button_x, button_y)
-        long_side, short_side = frame.s(4.65), frame.s(3.0)
+        short_side, long_side = frame.s(3.0), frame.s(4.65)
         fill = "#ffe04a" if highlight == name else "#eeeeee"
         rect(
-            axes, centre_x - long_side / 2, centre_y - short_side / 2, long_side, short_side, fill,
+            axes, centre_x - short_side / 2, centre_y - long_side / 2, short_side, long_side, fill,
             radius=frame.s(0.3), line=1.3, z=z + 0.3,
         )
         circle(axes, centre_x, centre_y, frame.s(0.95), "#ffffff", line=1.2, z=z + 0.4)
-    led_x, led_y = frame.p(body_left + 15.46, middle)
-    rect(axes, led_x - frame.s(0.9), led_y - frame.s(0.75), frame.s(1.8), frame.s(1.5), "#ffffff", line=1.0, z=z + 0.3)
-
-
-def module_buttons(footprint):
-    """Board-mm centres of the two buttons: RUN (reset) on the GP0-GP8 side, BOOT on the 5V side."""
-    left, top, right, bottom = footprint["fab"]
-    body_left = right - 23.5
-    return {
-        "RUN": (body_left + 15.95, top + 4.5),
-        "BOOT": (body_left + 15.95, bottom - 4.5),
-    }
+    led_x, led_y = frame.p(middle, bottom - 8.04)
+    rect(axes, led_x - frame.s(0.75), led_y - frame.s(0.9), frame.s(1.5), frame.s(1.8), "#ffffff", line=1.0, z=z + 0.3)
 
 
 def draw_hole(axes, frame, footprint, z=4):
     x, y = frame.p(*footprint["at"])
     circle(axes, x, y, frame.s(1.6), "#ffffff", line=1.6, z=z)
+
+
+def draw_smd(axes, frame, footprint, z=4):
+    """A surface-mount part, as a small flat body."""
+    package = footprint["package"]
+    left, top, right, bottom = footprint["fab"]
+    if package.startswith("Fuse"):
+        # the fuses are the only parts that sit at an odd angle: draw the body itself, turned
+        centre_x, centre_y = footprint["at"]
+        angle = math.radians(-footprint["rotation"])
+        corners = []
+        for dx, dy in ((-1.6, -0.8), (1.6, -0.8), (1.6, 0.8), (-1.6, 0.8)):
+            corners.append(frame.p(centre_x + dx * math.cos(angle) - dy * math.sin(angle), centre_y + dx * math.sin(angle) + dy * math.cos(angle)))
+        polygon(axes, corners, "#e9e6d8", line=1.1, z=z)
+        return
+    x, y = frame.p(left, top)
+    width, height = frame.s(right - left), frame.s(bottom - top)
+    if package.startswith("LED") and footprint["value"] != "0.1uF":
+        fill = "#bfe8a8"
+    elif package.startswith("LED"):
+        fill = "#c9a777"            # the 100 nF capacitors use the LED footprint
+    elif package.startswith("R_"):
+        fill = "#3a3a3c"
+    else:
+        fill = CHIP
+    rect(axes, x, y, width, height, fill, line=0.9, z=z)
 
 
 def draw_part(axes, frame, footprint, z=4):
@@ -287,43 +307,39 @@ def draw_part(axes, frame, footprint, z=4):
         draw_jst(axes, frame, footprint, z=z)
     elif package.startswith("PinHeader"):
         draw_header(axes, frame, footprint, z=z)
-    elif package.startswith("TerminalBlock"):
+    elif package.startswith("XY305B"):
         draw_terminal(axes, frame, footprint, z=z)
-    elif package.startswith("Fuseholder"):
-        draw_fuse_holder(axes, frame, footprint, z=z)
-    elif package.startswith("CP_Radial"):
-        draw_capacitor(axes, frame, footprint, z=z)
-    elif package.startswith("Waveshare"):
+    elif package.startswith("MODULE"):
         draw_module(axes, frame, footprint, z=z)
     elif package.startswith("MountingHole"):
         draw_hole(axes, frame, footprint, z=z)
+    elif footprint["fab"] is not None:
+        draw_smd(axes, frame, footprint, z=z - 0.5)
 
 
-# Jumper positions used in the pictures: fans in 4-pin mode on VIN, LED ports on 5V
-FAN_MODE_JUMPERS = ["JP6", "JP7", "JP8", "JP9", "JP10"]
-FAN_VOLT_JUMPERS = ["JP1", "JP2", "JP3", "JP4", "JP5"]
-LED_VOLT_JUMPERS = ["JP11", "JP12"]
-
-
-def jumper_pads(reference, upper=True):
-    pads = sorted(FOOTPRINTS[reference]["pads"], key=lambda pad: pad["at"][1])
-    pair = pads[:2] if upper else pads[1:]
-    return pair[0]["at"], pair[1]["at"]
+def jumper_pads(reference, first, second):
+    """Board-mm positions of two pads of a 3-pin jumper header, by pad number."""
+    return pad_position(reference, first), pad_position(reference, second)
 
 
 def draw_default_jumpers(axes, frame, z=5):
+    """The jumper positions used in the pictures: fans on 4P and VIN, LED ports on 5V."""
     for reference in FAN_MODE_JUMPERS:
-        draw_jumper_cap(axes, frame, *jumper_pads(reference, upper=True), colour=BLUE, z=z)
+        draw_jumper_cap(axes, frame, *jumper_pads(reference, 1, 2), colour=BLUE, z=z)
     for reference in FAN_VOLT_JUMPERS:
-        draw_jumper_cap(axes, frame, *jumper_pads(reference, upper=True), colour=RED, z=z)
-    for reference in LED_VOLT_JUMPERS:
-        draw_jumper_cap(axes, frame, *jumper_pads(reference, upper=False), colour=RED, z=z)
+        draw_jumper_cap(axes, frame, *jumper_pads(reference, 2, 3), colour=RED, z=z)
+    for reference in LED_VOLT_JUMPERS + [RGB_VOLT_JUMPER]:
+        draw_jumper_cap(axes, frame, *jumper_pads(reference, 1, 2), colour=RED, z=z)
+
+
+def board_outline(axes, frame, z=2):
+    x, y = frame.p(0, 0)
+    rect(axes, x, y, frame.s(BOARD_LENGTH), frame.s(BOARD_WIDTH), BOARD, radius=frame.s(BOARD_CORNER), line=2.2, z=z)
 
 
 def draw_board(axes, frame, jumpers=True, silk=True, only=None, z=2):
     """Whole board, top view. `only` limits the parts to the given references."""
-    x, y = frame.p(0, 0)
-    rect(axes, x, y, frame.s(BOARD_LENGTH), frame.s(BOARD_WIDTH), BOARD, radius=frame.s(2.0), line=2.2, z=z)
+    board_outline(axes, frame, z=z)
     for footprint in LAYOUT["footprints"]:
         if not footprint["top"]:
             continue
@@ -336,7 +352,7 @@ def draw_board(axes, frame, jumpers=True, silk=True, only=None, z=2):
         draw_silk(axes, frame, z=z + 1)
 
 
-def draw_silk(axes, frame, z=3, longest=14, minimum_px=9.0, region=None):
+def draw_silk(axes, frame, z=3, longest=16, minimum_px=8.0, region=None, skip=()):
     """The board's own white print, where it is large enough to read.
 
     region = (left, top, right, bottom) in board mm keeps only the print inside that window.
@@ -344,18 +360,25 @@ def draw_silk(axes, frame, z=3, longest=14, minimum_px=9.0, region=None):
     for item in LAYOUT["silk"]:
         content = item["text"]
         size = frame.s(item["size"]) * 0.95
-        if len(content) > longest or size < minimum_px or content in ("+", "-"):
+        if "\n" in content or len(content) > longest or size < minimum_px or content in skip:
             continue
+        centre_x, centre_y = item["centre"]
         if region is not None:
-            inside_x = region[0] + 1.0 <= item["at"][0] <= region[2] - 1.0
-            inside_y = region[1] + 0.6 <= item["at"][1] <= region[3] - 0.6
-            if not (inside_x and inside_y):
+            if not (region[0] + 0.6 <= centre_x <= region[2] - 0.6 and region[1] + 0.6 <= centre_y <= region[3] - 0.6):
                 continue
-        x, y = frame.p(*item["at"])
-        label(axes, x, y, content, size=size, ha="center", colour=BOARD_PRINT, z=z, rotation=item["angle"])
+        x, y = frame.p(centre_x, centre_y)
+        angle = item["angle"] if item["angle"] in (90.0, 270.0) else 0.0      # print at 180 degrees is drawn upright
+        if item["knockout"]:
+            long_side = size * (0.72 * len(content) + 0.5)
+            short_side = size * 1.5
+            width, height = (short_side, long_side) if angle else (long_side, short_side)
+            rect(axes, x - width / 2, y - height / 2, width, height, BOARD_PRINT, line=0, z=z)
+            label(axes, x, y, content, size=size, ha="center", colour=BOARD, z=z + 0.1, rotation=-angle)
+        else:
+            label(axes, x, y, content, size=size, ha="center", colour=BOARD_PRINT, z=z, rotation=angle)
 
 
-def draw_board_piece(axes, frame, region, references, silk=True, z=2):
+def draw_board_piece(axes, frame, region, references, silk=True, skip=(), z=2):
     """A rectangular cut-out of the board (board mm window) with the listed parts on it."""
     left, top, right, bottom = region
     x, y = frame.p(left, top)
@@ -363,7 +386,7 @@ def draw_board_piece(axes, frame, region, references, silk=True, z=2):
     for reference in references:
         draw_part(axes, frame, FOOTPRINTS[reference], z=z + 2)
     if silk:
-        draw_silk(axes, frame, z=z + 1, region=region)
+        draw_silk(axes, frame, z=z + 1, region=region, skip=skip)
 
 
 def frame_for(reference, x, y, scale):

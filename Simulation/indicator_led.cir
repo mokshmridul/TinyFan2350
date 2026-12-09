@@ -1,0 +1,31 @@
+* TinyFan2350 v1.4: the indicator LED of a fan channel (D5 - D9) while a 2P-mode fan is off
+* The LED and its 150 ohm sit between +5 V and the switched pin. With the channel off, the fan pulls that pin up to
+* its supply, so the LED is reverse biased by the fan voltage less 5 V. A 0603 LED is rated for 5 V in reverse and is
+* not made to conduct that way; where it breaks down is not in any data sheet. This deck steps that voltage.
+* The fan is taken as the resistance that draws 0.2 A at its rated voltage; a real fan draws less at low voltage.
+* reverse_v: across the LED. led_ma: reverse current through the LED, which also flows through the fan and into
+* the 5 V rail. fan_v: what is left across the fan that is supposed to be off.
+.model DLED D (IS=1e-20 N=2.6 RS=8 CJO=20p BV=60 IBV=10u)
+VIN fanv 0 24
+V5 v5 0 5
+RFAN fanv drain 120
+RLED v5 led 150
+DLED1 led drain DLED
+RLEAK drain 0 10Meg
+.control
+foreach supply 24 12
+  alter vin = $supply
+  let fan_ohm = $supply / 0.2
+  alter rfan = fan_ohm
+  foreach breakdown 60 20 15 10 7
+    altermod dled bv = $breakdown
+    op
+    let reverse_v = v(drain) - v(led)
+    let led_ma = (v(led) - v(v5)) / 150 * 1e3
+    let fan_v = v(fanv) - v(drain)
+    echo supply $supply V, LED breaks down at $breakdown V
+    print reverse_v led_ma fan_v
+  end
+end
+.endc
+.end

@@ -1,2732 +1,111 @@
 {
+ "board": [
+  80.0,
+  75.0
+ ],
  "footprints": [
   {
-   "ref": "JP5",
-   "value": "FAN5 V: VIN / 5V",
-   "package": "PinHeader_1x03_P2.54mm_Vertical",
-   "top": true,
-   "at": [
-    87.9,
-    19.0
-   ],
-   "rotation": 0.0,
-   "fab": [
-    86.58,
-    17.68,
-    89.22,
-    25.4
-   ],
-   "courtyard": [
-    86.085,
-    17.185,
-    89.715,
-    25.895
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      87.9,
-      19.0
-     ],
-     "net": "/VIN",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      87.9,
-      21.54
-     ],
-     "net": "/FAN5_V",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "3",
-     "at": [
-      87.9,
-      24.08
-     ],
-     "net": "+5V",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "J9",
-   "value": "LED2 (GND/V+/DATA)",
-   "package": "JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
-   "top": true,
-   "at": [
-    95.5,
-    49.0
-   ],
-   "rotation": -90.0,
-   "fab": [
-    92.05,
-    46.5,
-    97.9,
-    56.5
-   ],
-   "courtyard": [
-    91.555,
-    46.005,
-    98.395,
-    56.995
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      95.5,
-      49.0
-     ],
-     "net": "GND",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      95.5,
-      51.5
-     ],
-     "net": "/LED2_V",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    },
-    {
-     "number": "3",
-     "at": [
-      95.5,
-      54.0
-     ],
-     "net": "/LED2_DATA",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "JP2",
-   "value": "FAN2 V: VIN / 5V",
-   "package": "PinHeader_1x03_P2.54mm_Vertical",
-   "top": true,
-   "at": [
-    50.4,
-    19.0
-   ],
-   "rotation": 0.0,
-   "fab": [
-    49.08,
-    17.68,
-    51.72,
-    25.4
-   ],
-   "courtyard": [
-    48.585,
-    17.185,
-    52.215,
-    25.895
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      50.4,
-      19.0
-     ],
-     "net": "/VIN",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      50.4,
-      21.54
-     ],
-     "net": "/FAN2_V",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "3",
-     "at": [
-      50.4,
-      24.08
-     ],
-     "net": "+5V",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "JP12",
-   "value": "LED2 V: VIN / 5V",
-   "package": "PinHeader_1x03_P2.54mm_Vertical",
-   "top": true,
-   "at": [
-    88.5,
-    49.0
-   ],
-   "rotation": 0.0,
-   "fab": [
-    87.18,
-    47.68,
-    89.82,
-    55.4
-   ],
-   "courtyard": [
-    86.685,
-    47.185,
-    90.315,
-    55.895
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      88.5,
-      49.0
-     ],
-     "net": "/VIN",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      88.5,
-      51.54
-     ],
-     "net": "/LED2_V",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "3",
-     "at": [
-      88.5,
-      54.08
-     ],
-     "net": "+5V",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "JP8",
-   "value": "FAN3 mode: 4P / 2-3P",
-   "package": "PinHeader_1x03_P2.54mm_Vertical",
-   "top": true,
-   "at": [
-    59.1,
-    19.0
-   ],
-   "rotation": 0.0,
-   "fab": [
-    57.78,
-    17.68,
-    60.42,
-    25.4
-   ],
-   "courtyard": [
-    57.285,
-    17.185,
-    60.915,
-    25.895
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      59.1,
-      19.0
-     ],
-     "net": "GND",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      59.1,
-      21.54
-     ],
-     "net": "/FAN3_GND",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "3",
-     "at": [
-      59.1,
-      24.08
-     ],
-     "net": "/FAN3_SW",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "JP1",
-   "value": "FAN1 V: VIN / 5V",
-   "package": "PinHeader_1x03_P2.54mm_Vertical",
-   "top": true,
-   "at": [
-    37.9,
-    19.0
-   ],
-   "rotation": 0.0,
-   "fab": [
-    36.58,
-    17.68,
-    39.22,
-    25.4
-   ],
-   "courtyard": [
-    36.085,
-    17.185,
-    39.715,
-    25.895
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      37.9,
-      19.0
-     ],
-     "net": "/VIN",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      37.9,
-      21.54
-     ],
-     "net": "/FAN1_V",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "3",
-     "at": [
-      37.9,
-      24.08
-     ],
-     "net": "+5V",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "JP3",
-   "value": "FAN3 V: VIN / 5V",
-   "package": "PinHeader_1x03_P2.54mm_Vertical",
-   "top": true,
-   "at": [
-    62.9,
-    19.0
-   ],
-   "rotation": 0.0,
-   "fab": [
-    61.58,
-    17.68,
-    64.22,
-    25.4
-   ],
-   "courtyard": [
-    61.085,
-    17.185,
-    64.715,
-    25.895
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      62.9,
-      19.0
-     ],
-     "net": "/VIN",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      62.9,
-      21.54
-     ],
-     "net": "/FAN3_V",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "3",
-     "at": [
-      62.9,
-      24.08
-     ],
-     "net": "+5V",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "JP11",
-   "value": "LED1 V: VIN / 5V",
-   "package": "PinHeader_1x03_P2.54mm_Vertical",
-   "top": true,
-   "at": [
-    88.5,
-    37.5
-   ],
-   "rotation": 0.0,
-   "fab": [
-    87.18,
-    36.18,
-    89.82,
-    43.9
-   ],
-   "courtyard": [
-    86.685,
-    35.685,
-    90.315,
-    44.395
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      88.5,
-      37.5
-     ],
-     "net": "/VIN",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      88.5,
-      40.04
-     ],
-     "net": "/LED1_V",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "3",
-     "at": [
-      88.5,
-      42.58
-     ],
-     "net": "+5V",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "JP9",
-   "value": "FAN4 mode: 4P / 2-3P",
-   "package": "PinHeader_1x03_P2.54mm_Vertical",
-   "top": true,
-   "at": [
-    71.6,
-    19.0
-   ],
-   "rotation": 0.0,
-   "fab": [
-    70.28,
-    17.68,
-    72.92,
-    25.4
-   ],
-   "courtyard": [
-    69.785,
-    17.185,
-    73.415,
-    25.895
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      71.6,
-      19.0
-     ],
-     "net": "GND",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      71.6,
-      21.54
-     ],
-     "net": "/FAN4_GND",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "3",
-     "at": [
-      71.6,
-      24.08
-     ],
-     "net": "/FAN4_SW",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "C1",
-   "value": "100uF 35V",
-   "package": "CP_Radial_D8.0mm_P3.50mm",
-   "top": true,
-   "at": [
-    16.0,
-    34.0
-   ],
-   "rotation": -90.0,
-   "fab": [
-    11.95,
-    31.7,
-    20.05,
-    39.8
-   ],
-   "courtyard": [
-    11.703,
-    31.454,
-    20.295,
-    40.046
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      16.0,
-      34.0
-     ],
-     "net": "/VIN",
-     "size": [
-      1.6,
-      1.6
-     ],
-     "drill": 0.8,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      16.0,
-      37.5
-     ],
-     "net": "GND",
-     "size": [
-      1.6,
-      1.6
-     ],
-     "drill": 0.8,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "U1",
-   "value": "Waveshare RP2350-Zero",
-   "package": "Waveshare_RP2350-Zero_THT",
-   "top": true,
-   "at": [
-    1.89,
-    25.0
-   ],
-   "rotation": 90.0,
-   "fab": [
-    -0.76,
-    8.339,
-    23.85,
-    26.439
-   ],
-   "courtyard": [
-    -1.245,
-    8.094,
-    24.095,
-    26.684
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      1.89,
-      25.0
-     ],
-     "net": "unconnected-(U1-5V-Pad1)",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      4.43,
-      25.0
-     ],
-     "net": "GND",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "3",
-     "at": [
-      6.97,
-      25.0
-     ],
-     "net": "+3V3",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "4",
-     "at": [
-      9.51,
-      25.0
-     ],
-     "net": "/TH4",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "5",
-     "at": [
-      12.05,
-      25.0
-     ],
-     "net": "/TH3",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "6",
-     "at": [
-      14.59,
-      25.0
-     ],
-     "net": "/TH2",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "7",
-     "at": [
-      17.13,
-      25.0
-     ],
-     "net": "/TH1",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "8",
-     "at": [
-      19.67,
-      25.0
-     ],
-     "net": "/EXP_GP15",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "9",
-     "at": [
-      22.21,
-      25.0
-     ],
-     "net": "/EXP_GP14",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "10",
-     "at": [
-      22.21,
-      22.46
-     ],
-     "net": "/EXP_GP13",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "11",
-     "at": [
-      22.21,
-      19.92
-     ],
-     "net": "/EXP_GP12",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "12",
-     "at": [
-      22.21,
-      17.38
-     ],
-     "net": "/LED2_DIN",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "13",
-     "at": [
-      22.21,
-      14.84
-     ],
-     "net": "/LED1_DIN",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "14",
-     "at": [
-      22.21,
-      12.3
-     ],
-     "net": "/FAN5_TACH_IN",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "15",
-     "at": [
-      22.21,
-      9.76
-     ],
-     "net": "/FAN5_PWM",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "16",
-     "at": [
-      19.67,
-      9.76
-     ],
-     "net": "/FAN4_TACH_IN",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "17",
-     "at": [
-      17.13,
-      9.76
-     ],
-     "net": "/FAN4_PWM",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "18",
-     "at": [
-      14.59,
-      9.76
-     ],
-     "net": "/FAN3_TACH_IN",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "19",
-     "at": [
-      12.05,
-      9.76
-     ],
-     "net": "/FAN3_PWM",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "20",
-     "at": [
-      9.51,
-      9.76
-     ],
-     "net": "/FAN2_TACH_IN",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "21",
-     "at": [
-      6.97,
-      9.76
-     ],
-     "net": "/FAN2_PWM",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "22",
-     "at": [
-      4.43,
-      9.76
-     ],
-     "net": "/FAN1_TACH_IN",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "23",
-     "at": [
-      1.89,
-      9.76
-     ],
-     "net": "/FAN1_PWM",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "J3",
-   "value": "FAN1 (GND/V+/TACH/PWM)",
+   "ref": "J16",
+   "value": "Conn_01x04",
    "package": "JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
    "top": true,
    "at": [
-    36.0,
-    4.5
-   ],
-   "rotation": -90.0,
-   "fab": [
-    32.55,
-    2.0,
-    38.4,
-    14.5
-   ],
-   "courtyard": [
-    32.055,
-    1.505,
-    38.895,
-    14.995
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      36.0,
-      4.5
-     ],
-     "net": "/FAN1_GND",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      36.0,
-      7.0
-     ],
-     "net": "/FAN1_V",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    },
-    {
-     "number": "3",
-     "at": [
-      36.0,
-      9.5
-     ],
-     "net": "/FAN1_TACH",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    },
-    {
-     "number": "4",
-     "at": [
-      36.0,
-      12.0
-     ],
-     "net": "/FAN1_SW",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "JP6",
-   "value": "FAN1 mode: 4P / 2-3P",
-   "package": "PinHeader_1x03_P2.54mm_Vertical",
-   "top": true,
-   "at": [
-    34.1,
-    19.0
-   ],
-   "rotation": 0.0,
-   "fab": [
-    32.78,
-    17.68,
-    35.42,
-    25.4
-   ],
-   "courtyard": [
-    32.285,
-    17.185,
-    35.915,
-    25.895
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      34.1,
-      19.0
-     ],
-     "net": "GND",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      34.1,
-      21.54
-     ],
-     "net": "/FAN1_GND",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "3",
-     "at": [
-      34.1,
-      24.08
-     ],
-     "net": "/FAN1_SW",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "J14",
-   "value": "EXP",
-   "package": "PinHeader_1x06_P2.54mm_Vertical",
-   "top": true,
-   "at": [
-    27.0,
-    12.0
-   ],
-   "rotation": 0.0,
-   "fab": [
-    25.68,
-    10.68,
-    28.32,
-    26.02
-   ],
-   "courtyard": [
-    25.185,
-    10.185,
-    28.815,
-    26.515
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      27.0,
-      12.0
-     ],
-     "net": "GND",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      27.0,
-      14.54
-     ],
-     "net": "+3V3",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "3",
-     "at": [
-      27.0,
-      17.08
-     ],
-     "net": "/EXP_GP12",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "4",
-     "at": [
-      27.0,
-      19.62
-     ],
-     "net": "/EXP_GP13",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "5",
-     "at": [
-      27.0,
-      22.16
-     ],
-     "net": "/EXP_GP14",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "6",
-     "at": [
-      27.0,
-      24.7
-     ],
-     "net": "/EXP_GP15",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "JP10",
-   "value": "FAN5 mode: 4P / 2-3P",
-   "package": "PinHeader_1x03_P2.54mm_Vertical",
-   "top": true,
-   "at": [
-    84.1,
-    19.0
-   ],
-   "rotation": 0.0,
-   "fab": [
-    82.78,
-    17.68,
-    85.42,
-    25.4
-   ],
-   "courtyard": [
-    82.285,
-    17.185,
-    85.915,
-    25.895
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      84.1,
-      19.0
-     ],
-     "net": "GND",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      84.1,
-      21.54
-     ],
-     "net": "/FAN5_GND",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "3",
-     "at": [
-      84.1,
-      24.08
-     ],
-     "net": "/FAN5_SW",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "H1",
-   "value": "M3",
-   "package": "MountingHole_3.2mm_M3",
-   "top": true,
-   "at": [
-    3.5,
-    3.5
-   ],
-   "rotation": 0.0,
-   "fab": null,
-   "courtyard": [
-    0.008,
-    0.002,
-    6.995,
-    6.998
-   ],
-   "pads": [
-    {
-     "number": "",
-     "at": [
-      3.5,
-      3.5
-     ],
-     "net": "",
-     "size": [
-      3.2,
-      3.2
-     ],
-     "drill": 3.2,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "J4",
-   "value": "FAN2 (GND/V+/TACH/PWM)",
-   "package": "JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
-   "top": true,
-   "at": [
-    48.5,
-    4.5
-   ],
-   "rotation": -90.0,
-   "fab": [
-    45.05,
-    2.0,
-    50.9,
-    14.5
-   ],
-   "courtyard": [
-    44.555,
-    1.505,
-    51.395,
-    14.995
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      48.5,
-      4.5
-     ],
-     "net": "/FAN2_GND",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      48.5,
-      7.0
-     ],
-     "net": "/FAN2_V",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    },
-    {
-     "number": "3",
-     "at": [
-      48.5,
-      9.5
-     ],
-     "net": "/FAN2_TACH",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    },
-    {
-     "number": "4",
-     "at": [
-      48.5,
-      12.0
-     ],
-     "net": "/FAN2_SW",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "JP4",
-   "value": "FAN4 V: VIN / 5V",
-   "package": "PinHeader_1x03_P2.54mm_Vertical",
-   "top": true,
-   "at": [
-    75.4,
-    19.0
-   ],
-   "rotation": 0.0,
-   "fab": [
-    74.08,
-    17.68,
-    76.72,
-    25.4
-   ],
-   "courtyard": [
-    73.585,
-    17.185,
-    77.215,
-    25.895
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      75.4,
-      19.0
-     ],
-     "net": "/VIN",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      75.4,
-      21.54
-     ],
-     "net": "/FAN4_V",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "3",
-     "at": [
-      75.4,
-      24.08
-     ],
-     "net": "+5V",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "H2",
-   "value": "M3",
-   "package": "MountingHole_3.2mm_M3",
-   "top": true,
-   "at": [
-    96.5,
-    3.5
-   ],
-   "rotation": 0.0,
-   "fab": null,
-   "courtyard": [
-    93.008,
-    0.002,
-    99.995,
-    6.998
-   ],
-   "pads": [
-    {
-     "number": "",
-     "at": [
-      96.5,
-      3.5
-     ],
-     "net": "",
-     "size": [
-      3.2,
-      3.2
-     ],
-     "drill": 3.2,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "JP7",
-   "value": "FAN2 mode: 4P / 2-3P",
-   "package": "PinHeader_1x03_P2.54mm_Vertical",
-   "top": true,
-   "at": [
-    46.6,
-    19.0
-   ],
-   "rotation": 0.0,
-   "fab": [
-    45.28,
-    17.68,
-    47.92,
-    25.4
-   ],
-   "courtyard": [
-    44.785,
-    17.185,
-    48.415,
-    25.895
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      46.6,
-      19.0
-     ],
-     "net": "GND",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      46.6,
-      21.54
-     ],
-     "net": "/FAN2_GND",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "3",
-     "at": [
-      46.6,
-      24.08
-     ],
-     "net": "/FAN2_SW",
-     "size": [
-      1.7,
-      1.7
-     ],
-     "drill": 1.0,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "J2",
-   "value": "5V IN",
-   "package": "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
-   "top": true,
-   "at": [
-    6.0,
-    47.42
-   ],
-   "rotation": -90.0,
-   "fab": [
-    1.35,
-    44.83,
-    11.25,
-    55.09
-   ],
-   "courtyard": [
-    0.855,
-    44.335,
-    11.755,
-    55.595
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      6.0,
-      47.42
-     ],
-     "net": "GND",
-     "size": [
-      2.6,
-      2.6
-     ],
-     "drill": 1.3,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      6.0,
-      52.5
-     ],
-     "net": "/5V_RAW",
-     "size": [
-      2.6,
-      2.6
-     ],
-     "drill": 1.3,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "J11",
-   "value": "TH2",
-   "package": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
-   "top": true,
-   "at": [
-    49.0,
-    60.5
-   ],
-   "rotation": 0.0,
-   "fab": [
-    46.5,
-    58.1,
-    54.0,
-    63.95
-   ],
-   "courtyard": [
-    46.005,
-    57.605,
-    54.495,
-    64.445
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      49.0,
-      60.5
-     ],
-     "net": "/TH2",
-     "size": [
-      1.7,
-      2.0
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      51.5,
-      60.5
-     ],
-     "net": "GND",
-     "size": [
-      1.7,
-      2.0
-     ],
-     "drill": 1.0,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "H3",
-   "value": "M3",
-   "package": "MountingHole_3.2mm_M3",
-   "top": true,
-   "at": [
-    3.5,
-    61.5
-   ],
-   "rotation": 0.0,
-   "fab": null,
-   "courtyard": [
-    0.008,
-    58.002,
-    6.995,
-    64.998
-   ],
-   "pads": [
-    {
-     "number": "",
-     "at": [
-      3.5,
-      61.5
-     ],
-     "net": "",
-     "size": [
-      3.2,
-      3.2
-     ],
-     "drill": 3.2,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "J6",
-   "value": "FAN4 (GND/V+/TACH/PWM)",
-   "package": "JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
-   "top": true,
-   "at": [
-    73.5,
-    4.5
-   ],
-   "rotation": -90.0,
-   "fab": [
-    70.05,
-    2.0,
-    75.9,
-    14.5
-   ],
-   "courtyard": [
-    69.555,
-    1.505,
-    76.395,
-    14.995
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      73.5,
-      4.5
-     ],
-     "net": "/FAN4_GND",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      73.5,
-      7.0
-     ],
-     "net": "/FAN4_V",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    },
-    {
-     "number": "3",
-     "at": [
-      73.5,
-      9.5
-     ],
-     "net": "/FAN4_TACH",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    },
-    {
-     "number": "4",
-     "at": [
-      73.5,
-      12.0
-     ],
-     "net": "/FAN4_SW",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "J5",
-   "value": "FAN3 (GND/V+/TACH/PWM)",
-   "package": "JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
-   "top": true,
-   "at": [
-    61.0,
-    4.5
-   ],
-   "rotation": -90.0,
-   "fab": [
-    57.55,
-    2.0,
-    63.4,
-    14.5
-   ],
-   "courtyard": [
-    57.055,
-    1.505,
-    63.895,
-    14.995
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      61.0,
-      4.5
-     ],
-     "net": "/FAN3_GND",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      61.0,
-      7.0
-     ],
-     "net": "/FAN3_V",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    },
-    {
-     "number": "3",
-     "at": [
-      61.0,
-      9.5
-     ],
-     "net": "/FAN3_TACH",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    },
-    {
-     "number": "4",
-     "at": [
-      61.0,
-      12.0
-     ],
-     "net": "/FAN3_SW",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "C2",
-   "value": "100uF 16V",
-   "package": "CP_Radial_D6.3mm_P2.50mm",
-   "top": true,
-   "at": [
-    16.0,
-    48.5
-   ],
-   "rotation": -90.0,
-   "fab": [
-    12.8,
-    46.55,
-    19.2,
-    52.95
-   ],
-   "courtyard": [
-    12.557,
-    46.303,
-    19.445,
-    53.197
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      16.0,
-      48.5
-     ],
-     "net": "+5V",
-     "size": [
-      1.6,
-      1.6
-     ],
-     "drill": 0.8,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      16.0,
-      51.0
-     ],
-     "net": "GND",
-     "size": [
-      1.6,
-      1.6
-     ],
-     "drill": 0.8,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "J13",
-   "value": "TH4",
-   "package": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
-   "top": true,
-   "at": [
-    71.0,
-    60.5
-   ],
-   "rotation": 0.0,
-   "fab": [
-    68.5,
-    58.1,
-    76.0,
-    63.95
-   ],
-   "courtyard": [
-    68.005,
-    57.605,
-    76.495,
-    64.445
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      71.0,
-      60.5
-     ],
-     "net": "/TH4",
-     "size": [
-      1.7,
-      2.0
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      73.5,
-      60.5
-     ],
-     "net": "GND",
-     "size": [
-      1.7,
-      2.0
-     ],
-     "drill": 1.0,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "J1",
-   "value": "VIN 12-24V",
-   "package": "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
-   "top": true,
-   "at": [
-    6.0,
-    33.92
-   ],
-   "rotation": -90.0,
-   "fab": [
-    1.35,
-    31.33,
-    11.25,
-    41.59
-   ],
-   "courtyard": [
-    0.855,
-    30.835,
-    11.755,
-    42.095
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      6.0,
-      33.92
-     ],
-     "net": "GND",
-     "size": [
-      2.6,
-      2.6
-     ],
-     "drill": 1.3,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      6.0,
-      39.0
-     ],
-     "net": "/VIN_RAW",
-     "size": [
-      2.6,
-      2.6
-     ],
-     "drill": 1.3,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "J8",
-   "value": "LED1 (GND/V+/DATA)",
-   "package": "JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
-   "top": true,
-   "at": [
-    95.5,
-    37.5
-   ],
-   "rotation": -90.0,
-   "fab": [
-    92.05,
-    35.0,
-    97.9,
-    45.0
-   ],
-   "courtyard": [
-    91.555,
-    34.505,
-    98.395,
-    45.495
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      95.5,
-      37.5
-     ],
-     "net": "GND",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      95.5,
-      40.0
-     ],
-     "net": "/LED1_V",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    },
-    {
-     "number": "3",
-     "at": [
-      95.5,
-      42.5
-     ],
-     "net": "/LED1_DATA",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "F1",
-   "value": "5A mini blade",
-   "package": "Fuseholder_Blade_Mini_Keystone_3568",
-   "top": true,
-   "at": [
-    23.5,
-    42.0
-   ],
-   "rotation": 90.0,
-   "fab": [
-    21.78,
-    28.99,
-    28.62,
-    45.09
-   ],
-   "courtyard": [
-    21.535,
-    28.745,
-    28.865,
-    45.335
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      23.5,
-      42.0
-     ],
-     "net": "/VIN_RAW",
-     "size": [
-      2.78,
-      2.78
-     ],
-     "drill": 1.78,
-     "through": true
-    },
-    {
-     "number": "1",
-     "at": [
-      26.9,
-      42.0
-     ],
-     "net": "/VIN_RAW",
-     "size": [
-      2.78,
-      2.78
-     ],
-     "drill": 1.78,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      23.5,
-      32.08
-     ],
-     "net": "/VIN",
-     "size": [
-      2.78,
-      2.78
-     ],
-     "drill": 1.78,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      26.9,
-      32.08
-     ],
-     "net": "/VIN",
-     "size": [
-      2.78,
-      2.78
-     ],
-     "drill": 1.78,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "H4",
-   "value": "M3",
-   "package": "MountingHole_3.2mm_M3",
-   "top": true,
-   "at": [
-    96.5,
-    61.5
-   ],
-   "rotation": 0.0,
-   "fab": null,
-   "courtyard": [
-    93.008,
-    58.002,
-    99.995,
-    64.998
-   ],
-   "pads": [
-    {
-     "number": "",
-     "at": [
-      96.5,
-      61.5
-     ],
-     "net": "",
-     "size": [
-      3.2,
-      3.2
-     ],
-     "drill": 3.2,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "J10",
-   "value": "TH1",
-   "package": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
-   "top": true,
-   "at": [
-    38.0,
-    60.5
-   ],
-   "rotation": 0.0,
-   "fab": [
-    35.5,
-    58.1,
-    43.0,
-    63.95
-   ],
-   "courtyard": [
-    35.005,
-    57.605,
-    43.495,
-    64.445
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      38.0,
-      60.5
-     ],
-     "net": "/TH1",
-     "size": [
-      1.7,
-      2.0
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      40.5,
-      60.5
-     ],
-     "net": "GND",
-     "size": [
-      1.7,
-      2.0
-     ],
-     "drill": 1.0,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "J7",
-   "value": "FAN5 (GND/V+/TACH/PWM)",
-   "package": "JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
-   "top": true,
-   "at": [
-    86.0,
-    4.5
-   ],
-   "rotation": -90.0,
-   "fab": [
-    82.55,
-    2.0,
-    88.4,
-    14.5
-   ],
-   "courtyard": [
-    82.055,
-    1.505,
-    88.895,
-    14.995
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      86.0,
-      4.5
-     ],
-     "net": "/FAN5_GND",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      86.0,
-      7.0
-     ],
-     "net": "/FAN5_V",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    },
-    {
-     "number": "3",
-     "at": [
-      86.0,
-      9.5
-     ],
-     "net": "/FAN5_TACH",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    },
-    {
-     "number": "4",
-     "at": [
-      86.0,
-      12.0
-     ],
-     "net": "/FAN5_SW",
-     "size": [
-      1.7,
-      1.95
-     ],
-     "drill": 0.95,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "J12",
-   "value": "TH3",
-   "package": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
-   "top": true,
-   "at": [
-    60.0,
-    60.5
-   ],
-   "rotation": 0.0,
-   "fab": [
-    57.5,
-    58.1,
-    65.0,
-    63.95
-   ],
-   "courtyard": [
-    57.005,
-    57.605,
-    65.495,
-    64.445
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      60.0,
-      60.5
-     ],
-     "net": "/TH3",
-     "size": [
-      1.7,
-      2.0
-     ],
-     "drill": 1.0,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      62.5,
-      60.5
-     ],
-     "net": "GND",
-     "size": [
-      1.7,
-      2.0
-     ],
-     "drill": 1.0,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "F2",
-   "value": "5A mini blade",
-   "package": "Fuseholder_Blade_Mini_Keystone_3568",
-   "top": true,
-   "at": [
-    23.5,
-    59.0
-   ],
-   "rotation": 90.0,
-   "fab": [
-    21.78,
-    45.99,
-    28.62,
-    62.09
-   ],
-   "courtyard": [
-    21.535,
-    45.745,
-    28.865,
-    62.335
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      23.5,
-      59.0
-     ],
-     "net": "/5V_RAW",
-     "size": [
-      2.78,
-      2.78
-     ],
-     "drill": 1.78,
-     "through": true
-    },
-    {
-     "number": "1",
-     "at": [
-      26.9,
-      59.0
-     ],
-     "net": "/5V_RAW",
-     "size": [
-      2.78,
-      2.78
-     ],
-     "drill": 1.78,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      23.5,
-      49.08
-     ],
-     "net": "+5V",
-     "size": [
-      2.78,
-      2.78
-     ],
-     "drill": 1.78,
-     "through": true
-    },
-    {
-     "number": "2",
-     "at": [
-      26.9,
-      49.08
-     ],
-     "net": "+5V",
-     "size": [
-      2.78,
-      2.78
-     ],
-     "drill": 1.78,
-     "through": true
-    }
-   ]
-  },
-  {
-   "ref": "D2",
-   "value": "SS54",
-   "package": "D_SMA",
-   "top": false,
-   "at": [
-    20.0,
-    52.5
-   ],
-   "rotation": 90.0,
-   "fab": [
-    18.45,
-    50.15,
-    21.55,
-    54.85
-   ],
-   "courtyard": [
-    18.205,
-    48.955,
-    21.795,
-    56.045
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      20.0,
-      54.5
-     ],
-     "net": "+5V",
-     "size": [
-      2.5,
-      1.8
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      20.0,
-      50.5
-     ],
-     "net": "GND",
-     "size": [
-      2.5,
-      1.8
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "R3",
-   "value": "4.7k",
-   "package": "R_0603_1608Metric",
-   "top": false,
-   "at": [
-    33.0,
-    34.0
+    64.65,
+    51.125
    ],
    "rotation": 180.0,
    "fab": [
-    32.15,
-    33.537,
-    33.85,
-    34.463
-   ],
-   "courtyard": [
-    31.475,
-    33.225,
-    34.525,
-    34.775
+    54.7,
+    47.725,
+    67.1,
+    53.475
    ],
    "pads": [
     {
      "number": "1",
      "at": [
-      33.825,
-      34.0
+      64.65,
+      51.125
      ],
-     "net": "/FAN1_PWM",
+     "net": "/V_FAN4",
      "size": [
-      0.8,
-      0.95
+      1.7,
+      1.95
      ],
-     "drill": 0.0,
-     "through": false
+     "drill": 0.95,
+     "through": true
     },
     {
      "number": "2",
      "at": [
-      32.175,
-      34.0
+      62.15,
+      51.125
      ],
-     "net": "GND",
+     "net": "Net-(J15-Pin_2)",
      "size": [
-      0.8,
-      0.95
+      1.7,
+      1.95
      ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "Q11",
-   "value": "2N7002",
-   "package": "SOT-23",
-   "top": false,
-   "at": [
-    18.85,
-    12.6
-   ],
-   "rotation": 0.0,
-   "fab": [
-    18.15,
-    11.1,
-    19.55,
-    14.1
-   ],
-   "courtyard": [
-    16.875,
-    10.855,
-    20.825,
-    14.345
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      17.912,
-      13.55
-     ],
-     "net": "+3V3",
-     "size": [
-      1.48,
-      0.6
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      17.912,
-      11.65
-     ],
-     "net": "/FAN4_TACH_IN",
-     "size": [
-      1.48,
-      0.6
-     ],
-     "drill": 0.0,
-     "through": false
+     "drill": 0.95,
+     "through": true
     },
     {
      "number": "3",
      "at": [
-      19.787,
-      12.6
+      59.65,
+      51.125
      ],
-     "net": "Net-(Q11-D)",
+     "net": "/RPM_4",
      "size": [
-      1.48,
-      0.6
+      1.7,
+      1.95
      ],
-     "drill": 0.0,
-     "through": false
+     "drill": 0.95,
+     "through": true
+    },
+    {
+     "number": "4",
+     "at": [
+      57.15,
+      51.125
+     ],
+     "net": "Net-(D8-K)",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
     }
    ]
   },
   {
-   "ref": "D8",
-   "value": "B5819W",
-   "package": "D_SOD-123",
-   "top": false,
+   "ref": "R11",
+   "value": "2.37k",
+   "package": "R_0603_1608Metric",
+   "top": true,
    "at": [
-    89.0,
-    30.0
+    17.78,
+    43.415
    ],
    "rotation": 90.0,
    "fab": [
-    88.05,
-    28.55,
-    89.95,
-    31.45
-   ],
-   "courtyard": [
-    87.805,
-    27.605,
-    90.195,
-    32.395
+    17.368,
+    42.615,
+    18.192,
+    44.215
    ],
    "pads": [
     {
      "number": "1",
      "at": [
-      89.0,
-      31.65
+      17.78,
+      44.24
      ],
-     "net": "/FAN5_V",
+     "net": "Net-(J4-Pin_1)",
      "size": [
-      0.9,
-      1.2
+      0.8,
+      0.95
      ],
      "drill": 0.0,
      "through": false
@@ -2734,13 +113,309 @@
     {
      "number": "2",
      "at": [
-      89.0,
-      28.35
+      17.78,
+      42.59
      ],
-     "net": "/FAN5_SW",
+     "net": "Net-(D4-K-Pad3)",
      "size": [
-      0.9,
-      1.2
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R34",
+   "value": "330R",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    18.82,
+    50.06
+   ],
+   "rotation": 90.0,
+   "fab": [
+    18.407,
+    49.26,
+    19.233,
+    50.86
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      18.82,
+      50.885
+     ],
+     "net": "Net-(J22-Pin_2)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      18.82,
+      49.235
+     ],
+     "net": "Net-(R34-Pad2)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R23",
+   "value": "500R",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    49.05,
+    49.475
+   ],
+   "rotation": 90.0,
+   "fab": [
+    48.637,
+    48.675,
+    49.462,
+    50.275
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      49.05,
+      50.3
+     ],
+     "net": "Net-(R23-Pad1)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      49.05,
+      48.65
+     ],
+     "net": "Net-(Q4-G)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R5",
+   "value": "2.37k",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    17.75,
+    28.35
+   ],
+   "rotation": 90.0,
+   "fab": [
+    17.337,
+    27.55,
+    18.162,
+    29.15
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      17.75,
+      29.175
+     ],
+     "net": "Net-(J2-Pin_1)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      17.75,
+      27.525
+     ],
+     "net": "Net-(D2-K-Pad3)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R29",
+   "value": "4.7k",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    31.6,
+    35.713
+   ],
+   "rotation": 90.0,
+   "fab": [
+    31.188,
+    34.912,
+    32.012,
+    36.512
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      31.6,
+      36.537
+     ],
+     "net": "Net-(U2-OUTG)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      31.6,
+      34.887
+     ],
+     "net": "+5V",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "J15",
+   "value": "FSW_1",
+   "package": "PinHeader_1x03_P2.54mm_Vertical",
+   "top": true,
+   "at": [
+    62.19,
+    56.2
+   ],
+   "rotation": -90.0,
+   "fab": [
+    55.84,
+    54.93,
+    63.46,
+    57.47
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      62.19,
+      56.2
+     ],
+     "net": "GND",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      59.65,
+      56.2
+     ],
+     "net": "Net-(J15-Pin_2)",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "3",
+     "at": [
+      57.11,
+      56.2
+     ],
+     "net": "Net-(D8-K)",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "R28",
+   "value": "4.7k",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    30.1,
+    35.713
+   ],
+   "rotation": 90.0,
+   "fab": [
+    29.688,
+    34.912,
+    30.512,
+    36.512
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      30.1,
+      36.537
+     ],
+     "net": "Net-(U2-OUTB)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      30.1,
+      34.887
+     ],
+     "net": "+5V",
+     "size": [
+      0.8,
+      0.95
      ],
      "drill": 0.0,
      "through": false
@@ -2749,154 +424,28 @@
   },
   {
    "ref": "Q6",
-   "value": "2N7002",
-   "package": "SOT-23",
-   "top": false,
-   "at": [
-    81.0,
-    40.5
-   ],
-   "rotation": 180.0,
-   "fab": [
-    80.3,
-    39.0,
-    81.7,
-    42.0
-   ],
-   "courtyard": [
-    79.025,
-    38.755,
-    82.975,
-    42.245
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      81.938,
-      39.55
-     ],
-     "net": "+3V3",
-     "size": [
-      1.48,
-      0.6
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      81.938,
-      41.45
-     ],
-     "net": "/LED1_DIN",
-     "size": [
-      1.48,
-      0.6
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "3",
-     "at": [
-      80.062,
-      40.5
-     ],
-     "net": "/LED1_BUF",
-     "size": [
-      1.48,
-      0.6
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "C6",
-   "value": "100nF",
-   "package": "C_0603_1608Metric",
-   "top": false,
-   "at": [
-    61.25,
-    53.5
-   ],
-   "rotation": 180.0,
-   "fab": [
-    60.4,
-    53.05,
-    62.1,
-    53.95
-   ],
-   "courtyard": [
-    59.725,
-    52.725,
-    62.775,
-    54.275
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      62.025,
-      53.5
-     ],
-     "net": "/TH3",
-     "size": [
-      0.9,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      60.475,
-      53.5
-     ],
-     "net": "GND",
-     "size": [
-      0.9,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "Q2",
    "value": "AO3400A",
    "package": "SOT-23",
-   "top": false,
+   "top": true,
    "at": [
-    45.5,
-    30.0
+    40.4,
+    50.812
    ],
-   "rotation": 180.0,
+   "rotation": -90.0,
    "fab": [
-    44.8,
-    28.5,
-    46.2,
-    31.5
-   ],
-   "courtyard": [
-    43.525,
-    28.255,
-    47.475,
-    31.745
+    38.95,
+    50.163,
+    41.85,
+    51.462
    ],
    "pads": [
     {
      "number": "1",
      "at": [
-      46.438,
-      29.05
+      41.35,
+      49.875
      ],
-     "net": "/FAN2_PWM",
+     "net": "Net-(Q6-G)",
      "size": [
       1.48,
       0.6
@@ -2907,8 +456,8 @@
     {
      "number": "2",
      "at": [
-      46.438,
-      30.95
+      39.45,
+      49.875
      ],
      "net": "GND",
      "size": [
@@ -2921,10 +470,10 @@
     {
      "number": "3",
      "at": [
-      44.562,
-      30.0
+      40.4,
+      51.75
      ],
-     "net": "/FAN2_SW",
+     "net": "Net-(J20-Pin_4)",
      "size": [
       1.48,
       0.6
@@ -2935,35 +484,76 @@
    ]
   },
   {
-   "ref": "R16",
-   "value": "4.7k",
-   "package": "R_0603_1608Metric",
-   "top": false,
+   "ref": "D6",
+   "value": "Green",
+   "package": "LED_0603_1608Metric",
+   "top": true,
    "at": [
-    64.0,
-    33.6
+    51.9,
+    28.85
    ],
    "rotation": 180.0,
    "fab": [
-    63.15,
-    33.138,
-    64.85,
-    34.062
-   ],
-   "courtyard": [
-    62.475,
-    32.825,
-    65.525,
-    34.375
+    51.1,
+    28.45,
+    52.7,
+    29.25
    ],
    "pads": [
     {
      "number": "1",
      "at": [
-      64.825,
-      33.6
+      52.688,
+      28.85
      ],
-     "net": "/FAN3_TACH",
+     "net": "Net-(D6-K)",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      51.113,
+      28.85
+     ],
+     "net": "Net-(D6-A)",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R20",
+   "value": "500R",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    48.88,
+    37.07
+   ],
+   "rotation": 90.0,
+   "fab": [
+    48.467,
+    36.27,
+    49.292,
+    37.87
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      48.88,
+      37.895
+     ],
+     "net": "Net-(R20-Pad1)",
      "size": [
       0.8,
       0.95
@@ -2974,10 +564,10 @@
     {
      "number": "2",
      "at": [
-      63.175,
-      33.6
+      48.88,
+      36.245
      ],
-     "net": "Net-(Q10-D)",
+     "net": "Net-(Q3-G)",
      "size": [
       0.8,
       0.95
@@ -2988,35 +578,413 @@
    ]
   },
   {
-   "ref": "R10",
-   "value": "4.7k",
-   "package": "R_0603_1608Metric",
-   "top": false,
+   "ref": "J4",
+   "value": "T4",
+   "package": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+   "top": true,
    "at": [
-    61.25,
-    55.5
+    12.4,
+    42.0
    ],
    "rotation": 180.0,
    "fab": [
-    60.4,
-    55.037,
-    62.1,
-    55.963
-   ],
-   "courtyard": [
-    59.725,
-    54.725,
-    62.775,
-    56.275
+    7.45,
+    38.6,
+    14.85,
+    44.35
    ],
    "pads": [
     {
      "number": "1",
      "at": [
-      62.075,
-      55.5
+      12.4,
+      42.0
      ],
-     "net": "+3V3",
+     "net": "Net-(J4-Pin_1)",
+     "size": [
+      1.7,
+      2.0
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      9.9,
+      42.0
+     ],
+     "net": "GND",
+     "size": [
+      1.7,
+      2.0
+     ],
+     "drill": 1.0,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "J29",
+   "value": "FSW_1",
+   "package": "PinHeader_1x03_P2.54mm_Vertical",
+   "top": true,
+   "at": [
+    30.42,
+    63.0
+   ],
+   "rotation": 90.0,
+   "fab": [
+    29.15,
+    61.73,
+    36.77,
+    64.27
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      30.42,
+      63.0
+     ],
+     "net": "+5V",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      32.96,
+      63.0
+     ],
+     "net": "Net-(J20-Pin_1)",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "3",
+     "at": [
+      35.5,
+      63.0
+     ],
+     "net": "+24V",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "J23",
+   "value": "Conn_01x03",
+   "package": "JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+   "top": true,
+   "at": [
+    19.4,
+    56.5
+   ],
+   "rotation": 0.0,
+   "fab": [
+    16.95,
+    54.15,
+    26.85,
+    59.9
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      19.4,
+      56.5
+     ],
+     "net": "Net-(J23-Pin_1)",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      21.9,
+      56.5
+     ],
+     "net": "Net-(J23-Pin_2)",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    },
+    {
+     "number": "3",
+     "at": [
+      24.4,
+      56.5
+     ],
+     "net": "GND",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "U4",
+   "value": "74HC14PW",
+   "package": "TSSOP-14_4.4x5mm_P0.65mm",
+   "top": true,
+   "at": [
+    39.3,
+    41.312
+   ],
+   "rotation": -90.0,
+   "fab": [
+    36.8,
+    39.113,
+    41.8,
+    43.512
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      41.25,
+      38.45
+     ],
+     "net": "Net-(R40-Pad2)",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      40.6,
+      38.45
+     ],
+     "net": "unconnected-(U4-Pad2)",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "3",
+     "at": [
+      39.95,
+      38.45
+     ],
+     "net": "Net-(R41-Pad2)",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "4",
+     "at": [
+      39.3,
+      38.45
+     ],
+     "net": "unconnected-(U4-Pad4)",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "5",
+     "at": [
+      38.65,
+      38.45
+     ],
+     "net": "Net-(R42-Pad2)",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "6",
+     "at": [
+      38.0,
+      38.45
+     ],
+     "net": "unconnected-(U4-Pad6)",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "7",
+     "at": [
+      37.35,
+      38.45
+     ],
+     "net": "GND",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "8",
+     "at": [
+      37.35,
+      44.175
+     ],
+     "net": "Net-(R39-Pad1)",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "9",
+     "at": [
+      38.0,
+      44.175
+     ],
+     "net": "Net-(U2-OUTB)",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "10",
+     "at": [
+      38.65,
+      44.175
+     ],
+     "net": "Net-(R37-Pad1)",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "11",
+     "at": [
+      39.3,
+      44.175
+     ],
+     "net": "Net-(U2-OUTG)",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "12",
+     "at": [
+      39.95,
+      44.175
+     ],
+     "net": "Net-(R35-Pad1)",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "13",
+     "at": [
+      40.6,
+      44.175
+     ],
+     "net": "Net-(U2-OUTR)",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "14",
+     "at": [
+      41.25,
+      44.175
+     ],
+     "net": "+5V",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R18",
+   "value": "150R",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    51.9,
+    30.55
+   ],
+   "rotation": 0.0,
+   "fab": [
+    51.1,
+    30.137,
+    52.7,
+    30.963
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      51.075,
+      30.55
+     ],
+     "net": "Net-(D6-A)",
      "size": [
       0.8,
       0.95
@@ -3027,47 +995,8 @@
     {
      "number": "2",
      "at": [
-      60.425,
-      55.5
-     ],
-     "net": "/TH3",
-     "size": [
-      0.8,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "R13",
-   "value": "470",
-   "package": "R_0603_1608Metric",
-   "top": false,
-   "at": [
-    81.0,
-    46.1
-   ],
-   "rotation": 180.0,
-   "fab": [
-    80.15,
-    45.638,
-    81.85,
-    46.562
-   ],
-   "courtyard": [
-    79.475,
-    45.325,
-    82.525,
-    46.875
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      81.825,
-      46.1
+      52.725,
+      30.55
      ],
      "net": "+5V",
      "size": [
@@ -3076,106 +1005,33 @@
      ],
      "drill": 0.0,
      "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      80.175,
-      46.1
-     ],
-     "net": "/LED2_BUF",
-     "size": [
-      0.8,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
     }
    ]
   },
   {
-   "ref": "D1",
-   "value": "SS54",
-   "package": "D_SMA",
-   "top": false,
+   "ref": "R33",
+   "value": "4.7k",
+   "package": "R_0603_1608Metric",
+   "top": true,
    "at": [
-    20.0,
-    35.75
+    33.1,
+    35.713
    ],
    "rotation": 90.0,
    "fab": [
-    18.45,
-    33.4,
-    21.55,
-    38.1
-   ],
-   "courtyard": [
-    18.205,
-    32.205,
-    21.795,
-    39.295
+    32.688,
+    34.912,
+    33.512,
+    36.512
    ],
    "pads": [
     {
      "number": "1",
      "at": [
-      20.0,
-      37.75
+      33.1,
+      36.537
      ],
-     "net": "/VIN",
-     "size": [
-      2.5,
-      1.8
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      20.0,
-      33.75
-     ],
-     "net": "GND",
-     "size": [
-      2.5,
-      1.8
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "R1",
-   "value": "100",
-   "package": "R_0603_1608Metric",
-   "top": false,
-   "at": [
-    85.0,
-    40.5
-   ],
-   "rotation": 180.0,
-   "fab": [
-    84.15,
-    40.037,
-    85.85,
-    40.963
-   ],
-   "courtyard": [
-    83.475,
-    39.725,
-    86.525,
-    41.275
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      85.825,
-      40.5
-     ],
-     "net": "/LED1_BUF",
+     "net": "Net-(U2-OUTR)",
      "size": [
       0.8,
       0.95
@@ -3186,12 +1042,781 @@
     {
      "number": "2",
      "at": [
-      84.175,
-      40.5
+      33.1,
+      34.887
      ],
-     "net": "/LED1_DATA",
+     "net": "+5V",
      "size": [
       0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "U5",
+   "value": "74AHCT125PW",
+   "package": "TSSOP-14_4.4x5mm_P0.65mm",
+   "top": true,
+   "at": [
+    36.6,
+    11.1
+   ],
+   "rotation": -90.0,
+   "fab": [
+    34.1,
+    8.9,
+    39.1,
+    13.3
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      38.55,
+      8.238
+     ],
+     "net": "GND",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      37.9,
+      8.238
+     ],
+     "net": "/PWM_1",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "3",
+     "at": [
+      37.25,
+      8.238
+     ],
+     "net": "Net-(R14-Pad1)",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "4",
+     "at": [
+      36.6,
+      8.238
+     ],
+     "net": "GND",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "5",
+     "at": [
+      35.95,
+      8.238
+     ],
+     "net": "/PWM_2",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "6",
+     "at": [
+      35.3,
+      8.238
+     ],
+     "net": "Net-(R17-Pad1)",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "7",
+     "at": [
+      34.65,
+      8.238
+     ],
+     "net": "GND",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "8",
+     "at": [
+      34.65,
+      13.963
+     ],
+     "net": "Net-(R23-Pad1)",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "9",
+     "at": [
+      35.3,
+      13.963
+     ],
+     "net": "/PWM_4",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "10",
+     "at": [
+      35.95,
+      13.963
+     ],
+     "net": "GND",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "11",
+     "at": [
+      36.6,
+      13.963
+     ],
+     "net": "Net-(R20-Pad1)",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "12",
+     "at": [
+      37.25,
+      13.963
+     ],
+     "net": "/PWM_3",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "13",
+     "at": [
+      37.9,
+      13.963
+     ],
+     "net": "GND",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "14",
+     "at": [
+      38.55,
+      13.963
+     ],
+     "net": "+5V",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R4",
+   "value": "4.7k",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    20.15,
+    29.075
+   ],
+   "rotation": 180.0,
+   "fab": [
+    19.35,
+    28.662,
+    20.95,
+    29.488
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      20.975,
+      29.075
+     ],
+     "net": "+3V3",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      19.325,
+      29.075
+     ],
+     "net": "Net-(J2-Pin_1)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R25",
+   "value": "4.7k",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    38.2,
+    28.4
+   ],
+   "rotation": 180.0,
+   "fab": [
+    37.4,
+    27.988,
+    39.0,
+    28.812
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      39.025,
+      28.4
+     ],
+     "net": "GND",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      37.375,
+      28.4
+     ],
+     "net": "/PWM_5",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R38",
+   "value": "330R",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    27.4,
+    41.413
+   ],
+   "rotation": 90.0,
+   "fab": [
+    26.988,
+    40.613,
+    27.812,
+    42.212
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      27.4,
+      42.238
+     ],
+     "net": "Net-(U2-DIN)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      27.4,
+      40.587
+     ],
+     "net": "Net-(R38-Pad2)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "J26",
+   "value": "Screw_Terminal_01x02",
+   "package": "XY305B-7.5-2P-XINYA-2 Pin Screw Terminal",
+   "top": true,
+   "at": [
+    15.3,
+    4.0
+   ],
+   "rotation": 180.0,
+   "fab": [
+    7.8,
+    0.1,
+    22.8,
+    9.1
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      19.05,
+      4.0
+     ],
+     "net": "GND",
+     "size": [
+      2.1,
+      2.1
+     ],
+     "drill": 1.4,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      11.55,
+      4.0
+     ],
+     "net": "Net-(J26-Pin_2)",
+     "size": [
+      2.1,
+      2.1
+     ],
+     "drill": 1.4,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "C8",
+   "value": "0.1uF",
+   "package": "LED_0603_1608Metric",
+   "top": true,
+   "at": [
+    42.9,
+    43.4
+   ],
+   "rotation": 90.0,
+   "fab": [
+    42.5,
+    42.6,
+    43.3,
+    44.2
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      42.9,
+      44.188
+     ],
+     "net": "+5V",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      42.9,
+      42.613
+     ],
+     "net": "GND",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "F2",
+   "value": "Fuse",
+   "package": "Fuse_1206_3216Metric",
+   "top": true,
+   "at": [
+    5.0,
+    12.4
+   ],
+   "rotation": 90.0,
+   "fab": [
+    4.2,
+    10.8,
+    5.8,
+    14.0
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      5.0,
+      13.8
+     ],
+     "net": "+5V",
+     "size": [
+      1.25,
+      1.75
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      5.0,
+      11.0
+     ],
+     "net": "Net-(J26-Pin_2)",
+     "size": [
+      1.25,
+      1.75
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "H1",
+   "value": "MountingHole",
+   "package": "MountingHole_3.2mm_M3",
+   "top": true,
+   "at": [
+    3.5,
+    3.5
+   ],
+   "rotation": 0.0,
+   "fab": null,
+   "pads": [
+    {
+     "number": "",
+     "at": [
+      3.5,
+      3.5
+     ],
+     "net": "",
+     "size": [
+      3.2,
+      3.2
+     ],
+     "drill": 3.2,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R41",
+   "value": "4.7k",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    39.6,
+    35.4
+   ],
+   "rotation": -90.0,
+   "fab": [
+    39.188,
+    34.6,
+    40.012,
+    36.2
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      39.6,
+      34.575
+     ],
+     "net": "GND",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      39.6,
+      36.225
+     ],
+     "net": "Net-(R41-Pad2)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "J19",
+   "value": "Conn_01x04",
+   "package": "JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+   "top": true,
+   "at": [
+    64.75,
+    63.475
+   ],
+   "rotation": 180.0,
+   "fab": [
+    54.8,
+    60.075,
+    67.2,
+    65.825
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      64.75,
+      63.475
+     ],
+     "net": "/V_FAN5",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      62.25,
+      63.475
+     ],
+     "net": "Net-(J18-Pin_2)",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    },
+    {
+     "number": "3",
+     "at": [
+      59.75,
+      63.475
+     ],
+     "net": "/RPM_5",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    },
+    {
+     "number": "4",
+     "at": [
+      57.25,
+      63.475
+     ],
+     "net": "Net-(D9-K)",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "H4",
+   "value": "MountingHole",
+   "package": "MountingHole_3.2mm_M3",
+   "top": true,
+   "at": [
+    76.5,
+    71.5
+   ],
+   "rotation": 0.0,
+   "fab": null,
+   "pads": [
+    {
+     "number": "",
+     "at": [
+      76.5,
+      71.5
+     ],
+     "net": "",
+     "size": [
+      3.2,
+      3.2
+     ],
+     "drill": 3.2,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "C1",
+   "value": "0.1uF",
+   "package": "LED_0603_1608Metric",
+   "top": true,
+   "at": [
+    26.0,
+    8.4
+   ],
+   "rotation": -90.0,
+   "fab": [
+    25.6,
+    7.6,
+    26.4,
+    9.2
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      26.0,
+      7.613
+     ],
+     "net": "GND",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      26.0,
+      9.188
+     ],
+     "net": "/THERM_1",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "D7",
+   "value": "Green",
+   "package": "LED_0603_1608Metric",
+   "top": true,
+   "at": [
+    51.805,
+    40.915
+   ],
+   "rotation": 180.0,
+   "fab": [
+    51.005,
+    40.515,
+    52.605,
+    41.315
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      52.592,
+      40.915
+     ],
+     "net": "Net-(D7-K)",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      51.017,
+      40.915
+     ],
+     "net": "Net-(D7-A)",
+     "size": [
+      0.88,
       0.95
      ],
      "drill": 0.0,
@@ -3201,34 +1826,28 @@
   },
   {
    "ref": "R15",
-   "value": "4.7k",
+   "value": "150R",
    "package": "R_0603_1608Metric",
-   "top": false,
+   "top": true,
    "at": [
-    51.5,
-    34.3
+    52.085,
+    17.975
    ],
-   "rotation": -90.0,
+   "rotation": 0.0,
    "fab": [
-    51.037,
-    33.45,
-    51.963,
-    35.15
-   ],
-   "courtyard": [
-    50.725,
-    32.775,
-    52.275,
-    35.825
+    51.285,
+    17.562,
+    52.885,
+    18.387
    ],
    "pads": [
     {
      "number": "1",
      "at": [
-      51.5,
-      33.475
+      51.26,
+      17.975
      ],
-     "net": "/FAN2_TACH",
+     "net": "Net-(D5-A)",
      "size": [
       0.8,
       0.95
@@ -3239,10 +1858,1935 @@
     {
      "number": "2",
      "at": [
-      51.5,
-      35.125
+      52.91,
+      17.975
      ],
-     "net": "Net-(Q9-D)",
+     "net": "+5V",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "J18",
+   "value": "FSW_1",
+   "package": "PinHeader_1x03_P2.54mm_Vertical",
+   "top": true,
+   "at": [
+    62.34,
+    68.55
+   ],
+   "rotation": -90.0,
+   "fab": [
+    55.99,
+    67.28,
+    63.61,
+    69.82
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      62.34,
+      68.55
+     ],
+     "net": "GND",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      59.8,
+      68.55
+     ],
+     "net": "Net-(J18-Pin_2)",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "3",
+     "at": [
+      57.26,
+      68.55
+     ],
+     "net": "Net-(D9-K)",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "D8",
+   "value": "Green",
+   "package": "LED_0603_1608Metric",
+   "top": true,
+   "at": [
+    52.025,
+    53.2
+   ],
+   "rotation": 180.0,
+   "fab": [
+    51.225,
+    52.8,
+    52.825,
+    53.6
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      52.812,
+      53.2
+     ],
+     "net": "Net-(D8-K)",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      51.238,
+      53.2
+     ],
+     "net": "Net-(D8-A)",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R13",
+   "value": "4.7k",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    37.9,
+    5.075
+   ],
+   "rotation": -90.0,
+   "fab": [
+    37.488,
+    4.275,
+    38.312,
+    5.875
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      37.9,
+      4.25
+     ],
+     "net": "GND",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      37.9,
+      5.9
+     ],
+     "net": "/PWM_1",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R22",
+   "value": "4.7k",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    34.4,
+    16.5
+   ],
+   "rotation": 0.0,
+   "fab": [
+    33.6,
+    16.088,
+    35.2,
+    16.912
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      33.575,
+      16.5
+     ],
+     "net": "GND",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      35.225,
+      16.5
+     ],
+     "net": "/PWM_4",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R42",
+   "value": "4.7k",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    38.0,
+    35.4
+   ],
+   "rotation": -90.0,
+   "fab": [
+    37.587,
+    34.6,
+    38.412,
+    36.2
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      38.0,
+      34.575
+     ],
+     "net": "GND",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      38.0,
+      36.225
+     ],
+     "net": "Net-(R42-Pad2)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "J25",
+   "value": "Screw_Terminal_01x02",
+   "package": "XY305B-7.5-2P-XINYA-2 Pin Screw Terminal",
+   "top": true,
+   "at": [
+    56.35,
+    4.01
+   ],
+   "rotation": 180.0,
+   "fab": [
+    48.85,
+    0.11,
+    63.85,
+    9.11
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      60.1,
+      4.01
+     ],
+     "net": "Net-(J25-Pin_1)",
+     "size": [
+      2.1,
+      2.1
+     ],
+     "drill": 1.4,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      52.6,
+      4.01
+     ],
+     "net": "GND",
+     "size": [
+      2.1,
+      2.1
+     ],
+     "drill": 1.4,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "J12",
+   "value": "FSW_1",
+   "package": "PinHeader_1x03_P2.54mm_Vertical",
+   "top": true,
+   "at": [
+    62.12,
+    43.795
+   ],
+   "rotation": -90.0,
+   "fab": [
+    55.77,
+    42.525,
+    63.39,
+    45.065
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      62.12,
+      43.795
+     ],
+     "net": "GND",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      59.58,
+      43.795
+     ],
+     "net": "Net-(J12-Pin_2)",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "3",
+     "at": [
+      57.04,
+      43.795
+     ],
+     "net": "Net-(D7-K)",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "J13",
+   "value": "Conn_01x04",
+   "package": "JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+   "top": true,
+   "at": [
+    64.55,
+    38.725
+   ],
+   "rotation": 180.0,
+   "fab": [
+    54.6,
+    35.325,
+    67.0,
+    41.075
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      64.55,
+      38.725
+     ],
+     "net": "/V_FAN3",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      62.05,
+      38.725
+     ],
+     "net": "Net-(J12-Pin_2)",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    },
+    {
+     "number": "3",
+     "at": [
+      59.55,
+      38.725
+     ],
+     "net": "/RPM_3",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    },
+    {
+     "number": "4",
+     "at": [
+      57.05,
+      38.725
+     ],
+     "net": "Net-(D7-K)",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "C5",
+   "value": "0.1uF",
+   "package": "LED_0603_1608Metric",
+   "top": true,
+   "at": [
+    40.48,
+    13.29
+   ],
+   "rotation": 90.0,
+   "fab": [
+    40.08,
+    12.49,
+    40.88,
+    14.09
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      40.48,
+      14.077
+     ],
+     "net": "+5V",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      40.48,
+      12.502
+     ],
+     "net": "GND",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R2",
+   "value": "2.37k",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    17.7,
+    20.675
+   ],
+   "rotation": 90.0,
+   "fab": [
+    17.287,
+    19.875,
+    18.113,
+    21.475
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      17.7,
+      21.5
+     ],
+     "net": "Net-(J1-Pin_1)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      17.7,
+      19.85
+     ],
+     "net": "Net-(D1-K-Pad3)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R39",
+   "value": "500R",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    30.6,
+    48.012
+   ],
+   "rotation": 0.0,
+   "fab": [
+    29.8,
+    47.6,
+    31.4,
+    48.425
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      29.775,
+      48.012
+     ],
+     "net": "Net-(R39-Pad1)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      31.425,
+      48.012
+     ],
+     "net": "Net-(Q8-G)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "Q8",
+   "value": "AO3400A",
+   "package": "SOT-23",
+   "top": true,
+   "at": [
+    30.5,
+    50.675
+   ],
+   "rotation": -90.0,
+   "fab": [
+    29.05,
+    50.025,
+    31.95,
+    51.325
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      31.45,
+      49.738
+     ],
+     "net": "Net-(Q8-G)",
+     "size": [
+      1.48,
+      0.6
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      29.55,
+      49.738
+     ],
+     "net": "GND",
+     "size": [
+      1.48,
+      0.6
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "3",
+     "at": [
+      30.5,
+      51.613
+     ],
+     "net": "Net-(J20-Pin_2)",
+     "size": [
+      1.48,
+      0.6
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "J3",
+   "value": "T3",
+   "package": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+   "top": true,
+   "at": [
+    12.4,
+    34.5
+   ],
+   "rotation": 180.0,
+   "fab": [
+    7.45,
+    31.1,
+    14.85,
+    36.85
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      12.4,
+      34.5
+     ],
+     "net": "Net-(J3-Pin_1)",
+     "size": [
+      1.7,
+      2.0
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      9.9,
+      34.5
+     ],
+     "net": "GND",
+     "size": [
+      1.7,
+      2.0
+     ],
+     "drill": 1.0,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "D5",
+   "value": "Green",
+   "package": "LED_0603_1608Metric",
+   "top": true,
+   "at": [
+    52.072,
+    16.375
+   ],
+   "rotation": 180.0,
+   "fab": [
+    51.272,
+    15.975,
+    52.873,
+    16.775
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      52.86,
+      16.375
+     ],
+     "net": "Net-(D5-K)",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      51.285,
+      16.375
+     ],
+     "net": "Net-(D5-A)",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R31",
+   "value": "4.7k",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    26.9,
+    25.82
+   ],
+   "rotation": 0.0,
+   "fab": [
+    26.1,
+    25.407,
+    27.7,
+    26.232
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      26.075,
+      25.82
+     ],
+     "net": "GND",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      27.725,
+      25.82
+     ],
+     "net": "/ARGB_1",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "J8",
+   "value": "FSW_1",
+   "package": "PinHeader_1x03_P2.54mm_Vertical",
+   "top": true,
+   "at": [
+    70.7,
+    29.69
+   ],
+   "rotation": 180.0,
+   "fab": [
+    69.43,
+    23.34,
+    71.97,
+    30.96
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      70.7,
+      29.69
+     ],
+     "net": "+5V",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      70.7,
+      27.15
+     ],
+     "net": "/V_FAN2",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "3",
+     "at": [
+      70.7,
+      24.61
+     ],
+     "net": "+24V",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "R12",
+   "value": "2.37k",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    17.78,
+    39.215
+   ],
+   "rotation": 90.0,
+   "fab": [
+    17.368,
+    38.415,
+    18.192,
+    40.015
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      17.78,
+      40.04
+     ],
+     "net": "Net-(D4-K-Pad3)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      17.78,
+      38.39
+     ],
+     "net": "/THERM_4",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "J1",
+   "value": "T1",
+   "package": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+   "top": true,
+   "at": [
+    12.4,
+    19.3
+   ],
+   "rotation": 180.0,
+   "fab": [
+    7.45,
+    15.9,
+    14.85,
+    21.65
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      12.4,
+      19.3
+     ],
+     "net": "Net-(J1-Pin_1)",
+     "size": [
+      1.7,
+      2.0
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      9.9,
+      19.3
+     ],
+     "net": "GND",
+     "size": [
+      1.7,
+      2.0
+     ],
+     "drill": 1.0,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "J6",
+   "value": "FSW_1",
+   "package": "PinHeader_1x03_P2.54mm_Vertical",
+   "top": true,
+   "at": [
+    62.225,
+    19.475
+   ],
+   "rotation": -90.0,
+   "fab": [
+    55.875,
+    18.205,
+    63.495,
+    20.745
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      62.225,
+      19.475
+     ],
+     "net": "GND",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      59.685,
+      19.475
+     ],
+     "net": "Net-(J5-Pin_2)",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "3",
+     "at": [
+      57.145,
+      19.475
+     ],
+     "net": "Net-(D5-K)",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "D3",
+   "value": "BAV99",
+   "package": "SOT-23",
+   "top": true,
+   "at": [
+    19.5,
+    33.8
+   ],
+   "rotation": 180.0,
+   "fab": [
+    18.85,
+    32.35,
+    20.15,
+    35.25
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      20.438,
+      34.75
+     ],
+     "net": "GND",
+     "size": [
+      1.48,
+      0.6
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      20.438,
+      32.85
+     ],
+     "net": "+3V3",
+     "size": [
+      1.48,
+      0.6
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "3",
+     "at": [
+      18.562,
+      33.8
+     ],
+     "net": "Net-(D3-K-Pad3)",
+     "size": [
+      1.48,
+      0.6
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "J14",
+   "value": "FSW_1",
+   "package": "PinHeader_1x03_P2.54mm_Vertical",
+   "top": true,
+   "at": [
+    70.85,
+    54.04
+   ],
+   "rotation": 180.0,
+   "fab": [
+    69.58,
+    47.69,
+    72.12,
+    55.31
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      70.85,
+      54.04
+     ],
+     "net": "+5V",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      70.85,
+      51.5
+     ],
+     "net": "/V_FAN4",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "3",
+     "at": [
+      70.85,
+      48.96
+     ],
+     "net": "+24V",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "J21",
+   "value": "FSW_1",
+   "package": "PinHeader_1x03_P2.54mm_Vertical",
+   "top": true,
+   "at": [
+    6.1,
+    49.438
+   ],
+   "rotation": 0.0,
+   "fab": [
+    4.83,
+    48.168,
+    7.37,
+    55.788
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      6.1,
+      49.438
+     ],
+     "net": "+5V",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      6.1,
+      51.978
+     ],
+     "net": "Net-(J21-Pin_2)",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "3",
+     "at": [
+      6.1,
+      54.517
+     ],
+     "net": "+24V",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "R21",
+   "value": "150R",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    51.805,
+    42.595
+   ],
+   "rotation": 0.0,
+   "fab": [
+    51.005,
+    42.183,
+    52.605,
+    43.007
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      50.98,
+      42.595
+     ],
+     "net": "Net-(D7-A)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      52.63,
+      42.595
+     ],
+     "net": "+5V",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "U2",
+   "value": "WS2811",
+   "package": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "top": true,
+   "at": [
+    31.0,
+    41.413
+   ],
+   "rotation": -90.0,
+   "fab": [
+    28.55,
+    39.462,
+    33.45,
+    43.363
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      32.905,
+      38.613
+     ],
+     "net": "Net-(U2-OUTR)",
+     "size": [
+      2.0,
+      0.8
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      31.635,
+      38.613
+     ],
+     "net": "Net-(U2-OUTG)",
+     "size": [
+      2.0,
+      0.8
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "3",
+     "at": [
+      30.365,
+      38.613
+     ],
+     "net": "Net-(U2-OUTB)",
+     "size": [
+      2.0,
+      0.8
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "4",
+     "at": [
+      29.095,
+      38.613
+     ],
+     "net": "GND",
+     "size": [
+      2.0,
+      0.8
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "5",
+     "at": [
+      29.095,
+      44.212
+     ],
+     "net": "unconnected-(U2-DO-Pad5)",
+     "size": [
+      2.0,
+      0.8
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "6",
+     "at": [
+      30.365,
+      44.212
+     ],
+     "net": "Net-(U2-DIN)",
+     "size": [
+      2.0,
+      0.8
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "7",
+     "at": [
+      31.635,
+      44.212
+     ],
+     "net": "unconnected-(U2-SET-Pad7)",
+     "size": [
+      2.0,
+      0.8
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "8",
+     "at": [
+      32.905,
+      44.212
+     ],
+     "net": "+5V",
+     "size": [
+      2.0,
+      0.8
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R8",
+   "value": "2.37k",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    17.8,
+    35.9
+   ],
+   "rotation": 90.0,
+   "fab": [
+    17.387,
+    35.1,
+    18.212,
+    36.7
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      17.8,
+      36.725
+     ],
+     "net": "Net-(J3-Pin_1)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      17.8,
+      35.075
+     ],
+     "net": "Net-(D3-K-Pad3)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R30",
+   "value": "4.7k",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    37.9,
+    24.5
+   ],
+   "rotation": 180.0,
+   "fab": [
+    37.1,
+    24.088,
+    38.7,
+    24.912
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      38.725,
+      24.5
+     ],
+     "net": "GND",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      37.075,
+      24.5
+     ],
+     "net": "/RGB",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "J20",
+   "value": "Conn_01x04",
+   "package": "JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+   "top": true,
+   "at": [
+    31.6,
+    56.413
+   ],
+   "rotation": 0.0,
+   "fab": [
+    29.15,
+    54.062,
+    41.55,
+    59.812
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      31.6,
+      56.413
+     ],
+     "net": "Net-(J20-Pin_1)",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      34.1,
+      56.413
+     ],
+     "net": "Net-(J20-Pin_2)",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    },
+    {
+     "number": "3",
+     "at": [
+      36.6,
+      56.413
+     ],
+     "net": "Net-(J20-Pin_3)",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    },
+    {
+     "number": "4",
+     "at": [
+      39.1,
+      56.413
+     ],
+     "net": "Net-(J20-Pin_4)",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "R16",
+   "value": "4.7k",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    35.8,
+    5.1
+   ],
+   "rotation": -90.0,
+   "fab": [
+    35.387,
+    4.3,
+    36.212,
+    5.9
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      35.8,
+      4.275
+     ],
+     "net": "GND",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      35.8,
+      5.925
+     ],
+     "net": "/PWM_2",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "C6",
+   "value": "0.1uF",
+   "package": "LED_0603_1608Metric",
+   "top": true,
+   "at": [
+    28.212,
+    30.7
+   ],
+   "rotation": 180.0,
+   "fab": [
+    27.412,
+    30.3,
+    29.012,
+    31.1
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      29.0,
+      30.7
+     ],
+     "net": "+5V",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      27.425,
+      30.7
+     ],
+     "net": "GND",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R27",
+   "value": "150R",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    52.07,
+    67.19
+   ],
+   "rotation": 0.0,
+   "fab": [
+    51.27,
+    66.777,
+    52.87,
+    67.603
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      51.245,
+      67.19
+     ],
+     "net": "Net-(D9-A)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      52.895,
+      67.19
+     ],
+     "net": "+5V",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R35",
+   "value": "500R",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    40.5,
+    48.113
+   ],
+   "rotation": 0.0,
+   "fab": [
+    39.7,
+    47.7,
+    41.3,
+    48.525
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      39.675,
+      48.113
+     ],
+     "net": "Net-(R35-Pad1)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      41.325,
+      48.113
+     ],
+     "net": "Net-(Q6-G)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "J17",
+   "value": "FSW_1",
+   "package": "PinHeader_1x03_P2.54mm_Vertical",
+   "top": true,
+   "at": [
+    70.9,
+    66.39
+   ],
+   "rotation": 180.0,
+   "fab": [
+    69.63,
+    60.04,
+    72.17,
+    67.66
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      70.9,
+      66.39
+     ],
+     "net": "+5V",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      70.9,
+      63.85
+     ],
+     "net": "/V_FAN5",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "3",
+     "at": [
+      70.9,
+      61.31
+     ],
+     "net": "+24V",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "F1",
+   "value": "Fuse",
+   "package": "Fuse_1206_3216Metric",
+   "top": true,
+   "at": [
+    69.1,
+    5.5
+   ],
+   "rotation": 135.0,
+   "fab": [
+    67.403,
+    3.803,
+    70.797,
+    7.197
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      70.09,
+      6.49
+     ],
+     "net": "+24V",
+     "size": [
+      1.25,
+      1.75
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      68.11,
+      4.51
+     ],
+     "net": "Net-(J25-Pin_1)",
+     "size": [
+      1.25,
+      1.75
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "J11",
+   "value": "FSW_1",
+   "package": "PinHeader_1x03_P2.54mm_Vertical",
+   "top": true,
+   "at": [
+    70.68,
+    41.635
+   ],
+   "rotation": 180.0,
+   "fab": [
+    69.41,
+    35.285,
+    71.95,
+    42.905
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      70.68,
+      41.635
+     ],
+     "net": "+5V",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      70.68,
+      39.095
+     ],
+     "net": "/V_FAN3",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "3",
+     "at": [
+      70.68,
+      36.555
+     ],
+     "net": "+24V",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "R14",
+   "value": "500R",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    49.11,
+    12.9
+   ],
+   "rotation": 90.0,
+   "fab": [
+    48.697,
+    12.1,
+    49.522,
+    13.7
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      49.11,
+      13.725
+     ],
+     "net": "Net-(R14-Pad1)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      49.11,
+      12.075
+     ],
+     "net": "Net-(Q1-G)",
      "size": [
       0.8,
       0.95
@@ -3256,32 +3800,26 @@
    "ref": "Q5",
    "value": "AO3400A",
    "package": "SOT-23",
-   "top": false,
+   "top": true,
    "at": [
-    83.0,
-    30.0
+    52.0,
+    62.15
    ],
-   "rotation": 180.0,
+   "rotation": 0.0,
    "fab": [
-    82.3,
-    28.5,
-    83.7,
-    31.5
-   ],
-   "courtyard": [
-    81.025,
-    28.255,
-    84.975,
-    31.745
+    51.35,
+    60.7,
+    52.65,
+    63.6
    ],
    "pads": [
     {
      "number": "1",
      "at": [
-      83.938,
-      29.05
+      51.062,
+      61.2
      ],
-     "net": "/FAN5_PWM",
+     "net": "Net-(Q5-G)",
      "size": [
       1.48,
       0.6
@@ -3292,8 +3830,8 @@
     {
      "number": "2",
      "at": [
-      83.938,
-      30.95
+      51.062,
+      63.1
      ],
      "net": "GND",
      "size": [
@@ -3306,10 +3844,10 @@
     {
      "number": "3",
      "at": [
-      82.062,
-      30.0
+      52.938,
+      62.15
      ],
-     "net": "/FAN5_SW",
+     "net": "Net-(D9-K)",
      "size": [
       1.48,
       0.6
@@ -3320,35 +3858,76 @@
    ]
   },
   {
-   "ref": "R6",
-   "value": "4.7k",
-   "package": "R_0603_1608Metric",
-   "top": false,
+   "ref": "D9",
+   "value": "Green",
+   "package": "LED_0603_1608Metric",
+   "top": true,
    "at": [
-    70.5,
-    34.0
+    52.1,
+    65.55
    ],
    "rotation": 180.0,
    "fab": [
-    69.65,
-    33.537,
-    71.35,
-    34.463
-   ],
-   "courtyard": [
-    68.975,
-    33.225,
-    72.025,
-    34.775
+    51.3,
+    65.15,
+    52.9,
+    65.95
    ],
    "pads": [
     {
      "number": "1",
      "at": [
-      71.325,
-      34.0
+      52.887,
+      65.55
      ],
-     "net": "/FAN4_PWM",
+     "net": "Net-(D9-K)",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      51.312,
+      65.55
+     ],
+     "net": "Net-(D9-A)",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R19",
+   "value": "4.7k",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    37.3,
+    16.8
+   ],
+   "rotation": 90.0,
+   "fab": [
+    36.887,
+    16.0,
+    37.712,
+    17.6
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      37.3,
+      17.625
+     ],
+     "net": "GND",
      "size": [
       0.8,
       0.95
@@ -3359,10 +3938,10 @@
     {
      "number": "2",
      "at": [
-      69.675,
-      34.0
+      37.3,
+      15.975
      ],
-     "net": "GND",
+     "net": "/PWM_3",
      "size": [
       0.8,
       0.95
@@ -3373,33 +3952,130 @@
    ]
   },
   {
-   "ref": "Q12",
-   "value": "2N7002",
-   "package": "SOT-23",
-   "top": false,
+   "ref": "H2",
+   "value": "MountingHole",
+   "package": "MountingHole_3.2mm_M3",
+   "top": true,
    "at": [
-    19.2,
-    16.11
+    3.5,
+    71.5
+   ],
+   "rotation": 0.0,
+   "fab": null,
+   "pads": [
+    {
+     "number": "",
+     "at": [
+      3.5,
+      71.5
+     ],
+     "net": "",
+     "size": [
+      3.2,
+      3.2
+     ],
+     "drill": 3.2,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "Q1",
+   "value": "AO3400A",
+   "package": "SOT-23",
+   "top": true,
+   "at": [
+    51.988,
+    12.925
    ],
    "rotation": 0.0,
    "fab": [
-    18.5,
-    14.61,
-    19.9,
-    17.61
-   ],
-   "courtyard": [
-    17.225,
-    14.365,
-    21.175,
-    17.855
+    51.337,
+    11.475,
+    52.637,
+    14.375
    ],
    "pads": [
     {
      "number": "1",
      "at": [
-      18.263,
-      17.06
+      51.05,
+      11.975
+     ],
+     "net": "Net-(Q1-G)",
+     "size": [
+      1.48,
+      0.6
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      51.05,
+      13.875
+     ],
+     "net": "GND",
+     "size": [
+      1.48,
+      0.6
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "3",
+     "at": [
+      52.925,
+      12.925
+     ],
+     "net": "Net-(D5-K)",
+     "size": [
+      1.48,
+      0.6
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "D1",
+   "value": "BAV99",
+   "package": "SOT-23",
+   "top": true,
+   "at": [
+    19.4,
+    18.575
+   ],
+   "rotation": 180.0,
+   "fab": [
+    18.75,
+    17.125,
+    20.05,
+    20.025
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      20.337,
+      19.525
+     ],
+     "net": "GND",
+     "size": [
+      1.48,
+      0.6
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      20.337,
+      17.625
      ],
      "net": "+3V3",
      "size": [
@@ -3410,26 +4086,12 @@
      "through": false
     },
     {
-     "number": "2",
-     "at": [
-      18.263,
-      15.16
-     ],
-     "net": "/FAN5_TACH_IN",
-     "size": [
-      1.48,
-      0.6
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
      "number": "3",
      "at": [
-      20.138,
-      16.11
+      18.462,
+      18.575
      ],
-     "net": "Net-(Q12-D)",
+     "net": "Net-(D1-K-Pad3)",
      "size": [
       1.48,
       0.6
@@ -3441,36 +4103,30 @@
   },
   {
    "ref": "C7",
-   "value": "100nF",
-   "package": "C_0603_1608Metric",
-   "top": false,
+   "value": "0.1uF",
+   "package": "LED_0603_1608Metric",
+   "top": true,
    "at": [
-    72.25,
-    53.5
+    34.6,
+    43.413
    ],
-   "rotation": 180.0,
+   "rotation": 90.0,
    "fab": [
-    71.4,
-    53.05,
-    73.1,
-    53.95
-   ],
-   "courtyard": [
-    70.725,
-    52.725,
-    73.775,
-    54.275
+    34.2,
+    42.613,
+    35.0,
+    44.212
    ],
    "pads": [
     {
      "number": "1",
      "at": [
-      73.025,
-      53.5
+      34.6,
+      44.2
      ],
-     "net": "/TH4",
+     "net": "+5V",
      "size": [
-      0.9,
+      0.88,
       0.95
      ],
      "drill": 0.0,
@@ -3479,12 +4135,12 @@
     {
      "number": "2",
      "at": [
-      71.475,
-      53.5
+      34.6,
+      42.625
      ],
      "net": "GND",
      "size": [
-      0.9,
+      0.88,
       0.95
      ],
      "drill": 0.0,
@@ -3493,86 +4149,365 @@
    ]
   },
   {
-   "ref": "C4",
-   "value": "100nF",
-   "package": "C_0603_1608Metric",
-   "top": false,
-   "at": [
-    39.25,
-    53.5
-   ],
-   "rotation": 180.0,
-   "fab": [
-    38.4,
-    53.05,
-    40.1,
-    53.95
-   ],
-   "courtyard": [
-    37.725,
-    52.725,
-    40.775,
-    54.275
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      40.025,
-      53.5
-     ],
-     "net": "/TH1",
-     "size": [
-      0.9,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      38.475,
-      53.5
-     ],
-     "net": "GND",
-     "size": [
-      0.9,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "R11",
+   "ref": "R40",
    "value": "4.7k",
    "package": "R_0603_1608Metric",
-   "top": false,
+   "top": true,
    "at": [
-    72.25,
-    55.5
+    41.2,
+    35.4
    ],
-   "rotation": 180.0,
+   "rotation": -90.0,
    "fab": [
-    71.4,
-    55.037,
-    73.1,
-    55.963
-   ],
-   "courtyard": [
-    70.725,
-    54.725,
-    73.775,
-    56.275
+    40.787,
+    34.6,
+    41.613,
+    36.2
    ],
    "pads": [
     {
      "number": "1",
      "at": [
-      73.075,
-      55.5
+      41.2,
+      34.575
+     ],
+     "net": "GND",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      41.2,
+      36.225
+     ],
+     "net": "Net-(R40-Pad2)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R26",
+   "value": "500R",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    49.2,
+    62.05
+   ],
+   "rotation": 90.0,
+   "fab": [
+    48.787,
+    61.25,
+    49.613,
+    62.85
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      49.2,
+      62.875
+     ],
+     "net": "Net-(R26-Pad1)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      49.2,
+      61.225
+     ],
+     "net": "Net-(Q5-G)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "Q2",
+   "value": "AO3400A",
+   "package": "SOT-23",
+   "top": true,
+   "at": [
+    51.762,
+    25.35
+   ],
+   "rotation": 0.0,
+   "fab": [
+    51.113,
+    23.9,
+    52.412,
+    26.8
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      50.825,
+      24.4
+     ],
+     "net": "Net-(Q2-G)",
+     "size": [
+      1.48,
+      0.6
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      50.825,
+      26.3
+     ],
+     "net": "GND",
+     "size": [
+      1.48,
+      0.6
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "3",
+     "at": [
+      52.7,
+      25.35
+     ],
+     "net": "Net-(D6-K)",
+     "size": [
+      1.48,
+      0.6
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "Q7",
+   "value": "AO3400A",
+   "package": "SOT-23",
+   "top": true,
+   "at": [
+    35.3,
+    50.75
+   ],
+   "rotation": -90.0,
+   "fab": [
+    33.85,
+    50.1,
+    36.75,
+    51.4
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      36.25,
+      49.812
+     ],
+     "net": "Net-(Q7-G)",
+     "size": [
+      1.48,
+      0.6
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      34.35,
+      49.812
+     ],
+     "net": "GND",
+     "size": [
+      1.48,
+      0.6
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "3",
+     "at": [
+      35.3,
+      51.688
+     ],
+     "net": "Net-(J20-Pin_3)",
+     "size": [
+      1.48,
+      0.6
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "J10",
+   "value": "Conn_01x04",
+   "package": "JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+   "top": true,
+   "at": [
+    64.5,
+    26.7
+   ],
+   "rotation": 180.0,
+   "fab": [
+    54.55,
+    23.3,
+    66.95,
+    29.05
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      64.5,
+      26.7
+     ],
+     "net": "/V_FAN2",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      62.0,
+      26.7
+     ],
+     "net": "Net-(J10-Pin_2)",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    },
+    {
+     "number": "3",
+     "at": [
+      59.5,
+      26.7
+     ],
+     "net": "/RPM_2",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    },
+    {
+     "number": "4",
+     "at": [
+      57.0,
+      26.7
+     ],
+     "net": "Net-(D6-K)",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "R17",
+   "value": "500R",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    48.9,
+    25.225
+   ],
+   "rotation": 90.0,
+   "fab": [
+    48.488,
+    24.425,
+    49.312,
+    26.025
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      48.9,
+      26.05
+     ],
+     "net": "Net-(R17-Pad1)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      48.9,
+      24.4
+     ],
+     "net": "Net-(Q2-G)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R1",
+   "value": "4.7k",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    20.0,
+    21.4
+   ],
+   "rotation": 180.0,
+   "fab": [
+    19.2,
+    20.988,
+    20.8,
+    21.812
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      20.825,
+      21.4
      ],
      "net": "+3V3",
      "size": [
@@ -3585,13 +4520,135 @@
     {
      "number": "2",
      "at": [
-      71.425,
-      55.5
+      19.175,
+      21.4
      ],
-     "net": "/TH4",
+     "net": "Net-(J1-Pin_1)",
      "size": [
       0.8,
       0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "J7",
+   "value": "FSW_1",
+   "package": "PinHeader_1x03_P2.54mm_Vertical",
+   "top": true,
+   "at": [
+    70.785,
+    17.215
+   ],
+   "rotation": 180.0,
+   "fab": [
+    69.515,
+    10.865,
+    72.055,
+    18.485
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      70.785,
+      17.215
+     ],
+     "net": "+5V",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      70.785,
+      14.675
+     ],
+     "net": "/V_FAN1",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "3",
+     "at": [
+      70.785,
+      12.135
+     ],
+     "net": "+24V",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "Q4",
+   "value": "AO3400A",
+   "package": "SOT-23",
+   "top": true,
+   "at": [
+    51.912,
+    49.6
+   ],
+   "rotation": 0.0,
+   "fab": [
+    51.262,
+    48.15,
+    52.562,
+    51.05
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      50.975,
+      48.65
+     ],
+     "net": "Net-(Q4-G)",
+     "size": [
+      1.48,
+      0.6
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      50.975,
+      50.55
+     ],
+     "net": "GND",
+     "size": [
+      1.48,
+      0.6
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "3",
+     "at": [
+      52.85,
+      49.6
+     ],
+     "net": "Net-(D8-K)",
+     "size": [
+      1.48,
+      0.6
      ],
      "drill": 0.0,
      "through": false
@@ -3600,34 +4657,28 @@
   },
   {
    "ref": "R9",
-   "value": "4.7k",
+   "value": "2.37k",
    "package": "R_0603_1608Metric",
-   "top": false,
+   "top": true,
    "at": [
-    50.25,
-    55.5
+    17.8,
+    31.7
    ],
-   "rotation": 180.0,
+   "rotation": 90.0,
    "fab": [
-    49.4,
-    55.037,
-    51.1,
-    55.963
-   ],
-   "courtyard": [
-    48.725,
-    54.725,
-    51.775,
-    56.275
+    17.387,
+    30.9,
+    18.212,
+    32.5
    ],
    "pads": [
     {
      "number": "1",
      "at": [
-      51.075,
-      55.5
+      17.8,
+      32.525
      ],
-     "net": "+3V3",
+     "net": "Net-(D3-K-Pad3)",
      "size": [
       0.8,
       0.95
@@ -3638,10 +4689,165 @@
     {
      "number": "2",
      "at": [
-      49.425,
-      55.5
+      17.8,
+      30.875
      ],
-     "net": "/TH2",
+     "net": "/THERM_3",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R24",
+   "value": "150R",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    52.025,
+    54.9
+   ],
+   "rotation": 0.0,
+   "fab": [
+    51.225,
+    54.488,
+    52.825,
+    55.312
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      51.2,
+      54.9
+     ],
+     "net": "Net-(D8-A)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      52.85,
+      54.9
+     ],
+     "net": "+5V",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "D2",
+   "value": "BAV99",
+   "package": "SOT-23",
+   "top": true,
+   "at": [
+    19.488,
+    26.15
+   ],
+   "rotation": 180.0,
+   "fab": [
+    18.837,
+    24.7,
+    20.137,
+    27.6
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      20.425,
+      27.1
+     ],
+     "net": "GND",
+     "size": [
+      1.48,
+      0.6
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      20.425,
+      25.2
+     ],
+     "net": "+3V3",
+     "size": [
+      1.48,
+      0.6
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "3",
+     "at": [
+      18.55,
+      26.15
+     ],
+     "net": "Net-(D2-K-Pad3)",
+     "size": [
+      1.48,
+      0.6
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R37",
+   "value": "500R",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    35.4,
+    48.012
+   ],
+   "rotation": 0.0,
+   "fab": [
+    34.6,
+    47.6,
+    36.2,
+    48.425
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      34.575,
+      48.012
+     ],
+     "net": "Net-(R37-Pad1)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      36.225,
+      48.012
+     ],
+     "net": "Net-(Q7-G)",
      "size": [
       0.8,
       0.95
@@ -3655,32 +4861,26 @@
    "ref": "R7",
    "value": "4.7k",
    "package": "R_0603_1608Metric",
-   "top": false,
+   "top": true,
    "at": [
-    83.0,
-    34.0
+    20.1,
+    36.7
    ],
    "rotation": 180.0,
    "fab": [
-    82.15,
-    33.537,
-    83.85,
-    34.463
-   ],
-   "courtyard": [
-    81.475,
-    33.225,
-    84.525,
-    34.775
+    19.3,
+    36.287,
+    20.9,
+    37.113
    ],
    "pads": [
     {
      "number": "1",
      "at": [
-      83.825,
-      34.0
+      20.925,
+      36.7
      ],
-     "net": "/FAN5_PWM",
+     "net": "+3V3",
      "size": [
       0.8,
       0.95
@@ -3691,10 +4891,1017 @@
     {
      "number": "2",
      "at": [
-      82.175,
-      34.0
+      19.275,
+      36.7
+     ],
+     "net": "Net-(J3-Pin_1)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "H3",
+   "value": "MountingHole",
+   "package": "MountingHole_3.2mm_M3",
+   "top": true,
+   "at": [
+    76.5,
+    3.5
+   ],
+   "rotation": 0.0,
+   "fab": null,
+   "pads": [
+    {
+     "number": "",
+     "at": [
+      76.5,
+      3.5
+     ],
+     "net": "",
+     "size": [
+      3.2,
+      3.2
+     ],
+     "drill": 3.2,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "U1",
+   "value": "RP2040-ZERO",
+   "package": "MODULE_RP2040-ZERO",
+   "top": true,
+   "at": [
+    36.6,
+    11.84
+   ],
+   "rotation": 0.0,
+   "fab": [
+    27.6,
+    -1.11,
+    46.45,
+    23.59
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      44.22,
+      1.68
+     ],
+     "net": "/PWM_1",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      44.22,
+      4.22
+     ],
+     "net": "/RPM_1",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "3",
+     "at": [
+      44.22,
+      6.76
+     ],
+     "net": "/PWM_2",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "4",
+     "at": [
+      44.22,
+      9.3
+     ],
+     "net": "/RPM_2",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "5",
+     "at": [
+      44.22,
+      11.84
+     ],
+     "net": "/PWM_3",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "6",
+     "at": [
+      44.22,
+      14.38
+     ],
+     "net": "/RPM_3",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "7",
+     "at": [
+      44.22,
+      16.92
+     ],
+     "net": "/PWM_4",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "8",
+     "at": [
+      44.22,
+      19.46
+     ],
+     "net": "/RPM_4",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "9",
+     "at": [
+      44.22,
+      22.0
+     ],
+     "net": "/RPM_5",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "10",
+     "at": [
+      41.68,
+      22.0
+     ],
+     "net": "/PWM_5",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "11",
+     "at": [
+      39.14,
+      22.0
+     ],
+     "net": "/RGB",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "12",
+     "at": [
+      36.6,
+      22.0
+     ],
+     "net": "unconnected-(U1-GP11-Pad12)",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "13",
+     "at": [
+      34.06,
+      22.0
+     ],
+     "net": "/ARGB_2",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "14",
+     "at": [
+      31.52,
+      22.0
+     ],
+     "net": "/ARGB_1",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "15",
+     "at": [
+      28.98,
+      22.0
+     ],
+     "net": "unconnected-(U1-GP14-Pad15)",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "16",
+     "at": [
+      28.98,
+      19.46
+     ],
+     "net": "unconnected-(U1-GP15-Pad16)",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "17",
+     "at": [
+      28.98,
+      16.92
+     ],
+     "net": "/THERM_4",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "18",
+     "at": [
+      28.98,
+      14.38
+     ],
+     "net": "/THERM_3",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "19",
+     "at": [
+      28.98,
+      11.84
+     ],
+     "net": "/THERM_2",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "20",
+     "at": [
+      28.98,
+      9.3
+     ],
+     "net": "/THERM_1",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "21",
+     "at": [
+      28.98,
+      6.76
+     ],
+     "net": "+3V3",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "22",
+     "at": [
+      28.98,
+      4.22
      ],
      "net": "GND",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "23",
+     "at": [
+      28.98,
+      1.68
+     ],
+     "net": "unconnected-(U1-5V-Pad23)",
+     "size": [
+      1.51,
+      1.51
+     ],
+     "drill": 1.0,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "C2",
+   "value": "0.1uF",
+   "package": "LED_0603_1608Metric",
+   "top": true,
+   "at": [
+    25.688,
+    11.8
+   ],
+   "rotation": 0.0,
+   "fab": [
+    24.887,
+    11.4,
+    26.488,
+    12.2
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      24.9,
+      11.8
+     ],
+     "net": "GND",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      26.475,
+      11.8
+     ],
+     "net": "/THERM_2",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R10",
+   "value": "4.7k",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    20.08,
+    44.115
+   ],
+   "rotation": 180.0,
+   "fab": [
+    19.28,
+    43.702,
+    20.88,
+    44.527
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      20.905,
+      44.115
+     ],
+     "net": "+3V3",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      19.255,
+      44.115
+     ],
+     "net": "Net-(J4-Pin_1)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R32",
+   "value": "4.7k",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    26.9,
+    27.8
+   ],
+   "rotation": 0.0,
+   "fab": [
+    26.1,
+    27.387,
+    27.7,
+    28.213
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      26.075,
+      27.8
+     ],
+     "net": "GND",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      27.725,
+      27.8
+     ],
+     "net": "/ARGB_2",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R6",
+   "value": "2.37k",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    17.75,
+    23.975
+   ],
+   "rotation": 90.0,
+   "fab": [
+    17.337,
+    23.175,
+    18.162,
+    24.775
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      17.75,
+      24.8
+     ],
+     "net": "Net-(D2-K-Pad3)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      17.75,
+      23.15
+     ],
+     "net": "/THERM_2",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "J2",
+   "value": "T2",
+   "package": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+   "top": true,
+   "at": [
+    12.4,
+    27.0
+   ],
+   "rotation": 180.0,
+   "fab": [
+    7.45,
+    23.6,
+    14.85,
+    29.35
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      12.4,
+      27.0
+     ],
+     "net": "Net-(J2-Pin_1)",
+     "size": [
+      1.7,
+      2.0
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      9.9,
+      27.0
+     ],
+     "net": "GND",
+     "size": [
+      1.7,
+      2.0
+     ],
+     "drill": 1.0,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "C3",
+   "value": "0.1uF",
+   "package": "LED_0603_1608Metric",
+   "top": true,
+   "at": [
+    25.688,
+    14.3
+   ],
+   "rotation": 0.0,
+   "fab": [
+    24.887,
+    13.9,
+    26.488,
+    14.7
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      24.9,
+      14.3
+     ],
+     "net": "GND",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      26.475,
+      14.3
+     ],
+     "net": "/THERM_3",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "U3",
+   "value": "74AHCT125PW",
+   "package": "TSSOP-14_4.4x5mm_P0.65mm",
+   "top": true,
+   "at": [
+    32.3,
+    27.1
+   ],
+   "rotation": 180.0,
+   "fab": [
+    30.1,
+    24.6,
+    34.5,
+    29.6
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      35.162,
+      29.05
+     ],
+     "net": "GND",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      35.162,
+      28.4
+     ],
+     "net": "/PWM_5",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "3",
+     "at": [
+      35.162,
+      27.75
+     ],
+     "net": "Net-(R26-Pad1)",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "4",
+     "at": [
+      35.162,
+      27.1
+     ],
+     "net": "GND",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "5",
+     "at": [
+      35.162,
+      26.45
+     ],
+     "net": "/RGB",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "6",
+     "at": [
+      35.162,
+      25.8
+     ],
+     "net": "Net-(R38-Pad2)",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "7",
+     "at": [
+      35.162,
+      25.15
+     ],
+     "net": "GND",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "8",
+     "at": [
+      29.438,
+      25.15
+     ],
+     "net": "Net-(R34-Pad2)",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "9",
+     "at": [
+      29.438,
+      25.8
+     ],
+     "net": "/ARGB_1",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "10",
+     "at": [
+      29.438,
+      26.45
+     ],
+     "net": "GND",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "11",
+     "at": [
+      29.438,
+      27.1
+     ],
+     "net": "Net-(R36-Pad2)",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "12",
+     "at": [
+      29.438,
+      27.75
+     ],
+     "net": "/ARGB_2",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "13",
+     "at": [
+      29.438,
+      28.4
+     ],
+     "net": "GND",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "14",
+     "at": [
+      29.438,
+      29.05
+     ],
+     "net": "+5V",
+     "size": [
+      1.48,
+      0.4
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "C4",
+   "value": "0.1uF",
+   "package": "LED_0603_1608Metric",
+   "top": true,
+   "at": [
+    26.1,
+    17.7
+   ],
+   "rotation": 90.0,
+   "fab": [
+    25.7,
+    16.9,
+    26.5,
+    18.5
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      26.1,
+      18.488
+     ],
+     "net": "GND",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      26.1,
+      16.912
+     ],
+     "net": "/THERM_4",
+     "size": [
+      0.88,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R3",
+   "value": "2.37k",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    17.7,
+    16.475
+   ],
+   "rotation": 90.0,
+   "fab": [
+    17.287,
+    15.675,
+    18.113,
+    17.275
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      17.7,
+      17.3
+     ],
+     "net": "Net-(D1-K-Pad3)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      17.7,
+      15.65
+     ],
+     "net": "/THERM_1",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    }
+   ]
+  },
+  {
+   "ref": "R36",
+   "value": "330R",
+   "package": "R_0603_1608Metric",
+   "top": true,
+   "at": [
+    21.83,
+    50.07
+   ],
+   "rotation": 90.0,
+   "fab": [
+    21.417,
+    49.27,
+    22.243,
+    50.87
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      21.83,
+      50.895
+     ],
+     "net": "Net-(J23-Pin_2)",
+     "size": [
+      0.8,
+      0.95
+     ],
+     "drill": 0.0,
+     "through": false
+    },
+    {
+     "number": "2",
+     "at": [
+      21.83,
+      49.245
+     ],
+     "net": "Net-(R36-Pad2)",
      "size": [
       0.8,
       0.95
@@ -3708,32 +5915,26 @@
    "ref": "Q3",
    "value": "AO3400A",
    "package": "SOT-23",
-   "top": false,
+   "top": true,
    "at": [
-    58.0,
-    30.0
+    51.68,
+    37.195
    ],
-   "rotation": 180.0,
+   "rotation": 0.0,
    "fab": [
-    57.3,
-    28.5,
-    58.7,
-    31.5
-   ],
-   "courtyard": [
-    56.025,
-    28.255,
-    59.975,
-    31.745
+    51.03,
+    35.745,
+    52.33,
+    38.645
    ],
    "pads": [
     {
      "number": "1",
      "at": [
-      58.938,
-      29.05
+      50.743,
+      36.245
      ],
-     "net": "/FAN3_PWM",
+     "net": "Net-(Q3-G)",
      "size": [
       1.48,
       0.6
@@ -3744,8 +5945,8 @@
     {
      "number": "2",
      "at": [
-      58.938,
-      30.95
+      50.743,
+      38.145
      ],
      "net": "GND",
      "size": [
@@ -3758,10 +5959,10 @@
     {
      "number": "3",
      "at": [
-      57.062,
-      30.0
+      52.618,
+      37.195
      ],
-     "net": "/FAN3_SW",
+     "net": "Net-(D7-K)",
      "size": [
       1.48,
       0.6
@@ -3772,312 +5973,285 @@
    ]
   },
   {
-   "ref": "D14",
-   "value": "P6SMB6.8CA",
-   "package": "D_SMB",
-   "top": false,
+   "ref": "J24",
+   "value": "FSW_1",
+   "package": "PinHeader_1x03_P2.54mm_Vertical",
+   "top": true,
    "at": [
-    25.5,
-    53.0
-   ],
-   "rotation": 0.0,
-   "fab": [
-    23.15,
-    50.95,
-    27.85,
-    55.05
-   ],
-   "courtyard": [
-    21.805,
-    50.705,
-    29.195,
-    55.295
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      23.35,
-      53.0
-     ],
-     "net": "+5V",
-     "size": [
-      2.5,
-      2.3
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      27.65,
-      53.0
-     ],
-     "net": "GND",
-     "size": [
-      2.5,
-      2.3
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "C8",
-   "value": "1nF",
-   "package": "C_0603_1608Metric",
-   "top": false,
-   "at": [
-    2.3,
-    12.4
-   ],
-   "rotation": 180.0,
-   "fab": [
-    1.45,
-    11.95,
-    3.15,
-    12.85
-   ],
-   "courtyard": [
-    0.775,
-    11.625,
-    3.825,
-    13.175
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      3.075,
-      12.4
-     ],
-     "net": "/FAN1_TACH_IN",
-     "size": [
-      0.9,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      1.525,
-      12.4
-     ],
-     "net": "GND",
-     "size": [
-      0.9,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "R18",
-   "value": "4.7k",
-   "package": "R_0603_1608Metric",
-   "top": false,
-   "at": [
-    90.5,
-    34.2
-   ],
-   "rotation": -90.0,
-   "fab": [
-    90.037,
-    33.35,
-    90.963,
-    35.05
-   ],
-   "courtyard": [
-    89.725,
-    32.675,
-    91.275,
-    35.725
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      90.5,
-      33.375
-     ],
-     "net": "/FAN5_TACH",
-     "size": [
-      0.8,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      90.5,
-      35.025
-     ],
-     "net": "Net-(Q12-D)",
-     "size": [
-      0.8,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "D5",
-   "value": "B5819W",
-   "package": "D_SOD-123",
-   "top": false,
-   "at": [
-    51.5,
-    30.0
+    18.197,
+    62.9
    ],
    "rotation": 90.0,
    "fab": [
-    50.55,
-    28.55,
-    52.45,
-    31.45
-   ],
-   "courtyard": [
-    50.305,
-    27.605,
-    52.695,
-    32.395
+    16.928,
+    61.63,
+    24.548,
+    64.17
    ],
    "pads": [
     {
      "number": "1",
      "at": [
-      51.5,
-      31.65
+      18.197,
+      62.9
      ],
-     "net": "/FAN2_V",
+     "net": "+5V",
      "size": [
-      0.9,
-      1.2
+      1.7,
+      1.7
      ],
-     "drill": 0.0,
-     "through": false
+     "drill": 1.0,
+     "through": true
     },
     {
      "number": "2",
      "at": [
-      51.5,
-      28.35
+      20.738,
+      62.9
      ],
-     "net": "/FAN2_SW",
+     "net": "Net-(J23-Pin_1)",
      "size": [
-      0.9,
-      1.2
+      1.7,
+      1.7
      ],
-     "drill": 0.0,
-     "through": false
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "3",
+     "at": [
+      23.277,
+      62.9
+     ],
+     "net": "+24V",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "J9",
+   "value": "FSW_1",
+   "package": "PinHeader_1x03_P2.54mm_Vertical",
+   "top": true,
+   "at": [
+    62.08,
+    31.75
+   ],
+   "rotation": -90.0,
+   "fab": [
+    55.73,
+    30.48,
+    63.35,
+    33.02
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      62.08,
+      31.75
+     ],
+     "net": "GND",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      59.54,
+      31.75
+     ],
+     "net": "Net-(J10-Pin_2)",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    },
+    {
+     "number": "3",
+     "at": [
+      57.0,
+      31.75
+     ],
+     "net": "Net-(D6-K)",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "drill": 1.0,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "J22",
+   "value": "Conn_01x03",
+   "package": "JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+   "top": true,
+   "at": [
+    12.0,
+    50.6
+   ],
+   "rotation": -90.0,
+   "fab": [
+    8.6,
+    48.15,
+    14.35,
+    58.05
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      12.0,
+      50.6
+     ],
+     "net": "Net-(J21-Pin_2)",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      12.0,
+      53.1
+     ],
+     "net": "Net-(J22-Pin_2)",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    },
+    {
+     "number": "3",
+     "at": [
+      12.0,
+      55.6
+     ],
+     "net": "GND",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    }
+   ]
+  },
+  {
+   "ref": "J5",
+   "value": "Conn_01x04",
+   "package": "JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+   "top": true,
+   "at": [
+    64.65,
+    14.325
+   ],
+   "rotation": 180.0,
+   "fab": [
+    54.7,
+    10.925,
+    67.1,
+    16.675
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "at": [
+      64.65,
+      14.325
+     ],
+     "net": "/V_FAN1",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    },
+    {
+     "number": "2",
+     "at": [
+      62.15,
+      14.325
+     ],
+     "net": "Net-(J5-Pin_2)",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    },
+    {
+     "number": "3",
+     "at": [
+      59.65,
+      14.325
+     ],
+     "net": "/RPM_1",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
+    },
+    {
+     "number": "4",
+     "at": [
+      57.15,
+      14.325
+     ],
+     "net": "Net-(D5-K)",
+     "size": [
+      1.7,
+      1.95
+     ],
+     "drill": 0.95,
+     "through": true
     }
    ]
   },
   {
    "ref": "D4",
-   "value": "B5819W",
-   "package": "D_SOD-123",
-   "top": false,
-   "at": [
-    39.0,
-    30.0
-   ],
-   "rotation": 90.0,
-   "fab": [
-    38.05,
-    28.55,
-    39.95,
-    31.45
-   ],
-   "courtyard": [
-    37.805,
-    27.605,
-    40.195,
-    32.395
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      39.0,
-      31.65
-     ],
-     "net": "/FAN1_V",
-     "size": [
-      0.9,
-      1.2
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      39.0,
-      28.35
-     ],
-     "net": "/FAN1_SW",
-     "size": [
-      0.9,
-      1.2
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "Q4",
-   "value": "AO3400A",
+   "value": "BAV99",
    "package": "SOT-23",
-   "top": false,
+   "top": true,
    "at": [
-    70.5,
-    30.0
+    19.48,
+    41.315
    ],
    "rotation": 180.0,
    "fab": [
-    69.8,
-    28.5,
-    71.2,
-    31.5
-   ],
-   "courtyard": [
-    68.525,
-    28.255,
-    72.475,
-    31.745
+    18.83,
+    39.865,
+    20.13,
+    42.765
    ],
    "pads": [
     {
      "number": "1",
      "at": [
-      71.438,
-      29.05
-     ],
-     "net": "/FAN4_PWM",
-     "size": [
-      1.48,
-      0.6
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      71.438,
-      30.95
+      20.417,
+      42.265
      ],
      "net": "GND",
      "size": [
@@ -4088,261 +6262,10 @@
      "through": false
     },
     {
-     "number": "3",
-     "at": [
-      69.562,
-      30.0
-     ],
-     "net": "/FAN4_SW",
-     "size": [
-      1.48,
-      0.6
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "R17",
-   "value": "4.7k",
-   "package": "R_0603_1608Metric",
-   "top": false,
-   "at": [
-    76.5,
-    34.8
-   ],
-   "rotation": -90.0,
-   "fab": [
-    76.037,
-    33.95,
-    76.963,
-    35.65
-   ],
-   "courtyard": [
-    75.725,
-    33.275,
-    77.275,
-    36.325
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      76.5,
-      33.975
-     ],
-     "net": "/FAN4_TACH",
-     "size": [
-      0.8,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
      "number": "2",
      "at": [
-      76.5,
-      35.625
-     ],
-     "net": "Net-(Q11-D)",
-     "size": [
-      0.8,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "R5",
-   "value": "4.7k",
-   "package": "R_0603_1608Metric",
-   "top": false,
-   "at": [
-    58.0,
-    34.0
-   ],
-   "rotation": 180.0,
-   "fab": [
-    57.15,
-    33.537,
-    58.85,
-    34.463
-   ],
-   "courtyard": [
-    56.475,
-    33.225,
-    59.525,
-    34.775
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      58.825,
-      34.0
-     ],
-     "net": "/FAN3_PWM",
-     "size": [
-      0.8,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      57.175,
-      34.0
-     ],
-     "net": "GND",
-     "size": [
-      0.8,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "D7",
-   "value": "B5819W",
-   "package": "D_SOD-123",
-   "top": false,
-   "at": [
-    76.5,
-    30.0
-   ],
-   "rotation": 90.0,
-   "fab": [
-    75.55,
-    28.55,
-    77.45,
-    31.45
-   ],
-   "courtyard": [
-    75.305,
-    27.605,
-    77.695,
-    32.395
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      76.5,
-      31.65
-     ],
-     "net": "/FAN4_V",
-     "size": [
-      0.9,
-      1.2
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      76.5,
-      28.35
-     ],
-     "net": "/FAN4_SW",
-     "size": [
-      0.9,
-      1.2
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "R2",
-   "value": "100",
-   "package": "R_0603_1608Metric",
-   "top": false,
-   "at": [
-    85.0,
-    49.0
-   ],
-   "rotation": 180.0,
-   "fab": [
-    84.15,
-    48.537,
-    85.85,
-    49.463
-   ],
-   "courtyard": [
-    83.475,
-    48.225,
-    86.525,
-    49.775
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      85.825,
-      49.0
-     ],
-     "net": "/LED2_BUF",
-     "size": [
-      0.8,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      84.175,
-      49.0
-     ],
-     "net": "/LED2_DATA",
-     "size": [
-      0.8,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "Q7",
-   "value": "2N7002",
-   "package": "SOT-23",
-   "top": false,
-   "at": [
-    81.0,
-    49.0
-   ],
-   "rotation": 180.0,
-   "fab": [
-    80.3,
-    47.5,
-    81.7,
-    50.5
-   ],
-   "courtyard": [
-    79.025,
-    47.255,
-    82.975,
-    50.745
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      81.938,
-      48.05
+      20.417,
+      40.365
      ],
      "net": "+3V3",
      "size": [
@@ -4353,827 +6276,15 @@
      "through": false
     },
     {
-     "number": "2",
-     "at": [
-      81.938,
-      49.95
-     ],
-     "net": "/LED2_DIN",
-     "size": [
-      1.48,
-      0.6
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
      "number": "3",
      "at": [
-      80.062,
-      49.0
+      18.542,
+      41.315
      ],
-     "net": "/LED2_BUF",
+     "net": "Net-(D4-K-Pad3)",
      "size": [
       1.48,
       0.6
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "Q1",
-   "value": "AO3400A",
-   "package": "SOT-23",
-   "top": false,
-   "at": [
-    33.0,
-    30.0
-   ],
-   "rotation": 180.0,
-   "fab": [
-    32.3,
-    28.5,
-    33.7,
-    31.5
-   ],
-   "courtyard": [
-    31.025,
-    28.255,
-    34.975,
-    31.745
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      33.938,
-      29.05
-     ],
-     "net": "/FAN1_PWM",
-     "size": [
-      1.48,
-      0.6
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      33.938,
-      30.95
-     ],
-     "net": "GND",
-     "size": [
-      1.48,
-      0.6
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "3",
-     "at": [
-      32.062,
-      30.0
-     ],
-     "net": "/FAN1_SW",
-     "size": [
-      1.48,
-      0.6
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "C9",
-   "value": "1nF",
-   "package": "C_0603_1608Metric",
-   "top": false,
-   "at": [
-    9.51,
-    7.3
-   ],
-   "rotation": 90.0,
-   "fab": [
-    9.06,
-    6.45,
-    9.96,
-    8.15
-   ],
-   "courtyard": [
-    8.735,
-    5.775,
-    10.285,
-    8.825
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      9.51,
-      8.075
-     ],
-     "net": "/FAN2_TACH_IN",
-     "size": [
-      0.9,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      9.51,
-      6.525
-     ],
-     "net": "GND",
-     "size": [
-      0.9,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "D6",
-   "value": "B5819W",
-   "package": "D_SOD-123",
-   "top": false,
-   "at": [
-    64.0,
-    30.0
-   ],
-   "rotation": 90.0,
-   "fab": [
-    63.05,
-    28.55,
-    64.95,
-    31.45
-   ],
-   "courtyard": [
-    62.805,
-    27.605,
-    65.195,
-    32.395
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      64.0,
-      31.65
-     ],
-     "net": "/FAN3_V",
-     "size": [
-      0.9,
-      1.2
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      64.0,
-      28.35
-     ],
-     "net": "/FAN3_SW",
-     "size": [
-      0.9,
-      1.2
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "C10",
-   "value": "1nF",
-   "package": "C_0603_1608Metric",
-   "top": false,
-   "at": [
-    14.75,
-    7.45
-   ],
-   "rotation": 90.0,
-   "fab": [
-    14.3,
-    6.6,
-    15.2,
-    8.3
-   ],
-   "courtyard": [
-    13.975,
-    5.925,
-    15.525,
-    8.975
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      14.75,
-      8.225
-     ],
-     "net": "/FAN3_TACH_IN",
-     "size": [
-      0.9,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      14.75,
-      6.675
-     ],
-     "net": "GND",
-     "size": [
-      0.9,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "C11",
-   "value": "1nF",
-   "package": "C_0603_1608Metric",
-   "top": false,
-   "at": [
-    19.67,
-    7.4
-   ],
-   "rotation": 90.0,
-   "fab": [
-    19.22,
-    6.55,
-    20.12,
-    8.25
-   ],
-   "courtyard": [
-    18.895,
-    5.875,
-    20.445,
-    8.925
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      19.67,
-      8.175
-     ],
-     "net": "/FAN4_TACH_IN",
-     "size": [
-      0.9,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      19.67,
-      6.625
-     ],
-     "net": "GND",
-     "size": [
-      0.9,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "R14",
-   "value": "4.7k",
-   "package": "R_0603_1608Metric",
-   "top": false,
-   "at": [
-    39.825,
-    35.3
-   ],
-   "rotation": 180.0,
-   "fab": [
-    38.975,
-    34.838,
-    40.675,
-    35.763
-   ],
-   "courtyard": [
-    38.3,
-    34.525,
-    41.35,
-    36.075
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      40.65,
-      35.3
-     ],
-     "net": "/FAN1_TACH",
-     "size": [
-      0.8,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      39.0,
-      35.3
-     ],
-     "net": "Net-(Q8-D)",
-     "size": [
-      0.8,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "R4",
-   "value": "4.7k",
-   "package": "R_0603_1608Metric",
-   "top": false,
-   "at": [
-    45.5,
-    34.0
-   ],
-   "rotation": 180.0,
-   "fab": [
-    44.65,
-    33.537,
-    46.35,
-    34.463
-   ],
-   "courtyard": [
-    43.975,
-    33.225,
-    47.025,
-    34.775
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      46.325,
-      34.0
-     ],
-     "net": "/FAN2_PWM",
-     "size": [
-      0.8,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      44.675,
-      34.0
-     ],
-     "net": "GND",
-     "size": [
-      0.8,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "R12",
-   "value": "470",
-   "package": "R_0603_1608Metric",
-   "top": false,
-   "at": [
-    81.0,
-    43.4
-   ],
-   "rotation": 180.0,
-   "fab": [
-    80.15,
-    42.938,
-    81.85,
-    43.862
-   ],
-   "courtyard": [
-    79.475,
-    42.625,
-    82.525,
-    44.175
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      81.825,
-      43.4
-     ],
-     "net": "+5V",
-     "size": [
-      0.8,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      80.175,
-      43.4
-     ],
-     "net": "/LED1_BUF",
-     "size": [
-      0.8,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "R8",
-   "value": "4.7k",
-   "package": "R_0603_1608Metric",
-   "top": false,
-   "at": [
-    39.25,
-    55.5
-   ],
-   "rotation": 180.0,
-   "fab": [
-    38.4,
-    55.037,
-    40.1,
-    55.963
-   ],
-   "courtyard": [
-    37.725,
-    54.725,
-    40.775,
-    56.275
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      40.075,
-      55.5
-     ],
-     "net": "+3V3",
-     "size": [
-      0.8,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      38.425,
-      55.5
-     ],
-     "net": "/TH1",
-     "size": [
-      0.8,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "C5",
-   "value": "100nF",
-   "package": "C_0603_1608Metric",
-   "top": false,
-   "at": [
-    50.25,
-    53.5
-   ],
-   "rotation": 180.0,
-   "fab": [
-    49.4,
-    53.05,
-    51.1,
-    53.95
-   ],
-   "courtyard": [
-    48.725,
-    52.725,
-    51.775,
-    54.275
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      51.025,
-      53.5
-     ],
-     "net": "/TH2",
-     "size": [
-      0.9,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      49.475,
-      53.5
-     ],
-     "net": "GND",
-     "size": [
-      0.9,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "Q8",
-   "value": "2N7002",
-   "package": "SOT-23",
-   "top": false,
-   "at": [
-    5.837,
-    12.4
-   ],
-   "rotation": 0.0,
-   "fab": [
-    5.138,
-    10.9,
-    6.538,
-    13.9
-   ],
-   "courtyard": [
-    3.862,
-    10.655,
-    7.812,
-    14.145
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      4.9,
-      13.35
-     ],
-     "net": "+3V3",
-     "size": [
-      1.48,
-      0.6
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      4.9,
-      11.45
-     ],
-     "net": "/FAN1_TACH_IN",
-     "size": [
-      1.48,
-      0.6
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "3",
-     "at": [
-      6.775,
-      12.4
-     ],
-     "net": "Net-(Q8-D)",
-     "size": [
-      1.48,
-      0.6
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "Q9",
-   "value": "2N7002",
-   "package": "SOT-23",
-   "top": false,
-   "at": [
-    9.843,
-    12.4
-   ],
-   "rotation": 0.0,
-   "fab": [
-    9.142,
-    10.9,
-    10.542,
-    13.9
-   ],
-   "courtyard": [
-    7.867,
-    10.655,
-    11.818,
-    14.145
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      8.905,
-      13.35
-     ],
-     "net": "+3V3",
-     "size": [
-      1.48,
-      0.6
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      8.905,
-      11.45
-     ],
-     "net": "/FAN2_TACH_IN",
-     "size": [
-      1.48,
-      0.6
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "3",
-     "at": [
-      10.78,
-      12.4
-     ],
-     "net": "Net-(Q9-D)",
-     "size": [
-      1.48,
-      0.6
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "Q10",
-   "value": "2N7002",
-   "package": "SOT-23",
-   "top": false,
-   "at": [
-    14.737,
-    12.4
-   ],
-   "rotation": 0.0,
-   "fab": [
-    14.037,
-    10.9,
-    15.438,
-    13.9
-   ],
-   "courtyard": [
-    12.763,
-    10.655,
-    16.713,
-    14.145
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      13.8,
-      13.35
-     ],
-     "net": "+3V3",
-     "size": [
-      1.48,
-      0.6
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      13.8,
-      11.45
-     ],
-     "net": "/FAN3_TACH_IN",
-     "size": [
-      1.48,
-      0.6
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "3",
-     "at": [
-      15.675,
-      12.4
-     ],
-     "net": "Net-(Q10-D)",
-     "size": [
-      1.48,
-      0.6
-     ],
-     "drill": 0.0,
-     "through": false
-    }
-   ]
-  },
-  {
-   "ref": "C12",
-   "value": "1nF",
-   "package": "C_0603_1608Metric",
-   "top": false,
-   "at": [
-    16.43,
-    16.275
-   ],
-   "rotation": -90.0,
-   "fab": [
-    15.98,
-    15.425,
-    16.88,
-    17.125
-   ],
-   "courtyard": [
-    15.655,
-    14.75,
-    17.205,
-    17.8
-   ],
-   "pads": [
-    {
-     "number": "1",
-     "at": [
-      16.43,
-      15.5
-     ],
-     "net": "/FAN5_TACH_IN",
-     "size": [
-      0.9,
-      0.95
-     ],
-     "drill": 0.0,
-     "through": false
-    },
-    {
-     "number": "2",
-     "at": [
-      16.43,
-      17.05
-     ],
-     "net": "GND",
-     "size": [
-      0.9,
-      0.95
      ],
      "drill": 0.0,
      "through": false
@@ -5183,508 +6294,774 @@
  ],
  "silk": [
   {
-   "text": "EXP",
+   "text": "TH4",
    "at": [
-    27.0,
-    9.9
+    4.08,
+    43.92
    ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "4P",
-   "at": [
-    34.1,
-    16.6
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "2/3",
-   "at": [
-    34.1,
-    26.45
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "VIN",
-   "at": [
-    37.9,
-    16.6
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "5V",
-   "at": [
-    37.9,
-    26.45
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "4P",
-   "at": [
-    46.6,
-    16.6
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "2/3",
-   "at": [
-    46.6,
-    26.45
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "VIN",
-   "at": [
-    50.4,
-    16.6
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "5V",
-   "at": [
-    50.4,
-    26.45
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "JP mode: 4P = 4-pin PWM, 2/3 = 2/3-pin fan   |   JP V: VIN or 5V",
-   "at": [
-    57.0,
-    45.0
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "FAN: 1 GND  2 +V  3 TACH  4 PWM      LED: 1 GND  2 +V  3 DATA",
-   "at": [
-    57.0,
-    47.2
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "4P",
-   "at": [
-    59.1,
-    16.6
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "2/3",
-   "at": [
-    59.1,
-    26.45
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "VIN",
-   "at": [
-    62.9,
-    16.6
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "5V",
-   "at": [
-    62.9,
-    26.45
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "4P",
-   "at": [
-    71.6,
-    16.6
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "2/3",
-   "at": [
-    71.6,
-    26.45
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "VIN",
-   "at": [
-    75.4,
-    16.6
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "5V",
-   "at": [
-    75.4,
-    26.45
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "4P",
-   "at": [
-    84.1,
-    16.6
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "2/3",
-   "at": [
-    84.1,
-    26.45
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "VIN",
-   "at": [
-    87.9,
-    16.6
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "5V",
-   "at": [
-    87.9,
-    26.45
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "VIN",
-   "at": [
-    88.5,
-    35.1
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "5V",
-   "at": [
-    88.5,
-    44.9
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "VIN",
-   "at": [
-    88.5,
-    46.6
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "5V",
-   "at": [
-    88.5,
-    56.4
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "G 3V3 12 13 14 15",
-   "at": [
-    29.0,
-    18.35
-   ],
-   "size": 0.8,
-   "angle": 270.0
-  },
-  {
-   "text": "F1 VIN 5A MAX",
-   "at": [
-    25.2,
-    27.75
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "F2 5V 5A MAX",
-   "at": [
-    25.2,
-    63.55
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "SET VIN/5V JUMPERS BEFORE POWER-ON  |  LED PORTS 3A MAX",
-   "at": [
-    57.0,
-    49.5
-   ],
-   "size": 0.8,
-   "angle": 0.0
-  },
-  {
-   "text": "LED1",
-   "at": [
-    86.2,
-    40.04
-   ],
-   "size": 0.9,
-   "angle": 90.0
-  },
-  {
-   "text": "LED2",
-   "at": [
-    86.2,
-    51.54
-   ],
-   "size": 0.9,
-   "angle": 90.0
-  },
-  {
-   "text": "1",
-   "at": [
-    30.25,
-    4.5
-   ],
-   "size": 0.9,
-   "angle": 0.0
-  },
-  {
-   "text": "1",
-   "at": [
-    42.75,
-    4.5
-   ],
-   "size": 0.9,
-   "angle": 0.0
-  },
-  {
-   "text": "1",
-   "at": [
-    55.25,
-    4.5
-   ],
-   "size": 0.9,
-   "angle": 0.0
-  },
-  {
-   "text": "1",
-   "at": [
-    67.75,
-    4.5
-   ],
-   "size": 0.9,
-   "angle": 0.0
-  },
-  {
-   "text": "1",
-   "at": [
-    80.25,
-    4.5
-   ],
-   "size": 0.9,
-   "angle": 0.0
-  },
-  {
-   "text": "1",
-   "at": [
-    90.75,
-    35.85
-   ],
-   "size": 0.9,
-   "angle": 0.0
-  },
-  {
-   "text": "1",
-   "at": [
-    90.75,
-    47.35
-   ],
-   "size": 0.9,
-   "angle": 0.0
-  },
-  {
-   "text": "VIN 12-24V",
-   "at": [
-    6.5,
-    29.8
+   "centre": [
+    5.511,
+    43.92
    ],
    "size": 1.0,
-   "angle": 0.0
-  },
-  {
-   "text": "5V IN",
-   "at": [
-    6.5,
-    43.4
-   ],
-   "size": 1.0,
-   "angle": 0.0
-  },
-  {
-   "text": "TH1",
-   "at": [
-    39.25,
-    56.9
-   ],
-   "size": 1.0,
-   "angle": 0.0
-  },
-  {
-   "text": "TH2",
-   "at": [
-    50.25,
-    56.9
-   ],
-   "size": 1.0,
-   "angle": 0.0
+   "angle": 0.0,
+   "knockout": true
   },
   {
    "text": "TH3",
    "at": [
-    61.25,
-    56.9
+    4.118,
+    36.406
+   ],
+   "centre": [
+    5.549,
+    36.406
    ],
    "size": 1.0,
-   "angle": 0.0
+   "angle": 0.0,
+   "knockout": true
   },
   {
-   "text": "TH4",
+   "text": "TH1",
    "at": [
-    72.25,
-    56.9
+    4.12,
+    21.19
+   ],
+   "centre": [
+    5.551,
+    21.19
    ],
    "size": 1.0,
-   "angle": 0.0
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "TH2",
+   "at": [
+    4.12,
+    28.95
+   ],
+   "centre": [
+    5.551,
+    28.95
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "+5V  V +24V",
+   "at": [
+    15.67,
+    65.46
+   ],
+   "centre": [
+    20.815,
+    65.46
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "+5V  V +24V",
+   "at": [
+    27.93,
+    65.58
+   ],
+   "centre": [
+    33.075,
+    65.58
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "P",
+   "at": [
+    56.53,
+    9.96
+   ],
+   "centre": [
+    57.08,
+    9.96
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "T",
+   "at": [
+    59.15,
+    9.96
+   ],
+   "centre": [
+    59.581,
+    9.96
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "G",
+   "at": [
+    61.69,
+    9.96
+   ],
+   "centre": [
+    62.24,
+    9.96
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "V",
+   "at": [
+    64.09,
+    9.97
+   ],
+   "centre": [
+    64.569,
+    9.97
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "+24V",
+   "at": [
+    72.4,
+    12.14
+   ],
+   "centre": [
+    74.45,
+    12.14
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "+24V",
+   "at": [
+    72.4,
+    24.66
+   ],
+   "centre": [
+    74.45,
+    24.66
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "+5V",
+   "at": [
+    72.45,
+    17.23
+   ],
+   "centre": [
+    74.024,
+    17.23
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "+5V",
+   "at": [
+    72.45,
+    29.75
+   ],
+   "centre": [
+    74.024,
+    29.75
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "+24V",
+   "at": [
+    72.48,
+    36.56
+   ],
+   "centre": [
+    74.53,
+    36.56
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "+5V",
+   "at": [
+    72.53,
+    41.65
+   ],
+   "centre": [
+    74.104,
+    41.65
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "V",
+   "at": [
+    72.59,
+    14.65
+   ],
+   "centre": [
+    73.069,
+    14.65
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "V",
+   "at": [
+    72.59,
+    27.17
+   ],
+   "centre": [
+    73.069,
+    27.17
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "+24V",
+   "at": [
+    72.65,
+    48.95
+   ],
+   "centre": [
+    74.7,
+    48.95
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "+24V",
+   "at": [
+    72.65,
+    61.33
+   ],
+   "centre": [
+    74.7,
+    61.33
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "V",
+   "at": [
+    72.67,
+    39.07
+   ],
+   "centre": [
+    73.149,
+    39.07
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "+5V",
+   "at": [
+    72.7,
+    54.05
+   ],
+   "centre": [
+    74.274,
+    54.05
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "+5V",
+   "at": [
+    72.7,
+    66.42
+   ],
+   "centre": [
+    74.274,
+    66.42
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "V",
+   "at": [
+    72.83,
+    51.49
+   ],
+   "centre": [
+    73.309,
+    51.49
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "V",
+   "at": [
+    72.84,
+    63.84
+   ],
+   "centre": [
+    73.319,
+    63.84
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "2P    4P",
+   "at": [
+    59.667,
+    58.822
+   ],
+   "centre": [
+    59.667,
+    58.822
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "2P    4P",
+   "at": [
+    59.7,
+    22.0
+   ],
+   "centre": [
+    59.7,
+    22.0
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "2P    4P",
+   "at": [
+    59.7,
+    34.25
+   ],
+   "centre": [
+    59.7,
+    34.25
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "2P    4P",
+   "at": [
+    59.7,
+    46.424
+   ],
+   "centre": [
+    59.7,
+    46.424
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "2P    4P",
+   "at": [
+    59.84,
+    71.0
+   ],
+   "centre": [
+    59.84,
+    71.0
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "+5V  V +24V",
+   "at": [
+    3.5,
+    46.84
+   ],
+   "centre": [
+    3.5,
+    51.985
+   ],
+   "size": 1.0,
+   "angle": 270.0,
+   "knockout": true
+  },
+  {
+   "text": "ARGB1",
+   "at": [
+    8.9,
+    46.87
+   ],
+   "centre": [
+    11.505,
+    46.87
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "ARGB2",
+   "at": [
+    22.74,
+    51.47
+   ],
+   "centre": [
+    25.345,
+    51.47
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "RGB",
+   "at": [
+    38.91,
+    61.09
+   ],
+   "centre": [
+    40.61,
+    61.09
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
   },
   {
    "text": "FAN1",
    "at": [
-    40.3,
-    8.25
+    64.95,
+    20.5
+   ],
+   "centre": [
+    67.007,
+    20.5
    ],
    "size": 1.0,
-   "angle": 90.0
+   "angle": 0.0,
+   "knockout": true
   },
   {
    "text": "FAN2",
    "at": [
-    52.8,
-    8.25
+    64.95,
+    32.75
+   ],
+   "centre": [
+    67.007,
+    32.75
    ],
    "size": 1.0,
-   "angle": 90.0
+   "angle": 0.0,
+   "knockout": true
   },
   {
    "text": "FAN3",
    "at": [
-    65.3,
-    8.25
+    64.95,
+    45.0
+   ],
+   "centre": [
+    67.007,
+    45.0
    ],
    "size": 1.0,
-   "angle": 90.0
+   "angle": 0.0,
+   "knockout": true
   },
   {
    "text": "FAN4",
    "at": [
-    77.8,
-    8.25
+    64.95,
+    57.25
+   ],
+   "centre": [
+    67.007,
+    57.25
    ],
    "size": 1.0,
-   "angle": 90.0
+   "angle": 0.0,
+   "knockout": true
   },
   {
    "text": "FAN5",
    "at": [
-    90.3,
-    8.25
+    65.2,
+    69.75
+   ],
+   "centre": [
+    67.257,
+    69.75
    ],
    "size": 1.0,
-   "angle": 90.0
+   "angle": 0.0,
+   "knockout": true
   },
   {
-   "text": "-",
+   "text": "Max Current per port\nFan: 12V- 1A, 5V- 0.5A | LEDS: 3A \nTotal max current each rail upto 12A    \nSelect jumpers suitable to your voltage and fan type",
    "at": [
-    12.15,
-    32.6
+    8.51,
+    73.65
    ],
-   "size": 1.2,
-   "angle": 0.0
-  },
-  {
-   "text": "+",
-   "at": [
-    12.15,
-    39.0
+   "centre": [
+    29.139,
+    70.571
    ],
-   "size": 1.2,
-   "angle": 0.0
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": false
   },
   {
-   "text": "-",
+   "text": "V",
    "at": [
-    12.15,
-    47.1
+    19.3,
+    52.97
    ],
-   "size": 1.2,
-   "angle": 0.0
-  },
-  {
-   "text": "+",
-   "at": [
-    12.15,
-    52.5
+   "centre": [
+    19.3,
+    52.97
    ],
-   "size": 1.2,
-   "angle": 0.0
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
   },
   {
-   "text": "TinyFan2350 v1.3",
+   "text": "D",
    "at": [
-    57.0,
-    41.5
+    21.9,
+    52.94
+   ],
+   "centre": [
+    21.9,
+    52.94
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "G",
+   "at": [
+    24.38,
+    52.96
+   ],
+   "centre": [
+    24.38,
+    52.96
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "V",
+   "at": [
+    31.56,
+    52.74
+   ],
+   "centre": [
+    31.56,
+    52.74
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "B",
+   "at": [
+    34.01,
+    52.74
+   ],
+   "centre": [
+    34.01,
+    52.74
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "G",
+   "at": [
+    36.47,
+    52.74
+   ],
+   "centre": [
+    36.47,
+    52.74
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "R",
+   "at": [
+    39.07,
+    52.74
+   ],
+   "centre": [
+    39.07,
+    52.74
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "+5V",
+   "at": [
+    13.29,
+    10.39
+   ],
+   "centre": [
+    11.566,
+    11.054
+   ],
+   "size": 1.0,
+   "angle": 180.0,
+   "knockout": true
+  },
+  {
+   "text": "GND",
+   "at": [
+    20.91,
+    10.38
+   ],
+   "centre": [
+    19.186,
+    11.044
+   ],
+   "size": 1.0,
+   "angle": 180.0,
+   "knockout": true
+  },
+  {
+   "text": "GND",
+   "at": [
+    48.85,
+    0.11
+   ],
+   "centre": [
+    47.126,
+    0.774
+   ],
+   "size": 1.0,
+   "angle": 180.0,
+   "knockout": true
+  },
+  {
+   "text": "+24V",
+   "at": [
+    68.37,
+    0.1
+   ],
+   "centre": [
+    66.17,
+    0.764
+   ],
+   "size": 1.0,
+   "angle": 180.0,
+   "knockout": true
+  },
+  {
+   "text": "V",
+   "at": [
+    15.53,
+    50.51
+   ],
+   "centre": [
+    15.53,
+    50.51
+   ],
+   "size": 1.0,
+   "angle": 270.0,
+   "knockout": true
+  },
+  {
+   "text": "G",
+   "at": [
+    15.54,
+    55.59
+   ],
+   "centre": [
+    15.54,
+    55.59
+   ],
+   "size": 1.0,
+   "angle": 270.0,
+   "knockout": true
+  },
+  {
+   "text": "D",
+   "at": [
+    15.56,
+    53.11
+   ],
+   "centre": [
+    15.56,
+    53.11
+   ],
+   "size": 1.0,
+   "angle": 270.0,
+   "knockout": true
+  },
+  {
+   "text": "TinyFan2350 v1.4",
+   "at": [
+    2.07,
+    32.74
+   ],
+   "centre": [
+    2.07,
+    32.74
    ],
    "size": 2.0,
-   "angle": 0.0
+   "angle": 90.0,
+   "knockout": false
   }
  ]
 }
