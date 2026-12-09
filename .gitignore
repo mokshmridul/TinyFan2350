@@ -17,3 +17,5 @@ __pycache__/
 Thumbs.db
 # Scratch output
 _tmp/
+# Temporary board copies of the picture scripts
+KiCad/_pictures*

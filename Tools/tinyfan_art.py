@@ -26,7 +26,7 @@ FOOTPRINTS = {footprint["ref"]: footprint for footprint in LAYOUT["footprints"]}
 
 DPI = 100
 INK = "#141414"
-BOARD = "#2f6748"
+BOARD = "#3b3b3d"                 # black solder mask, drawn a little lighter so that black parts show
 BOARD_PRINT = "#f4f4f4"
 CREAM = "#f3f0e2"
 CREAM_SHADE = "#d9d5c3"
@@ -36,7 +36,9 @@ TERMINAL = "#4b93e6"
 TERMINAL_SHADE = "#2d68b4"
 MODULE = "#234f96"
 SILVER = "#d5d7da"
-CHIP = "#2b2b2d"
+CHIP = "#1c1c1e"
+CHIP_EDGE = "#8d8d92"             # light outline for black parts on the dark board
+RESISTOR = "#55555a"
 RED = "#e02b20"
 BLUE = "#1d5fd6"
 GREEN = "#2fa33a"
@@ -295,9 +297,10 @@ def draw_smd(axes, frame, footprint, z=4):
     elif package.startswith("LED"):
         fill = "#c9a777"            # the 100 nF capacitors use the LED footprint
     elif package.startswith("R_"):
-        fill = "#3a3a3c"
+        fill = RESISTOR
     else:
-        fill = CHIP
+        rect(axes, x, y, width, height, CHIP, line=0.9, edge=CHIP_EDGE, z=z)
+        return
     rect(axes, x, y, width, height, fill, line=0.9, z=z)
 
 

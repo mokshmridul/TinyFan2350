@@ -20,7 +20,9 @@ Good to know when you open it:
   is missing in the 3D viewer. For the pictures, [make_production_files.py](../Tools/make_production_files.py)
   lets the same package from KiCad's own library stand in.
 - ERC reports two errors: GP11 and GP14 of U1 are unused and carry no no-connect flag. DRC reports no errors.
-- The board has no stackup and no solder mask colour set, so the 3D viewer shows KiCad's defaults.
+- The board has no stackup and no solder mask colour set, so KiCad's 3D viewer shows it green. The pictures in
+  this repository show the black board it is meant to be: they are rendered from a temporary copy with a black
+  solder mask, made by [board_for_pictures.py](../Tools/board_for_pictures.py). The board file stays as it is.
 
 What the design review found is in [Known issues in v1.4](../Production#known-issues-in-v14).
 The v1.3 project is in [release v1.31](https://github.com/mokshmridul/TinyFan2350/tree/v1.31/KiCad).

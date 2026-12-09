@@ -4,6 +4,8 @@
 
 Needs CadQuery 2.x (which brings VTK), numpy, pillow and matplotlib, and KiCad 10 for the 3D model of the board
 (kicad-cli is called to export it; --kicad-cli names another one, --board-glb a model exported earlier).
+The board is shown with a black solder mask: it is exported from a temporary copy of the board file that has a
+black stackup added (board_for_pictures.py), because the board file itself sets no colours.
 The DIN rail clip is not part of this repository: download din_clip_heat_insert.stl from
 https://www.printables.com/model/537942 and pass it with --clip. Without it a plain block stands in.
 
@@ -26,6 +28,7 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
 sys.path.insert(0, str(PROJECT / "Mount"))
 import TinyFan2350_DIN_Mount as design
+import board_for_pictures
 import tinyfan_art as art
 
 IMAGES = PROJECT / "Images"
@@ -38,6 +41,7 @@ STEEL = (0.52, 0.53, 0.55)
 BRASS = (0.83, 0.66, 0.24)
 NYLON = (0.96, 0.96, 0.93)
 RAIL = (0.80, 0.82, 0.84)
+BOARD_BODY = (0.055, 0.055, 0.06)     # the board's own material, seen at its edges: drawn as dark as the mask
 
 PCB_THICKNESS = 1.6
 WASHER_THICKNESS = 0.8
@@ -87,7 +91,8 @@ def board_model(glb_path):
     window.AddRenderer(renderer)
     importer.SetRenderWindow(window)
     importer.Update()
-    merged = vtk.vtkAppendPolyData()
+    pieces = []
+    body_colours = set()
     actors = renderer.GetActors()
     actors.InitTraversal()
     while True:
@@ -106,7 +111,21 @@ def board_model(glb_path):
         piece = vtk.vtkPolyData()
         piece.ShallowCopy(placed.GetOutput())
         piece.GetPointData().Initialize()
-        colour = [int(round(255 * value)) for value in actor.GetProperty().GetColor()]
+        colour = tuple(int(round(255 * value)) for value in actor.GetProperty().GetColor())
+        pieces.append((piece, colour))
+        # KiCad exports the board's own material face by face. Its two large faces are the only opaque pieces
+        # that cover the whole outline (the solder mask over them is translucent): they give away its colour.
+        x_low, x_high, _, _, z_low, z_high = piece.GetBounds()                   # glTF: metres, Y up
+        covers_the_board = (
+            x_high - x_low > 0.9e-3 * design.BOARD_LENGTH and z_high - z_low > 0.9e-3 * design.BOARD_WIDTH
+        )
+        if covers_the_board and actor.GetProperty().GetOpacity() > 0.99:
+            body_colours.add(colour)
+    merged = vtk.vtkAppendPolyData()
+    board_body = tuple(int(round(255 * value)) for value in BOARD_BODY)
+    for piece, colour in pieces:
+        if colour in body_colours:
+            colour = board_body
         colours = numpy_support.numpy_to_vtk(np.tile(np.array(colour, dtype=np.uint8), (piece.GetNumberOfCells(), 1)), deep=True)
         colours.SetName("colour")
         piece.GetCellData().SetScalars(colours)
@@ -117,20 +136,26 @@ def board_model(glb_path):
 
 
 def export_board(kicad_cli, folder):
-    """KiCad's own 3D model of the board. The SOIC-8 model of U2 is in a plugin library that only the designer
-    has, so KiCad's own SOIC-8 stands in for it, as in make_production_files.py."""
+    """KiCad's own 3D model of the board, exported from a temporary copy with a black solder mask.
+
+    The SOIC-8 model of U2 is in a plugin library that only the designer has, so KiCad's own SOIC-8 stands in
+    for it, as in make_production_files.py."""
     models = Path(folder) / "models"
     stand_in = models / "3dmodels" / "org_fabcloud_gitlab_electronics_kicad" / "fab.3dshapes" / "SOIC-8_3.9x4.9mm_P1.27mm.step"
     stand_in.parent.mkdir(parents=True)
     library = Path(kicad_cli).resolve().parent.parent / "share" / "kicad" / "3dmodels" / "Package_SO.3dshapes" / stand_in.name
     stand_in.write_bytes(library.read_bytes())
     output = Path(folder) / "board.glb"
-    subprocess.run(
-        [str(kicad_cli), "pcb", "export", "glb", "--force", "--subst-models", "--include-silkscreen", "--include-pads",
-         "--include-soldermask", "--user-origin", "317.3x292.5mm", "-D", "KICAD9_3RD_PARTY=%s" % models,
-         "--output", str(output), str(BOARD)],
-        check=True, capture_output=True,
-    )
+    black = board_for_pictures.picture_copy(BOARD)
+    try:
+        subprocess.run(
+            [str(kicad_cli), "pcb", "export", "glb", "--force", "--subst-models", "--include-silkscreen", "--include-pads",
+             "--include-soldermask", "--user-origin", "317.3x292.5mm", "-D", "KICAD9_3RD_PARTY=%s" % models,
+             "--output", str(output), str(black)],
+            check=True, capture_output=True,
+        )
+    finally:
+        board_for_pictures.remove_copy(black)
     return output
 
 

@@ -11,6 +11,7 @@ Scripts that regenerate the outputs after a change to the KiCad board. Nothing h
 |`make_rp2350_zero_model.py`|Python with CadQuery|the simplified RP2350-Zero 3D model in [KiCad](../KiCad)|
 |`check_mount_fit.py`|Python with CadQuery|nothing: prints the clearances between the board's 3D model and the [DIN rail mount](../Mount)|
 |`make_mount_pictures.py`|Python with CadQuery|the three pictures of the DIN rail mount in [Images](../Images)|
+|`board_for_pictures.py`|-|nothing on its own: gives the two picture scripts a copy of the board with a black solder mask|
 
 After a board change (Windows, KiCad 10):
 ```
@@ -33,8 +34,10 @@ python Tools\make_mount_pictures.py --clip din_clip_heat_insert.stl
   table does not know. That table is at the top of the script: the schematic names values, the table names the
   part that is ordered for each value, its LCSC number and whether it is a Basic part.
 - Parts marked *do not populate* in KiCad are left out of the BOM and the placement file.
-- The picture of the top side without the RP2350-Zero is rendered from a temporary copy of the board that has the
-  module's 3D model taken out. The delivered board file is never written to.
+- The board file sets no colours, so KiCad would draw it green. All pictures are made from temporary copies of
+  the board that have a stackup with a black solder mask and white print added; for the picture of the top side
+  without the RP2350-Zero the copy also has the module's 3D model taken out. The copies are written next to
+  the board and deleted again. The delivered board file is never written to.
 - `make_mount_pictures.py` needs the DIN rail clip, which is not part of this repository: download
   `din_clip_heat_insert.stl` from [Printables 537942](https://www.printables.com/model/537942-din-rail-clip-heat-insert-version/files).
   Without `--clip` a plain block stands in for it.

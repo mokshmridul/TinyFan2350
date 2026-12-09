@@ -15,7 +15,8 @@ Files in this folder:
 |[TinyFan2350_Schematic.pdf](./TinyFan2350_Schematic.pdf)|schematic (one A2 page)|
 
 **PCB only** (e.g. [jlcpcb](https://jlcpcb.com/) or [pcbway](https://www.pcbway.com/)): upload the Gerber zip.
-2 layers, 1.6 mm, 1 oz copper. The project names no solder mask colour, so pick one; the pictures show green.
+2 layers, 1.6 mm, 1 oz copper, **black** solder mask. The colour is chosen when you order: the Gerber files and
+the KiCad project do not set one, and black is what all pictures here show.
 
 **PCB with the SMD parts fitted (JLCPCB Economic assembly)** - you only solder the through-hole parts:
 1. Upload the Gerber zip, enable **PCB Assembly**, choose **Economic**, assembly side **Top Side**.
@@ -101,7 +102,8 @@ Nobody has built this board yet, so bring the first one up step by step.
 ## Board
 
 - 80 x 75 mm, 4x M3 mounting holes 3.5 mm from the edges (73 x 68 mm)
-- 2 layers, 1 oz copper, 1.6 mm FR4. The top layer is a 5V plane, the bottom layer a ground plane
+- 2 layers, 1 oz copper, 1.6 mm FR4, black solder mask, white silkscreen. The top layer is a 5V plane, the
+  bottom layer a ground plane
 - All parts, SMD and through-hole, on the top
 - VIN runs to all ports in one 2.5 mm track along the right and the bottom edge
 - Designed by Biskut in KiCad 10: [KiCad](../KiCad). The project is in this repository exactly as it was

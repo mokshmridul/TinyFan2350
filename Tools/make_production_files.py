@@ -12,6 +12,9 @@ Outputs:
     Production/TinyFan2350_Schematic.pdf       schematic
     Images/TinyFan2350_top.png, _bottom.png, _iso.png   3D pictures of the board
     Images/TinyFan2350_top_no_module.png       top view with the RP2350-Zero unplugged (sockets only)
+
+The pictures show the board with a black solder mask. The board file sets no colours, so they are rendered
+from temporary copies that have a black stackup added (board_for_pictures.py). The board file is only read.
 """
 import csv
 import os
@@ -23,6 +26,8 @@ import zipfile
 from collections import OrderedDict
 
 import pcbnew
+
+import board_for_pictures
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
@@ -69,25 +74,6 @@ def is_assembled_smd(fp):
     if hasattr(fp, "IsDNP") and fp.IsDNP():
         return False
     return True
-
-
-def without_3d_model(board_text, model_name):
-    """Board file text with the one 3D model whose path contains model_name removed."""
-    start = board_text.find('(model "')
-    while start != -1:
-        depth = 0
-        for end in range(start, len(board_text)):
-            if board_text[end] == "(":
-                depth += 1
-            elif board_text[end] == ")":
-                depth -= 1
-                if depth == 0:
-                    break
-        path = board_text[start + 8:board_text.index('"', start + 8)]
-        if model_name in path:
-            return board_text[:start] + board_text[end + 1:]
-        start = board_text.find('(model "', end)
-    raise SystemExit(f"No 3D model named {model_name} on the board")
 
 
 def reference_order(fp):
@@ -153,36 +139,34 @@ def main():
     subprocess.run([KICAD_CLI, "sch", "export", "pdf", "-o", os.path.join(OUT, "TinyFan2350_Schematic.pdf"), SCHEMATIC],
                    check=True, capture_output=True)
 
-    # Board pictures. The board file names no solder mask colour, so KiCad's default green is shown.
+    # Board pictures, from two temporary copies of the board with a black solder mask: one as it is, one with
+    # the RP2350-Zero unplugged (the module's 3D model taken out, the sockets stay). The copies sit next to the
+    # board so that its ${KIPRJMOD} models are still found.
     models = tempfile.mkdtemp()
-    bare = os.path.join(os.path.dirname(BOARD), "_no_module.kicad_pcb")
+    black = bare = None
     try:
         stand_in = os.path.join(models, *MISSING_MODEL_PATH)
         os.makedirs(os.path.dirname(stand_in), exist_ok=True)
         kicad_models = os.path.join(os.path.dirname(os.path.dirname(sys.executable)), "share", "kicad", "3dmodels")
         shutil.copyfile(os.path.join(kicad_models, "Package_SO.3dshapes", MISSING_MODEL_PATH[-1]), stand_in)
+        black = board_for_pictures.picture_copy(BOARD)
+        bare = board_for_pictures.picture_copy(BOARD, "_pictures_no_module.kicad_pcb", without_model=MODULE_MODEL)
         common = ["-w", "1500", "-h", "1420", "--quality", "basic", "--background", "opaque",
-                  "-D", f"{MISSING_MODEL_VARIABLE}={models}"]
+                  "--use-board-stackup-colors", "-D", f"{MISSING_MODEL_VARIABLE}={models}"]
         views = [
-            ("TinyFan2350_top.png", ["--side", "top", "--zoom", "0.95"], BOARD),
-            ("TinyFan2350_bottom.png", ["--side", "bottom", "--zoom", "0.95"], BOARD),
-            ("TinyFan2350_iso.png", ["--side", "top", "--perspective", "--rotate", "-45,0,25"], BOARD),
+            ("TinyFan2350_top.png", ["--side", "top", "--zoom", "0.95"], black),
+            ("TinyFan2350_bottom.png", ["--side", "bottom", "--zoom", "0.95"], black),
+            ("TinyFan2350_iso.png", ["--side", "top", "--perspective", "--rotate", "-45,0,25"], black),
+            ("TinyFan2350_top_no_module.png", ["--side", "top", "--zoom", "0.95"], bare),
         ]
-        # Same top view with the RP2350-Zero unplugged: a temporary copy of the board, next to the original so
-        # that its ${KIPRJMOD} models are still found, with the module's 3D model taken out (the sockets stay).
-        with open(BOARD, encoding="utf-8", newline="") as f:
-            board_text = f.read()
-        with open(bare, "w", encoding="utf-8", newline="") as f:
-            f.write(without_3d_model(board_text, MODULE_MODEL))
-        views.append(("TinyFan2350_top_no_module.png", ["--side", "top", "--zoom", "0.95"], bare))
         for name, view, source in views:
-            subprocess.run([KICAD_CLI, "pcb", "render", *view, *common, "-o", os.path.join(IMAGES, name), source],
+            subprocess.run([KICAD_CLI, "pcb", "render", *view, *common, "-o", os.path.join(IMAGES, name), str(source)],
                            check=True, capture_output=True)
     finally:
         shutil.rmtree(models, ignore_errors=True)
-        for leftover in (bare, bare.replace(".kicad_pcb", ".kicad_pro"), bare.replace(".kicad_pcb", ".kicad_prl")):
-            if os.path.exists(leftover):
-                os.remove(leftover)
+        for copy in (black, bare):
+            if copy is not None:
+                board_for_pictures.remove_copy(copy)
 
     extended = sorted({PARTS[v][1] for (v, _), _r in groups.items() if PARTS[v][2] == "Extended"})
     print(f"{len(parts)} top SMD parts in {len(groups)} BOM lines; extended parts: {len(extended)} ({', '.join(extended)})")

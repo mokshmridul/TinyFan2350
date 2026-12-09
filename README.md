@@ -23,7 +23,7 @@ A small Klipper fan / LED / thermistor controller based on the **Waveshare RP235
 - Inputs: **12/24V (VIN)** and **5V** for the fans and LEDs, on screw terminals, each with a soldered 1206 fuse;
   no converters on board
 - The RP2350-Zero is powered by its own **USB-C** cable, so the board cannot feed power back into the USB host
-- 2 layers, 1 oz copper; every part is on the top side, the bottom is empty; socketed MCU
+- 2 layers, 1 oz copper, black solder mask; every part is on the top side, the bottom is empty; socketed MCU
 - 80 x 75 mm, 4x M3 mounting holes (73 x 68 mm)
 - Printable [DIN rail mount](./Mount)
 
