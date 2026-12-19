@@ -223,7 +223,7 @@ def build_scene(models, exploded=False, rail=True, board=True):
             scene.add(models["washer"], NYLON, (x, y, board_z + PCB_THICKNESS + lift.get("washers", 0)))
             scene.add(models["board_screw"], STEEL, (x, y, board_z + PCB_THICKNESS + WASHER_THICKNESS + lift.get("board_screws", 0)))
     for x, y in design.BOARD_HOLES:
-        scene.add(models["insert"], BRASS, (x, y, board_z - 4.0 + lift.get("mount_inserts", 0)))
+        scene.add(models["insert"], BRASS, (x, y, design.INSERT_SEAT_Z - 4.0 + lift.get("mount_inserts", 0)))
     for x, y in design.CLIP_SCREWS:
         scene.add(models["clip_screw"], STEEL, (x, y, design.SPINE_TOP_Z - design.CLIP_SCREW_HEAD_DEPTH + lift.get("clip_screws", 0)))
         scene.add(models["insert"], BRASS, (x, y, -4.0 + lift.get("clip_inserts", 0)))
@@ -384,9 +384,9 @@ def picture_parts(models, have_clip):
     clip_screw = design.CLIP_SCREWS[1]
     callouts = [
         ("4x M3x6 screw", "", at((hole[0], hole[1], board_z + PCB_THICKNESS + WASHER_THICKNESS + EXPLODED["board_screws"] + 1.5))),
-        ("4x M3 nylon washer", "(under the screw heads)", at((hole[0] + 3.3, hole[1], board_z + PCB_THICKNESS + EXPLODED["washers"] + 0.4))),
+        ("4x M3 non-conductive washer", "(nylon or rubber, under the screw heads: mandatory)", at((hole[0] + 3.3, hole[1], board_z + PCB_THICKNESS + EXPLODED["washers"] + 0.4))),
         ("TinyFan2350 v1.4", "", at((design.BOARD_LENGTH - 0.5, 34.0, board_z + EXPLODED["board"] + 0.8))),
-        ("4x M3 heat-set insert", "(M3 x D4.6 x L4.0)", at((hole[0] + 2.2, hole[1], board_z - 2.0 + EXPLODED["mount_inserts"]))),
+        ("4x M3 heat-set insert", "(M3 x D4.6 x L4.0)", at((hole[0] + 2.2, hole[1], design.INSERT_SEAT_Z - 2.0 + EXPLODED["mount_inserts"]))),
         ("2x M3x6 screw", "", at((clip_screw[0] + 2.7, clip_screw[1], design.SPINE_TOP_Z + EXPLODED["clip_screws"]))),
         ("TinyFan2350_DIN_Mount.stl", "", at((design.BOARD_LENGTH + 0.8, 24.0, 1.5))),
         ("2x M3 heat-set insert", "", at((clip_screw[0] + 2.2, clip_screw[1], -2.0 + EXPLODED["clip_inserts"]))),

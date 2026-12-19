@@ -1,0 +1,62 @@
+TinyFan2350 v1.4, final layout (release v1.41) - DC model of the power copper (power_paths.py)
+grid 0.10 mm, 35 um copper at 20 C (0.491 mohm per square), via barrels with 20 um of plating
+fuse 12 mohm (5 A; 7.5 mohm in the cases with 7 A fuses), jumper cap 15 mohm, JST-XH contact 10 mohm,
+MOSFET 32 mohm, screw terminal 1.5 mohm
+Port voltage: between the supply pin and the return pin of the connector, less the connector's contacts,
+with exactly 24 V (12 V) and 5 V at the wires in the screw terminals.
+The loads of the cases of release v1.4 (first layout), with the 12 mohm fuses of that calculation: only to
+compare the copper of the two layouts. All three exceed the limits that apply to the board.
+
+== printed_limits_5v: what the first layout's print allowed on 5 V: five 0.5 A fans and 3 A on each of the three LED ports, all on 5 V (11.5 A)
+   VIN 24 V: 0.00 A, 5 V: 11.50 A   (26 nets, 972859 cells, residual 9e-12)
+   FAN1   5V   0.50 A    4.723 V at the plug  (supply pin 4.791 V, return pin 0.032 V) 2P
+   FAN2   5V   0.50 A    4.718 V at the plug  (supply pin 4.787 V, return pin 0.033 V) 2P
+   FAN3   5V   0.50 A    4.718 V at the plug  (supply pin 4.788 V, return pin 0.034 V) 2P
+   FAN4   5V   0.50 A    4.717 V at the plug  (supply pin 4.787 V, return pin 0.035 V) 2P
+   FAN5   5V   0.50 A    4.718 V at the plug  (supply pin 4.789 V, return pin 0.035 V) 2P
+   ARGB1  5V   3.00 A    4.682 V at the plug  (supply pin 4.774 V, return pin 0.007 V) 
+   ARGB2  5V   3.00 A    4.672 V at the plug  (supply pin 4.765 V, return pin 0.007 V) 
+   RGB    5V   3.00 A    4.655 V at the plug  (supply pin 4.763 V, return pin 0.042 V) 3 channels
+   heat in the copper: 0.69 W (+5V 0.41, Net-(J26-Pin_2) 0.15, GND 0.07, Net-(J20-Pin_1) 0.02)
+   heat in the parts: MOSFETs 0.14 W, fuses 1.59 W, jumper caps 0.44 W
+   over 3 A/mm: +5V F.Cu near U1.1 at (45.1, 0.8): peak 8.3 A/mm, 0.96 mm2, 19 mW
+   over 3 A/mm: +5V F.Cu near R34.1 at (19.2, 50.3): peak 4.6 A/mm, 0.68 mm2, 5 mW
+   over 3 A/mm: +5V F.Cu near J21.1 at (6.9, 45.5): peak 4.4 A/mm, 0.07 mm2, 0 mW
+   over 3 A/mm: +5V F.Cu near F2.1 at (4.1, 14.3): peak 3.7 A/mm, 0.05 mm2, 0 mW
+   over 3 A/mm: +5V F.Cu near J22.2 at (11.6, 52.0): peak 3.5 A/mm, 0.40 mm2, 2 mW
+
+== printed_limits_vin: what the first layout's print allowed on VIN: five 1 A fans and 3 A on two LED ports, all on 12 V (11 A)
+   VIN 12 V: 11.00 A, 5 V: 0.00 A   (22 nets, 968418 cells, residual 8e-12)
+   FAN1   VIN  1.00 A   11.729 V at the plug  (supply pin 11.836 V, return pin 0.062 V) 2P
+   FAN2   VIN  1.00 A   11.718 V at the plug  (supply pin 11.825 V, return pin 0.063 V) 2P
+   FAN3   VIN  1.00 A   11.708 V at the plug  (supply pin 11.818 V, return pin 0.065 V) 2P
+   FAN4   VIN  1.00 A   11.701 V at the plug  (supply pin 11.810 V, return pin 0.065 V) 2P
+   FAN5   VIN  1.00 A   11.695 V at the plug  (supply pin 11.804 V, return pin 0.065 V) 2P
+   ARGB1  VIN  3.00 A   11.631 V at the plug  (supply pin 11.722 V, return pin 0.006 V) 
+   ARGB2  VIN  3.00 A   11.633 V at the plug  (supply pin 11.724 V, return pin 0.006 V) 
+   heat in the copper: 0.88 W (VIN 0.62, Net-(J25-Pin_1) 0.11, GND 0.07, Net-(J23-Pin_1) 0.01)
+   heat in the parts: MOSFETs 0.16 W, fuses 1.45 W, jumper caps 0.42 W
+   over 3 A/mm: VIN F.Cu near F1.1 at (69.9, 7.8): peak 5.8 A/mm, 0.87 mm2, 5 mW
+   over 3 A/mm: VIN F.Cu near J24.3 at (24.1, 70.5): peak 4.6 A/mm, 0.09 mm2, 1 mW
+   over 3 A/mm: VIN F.Cu near J7.2 at (71.9, 14.2): peak 4.1 A/mm, 0.45 mm2, 2 mW
+   over 3 A/mm: GND F.Cu near Q2.2 at (50.9, 26.8): peak 5.0 A/mm, 0.14 mm2, 2 mW
+   over 3 A/mm: GND F.Cu near Q3.2 at (50.9, 38.5): peak 5.0 A/mm, 0.16 mm2, 2 mW
+   over 3 A/mm: GND F.Cu near Q1.2 at (51.1, 14.2): peak 5.0 A/mm, 0.14 mm2, 2 mW
+   over 3 A/mm: GND F.Cu near Q4.2 at (51.1, 51.0): peak 5.0 A/mm, 0.14 mm2, 2 mW
+   over 3 A/mm: GND F.Cu near Q5.2 at (51.1, 64.0): peak 5.0 A/mm, 0.12 mm2, 1 mW
+
+== heavy_load: every port busy: five 0.6 A fans on 24 V, two 1.6 A strips on 5 V, RGB strip 3 x 1 A on 24 V (6 A on VIN, 3.2 A on 5 V)
+   VIN 24 V: 6.00 A, 5 V: 3.20 A   (26 nets, 972859 cells, residual 5e-12)
+   FAN1   VIN  0.60 A   23.844 V at the plug  (supply pin 23.909 V, return pin 0.038 V) 2P
+   FAN2   VIN  0.60 A   23.837 V at the plug  (supply pin 23.904 V, return pin 0.038 V) 2P
+   FAN3   VIN  0.60 A   23.832 V at the plug  (supply pin 23.900 V, return pin 0.040 V) 2P
+   FAN4   VIN  0.60 A   23.828 V at the plug  (supply pin 23.896 V, return pin 0.040 V) 2P
+   FAN5   VIN  0.60 A   23.825 V at the plug  (supply pin 23.892 V, return pin 0.040 V) 2P
+   ARGB1  5V   1.60 A    4.876 V at the plug  (supply pin 4.924 V, return pin 0.005 V) 
+   ARGB2  5V   1.60 A    4.873 V at the plug  (supply pin 4.921 V, return pin 0.005 V) 
+   RGB    VIN  3.00 A   23.733 V at the plug  (supply pin 23.830 V, return pin 0.041 V) 3 channels
+   heat in the copper: 0.33 W (VIN 0.16, GND 0.04, Net-(J25-Pin_1) 0.03, +5V 0.03)
+   heat in the parts: MOSFETs 0.15 W, fuses 0.56 W, jumper caps 0.27 W
+   over 3 A/mm: GND F.Cu near Q2.2 at (50.9, 26.8): peak 3.0 A/mm, 0.08 mm2, 0 mW
+   over 3 A/mm: GND F.Cu near Q5.2 at (51.1, 63.5): peak 3.0 A/mm, 0.12 mm2, 1 mW
+

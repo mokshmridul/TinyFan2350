@@ -1,7 +1,7 @@
 # Build it
 
-Board **v1.4**. Read [Known issues in v1.4](#known-issues-in-v14) before you order: the board has not been
-built yet, and three of the issues decide how it may be used.
+Board **v1.4** in its final layout (release v1.41). Read [Known issues in v1.4](#known-issues-in-v14) before you
+order: the board has not been built yet, and three of the issues decide how it may be used.
 
 ## Order the PCB
 
@@ -15,6 +15,7 @@ Files in this folder:
 |[TinyFan2350_Schematic.pdf](./TinyFan2350_Schematic.pdf)|schematic (one A2 page)|
 
 **PCB only** (e.g. [jlcpcb](https://jlcpcb.com/) or [pcbway](https://www.pcbway.com/)): upload the Gerber zip.
+It holds, shape for shape, the designer's own plot of the board.
 2 layers, 1.6 mm, 1 oz copper, **black** solder mask. The colour is chosen when you order: the Gerber files and
 the KiCad project do not set one, and black is what all pictures here show.
 
@@ -92,20 +93,26 @@ Nobody has built this board yet, so bring the first one up step by step.
    while that port's MOSFET is on: with a `pin:` that has no `!` it follows the fan speed, with `!` (4-pin fans)
    it is the other way round, brightest when the fan is told to stop.
 7. Add the loads one by one. For the first 12V or 24V fan on **2P**, without its tach wire: switch it off and
-   measure the voltage across the 150 Ω resistor below that port's LED (R15, R18, R21, R24, R27 for FAN1 - FAN5).
+   measure the voltage across that port's 150 Ω resistor. The board prints no part names: it is the small dark
+   part directly below the port's LED, left of the MODE jumper (R15, R18, R21, R24, R27 in the schematic).
    It has to read 0 mV. Every 150 mV is 1 mA that flows backwards through the LED into the 5V rail (see
    [Known issues](#known-issues-in-v14)); do not run a board like that.
-8. Run everything at full load for 15 minutes in the place where the board will live. Then check, with a
-   thermometer or carefully by hand, that the fuses, the screw terminals and the right-hand board edge, where VIN
-   runs, are warm at most, not hot.
+8. Mount the board. Non-conductive spacers are mandatory at all four holes, see [Mounting](#mounting).
+9. Run everything at full load for 15 minutes in the place where the board will live. Then check, with a
+   thermometer or carefully by hand, that the fuses, the screw terminals and the right-hand side of the board,
+   where VIN runs, are warm at most, not hot.
 
 ## Board
 
-- 80 x 75 mm, 4x M3 mounting holes 3.5 mm from the edges (73 x 68 mm)
+- 80 x 75 mm, 4x M3 mounting holes 3.5 mm from the edges (73 x 68 mm). Non-conductive spacers are mandatory at
+  all four: see [Mounting](#mounting)
 - 2 layers, 1 oz copper, 1.6 mm FR4, black solder mask, white silkscreen. The top layer is a 5V plane, the
   bottom layer a ground plane
 - All parts, SMD and through-hole, on the top
-- VIN runs to all ports in one 2.5 mm track along the right and the bottom edge
+- VIN runs down the right-hand side in a copper area 9 mm wide, which feeds the five fan jumpers, and on to the
+  LED ports in a 4 mm track along the bottom edge
+- The board prints no current limits and refers to the documentation: they are in
+  [Limits and safety](#limits-and-safety)
 - Designed by Biskut in KiCad 10: [KiCad](../KiCad). The project is in this repository exactly as it was
   delivered. After a board change, [Tools](../Tools) regenerates the files in this folder
 
@@ -124,10 +131,28 @@ v1.4 is a new board, not a v1.3 with changes. Compared with v1.3:
 - **Gone:** the flyback diodes, the tach protection, the reverse-polarity diodes, the 5V surge clamp, the input
   capacitors and the blade fuse holders. The fuses are soldered 1206 chips now.
 
+### The final layout (release v1.41)
+
+Release v1.4 held the first layout of this board. Release v1.41 holds the final one. The circuit is the same,
+part for part and pin for pin, and the board still reads `v1.4`. What changed is copper, print and drawing:
+
+- **VIN copper:** the 2.5 mm track is now a 9 mm wide area along the fan jumpers and a 4 mm track to the LED
+  ports. With the same load it loses less than half the heat (6 A: 0.16 W instead of 0.36 W).
+- **5V copper:** a second, 2 mm wide way round the bottom layer to the fan jumpers, and a wider input.
+- **Print:** `VIN` where the first layout said `+24V`, `F1` and `F2` at the fuses, and no current limits any
+  more: the board now says "Please refer to documentation for current capacity". The part names are gone from
+  the print.
+- **Schematic:** redrawn in named blocks, with no-connect marks on the unused pins. ERC is clean now.
+- F1 is turned upright; no other part moved. The outline, the holes and every connector are where they were, so
+  cables and config do not change, and a mount printed for the first layout still fits.
+
+You can tell the two layouts apart by the print at the bottom edge: the first one starts with "Max Current per
+port", the final one with "VIN = Upto 24V".
+
 ### Known issues in v1.4
 
 Found in a review of the design files and by [simulation](../Simulation). None of them has been seen on a real
-board, because there is none yet.
+board, because there is none yet. The final layout did not change the circuit, so 1 to 3 are as they were.
 
 1. **The tach inputs are unprotected.** A fan on 2P puts its supply voltage on its tach wire whenever it is off,
    and that wire goes straight to an RP2350 pin rated for 5.5 V. Use the tach wire on 4P only
@@ -137,57 +162,75 @@ board, because there is none yet.
 3. **The indicator LEDs see reverse voltage.** While a 12V or 24V fan on 2P is off, its port's LED is reverse
    biased by 7 V or 19 V; it is rated for 5 V. If it conducts, VIN leaks through the fan into the 5V rail
    ([details](../Simulation#indicator-leds)).
-4. **The printed current limits are too high.** The board says 12 A per rail. One 2.5 mm track carries all of VIN:
-   5 A is a sensible ceiling for it. The fuses have no rating in the schematic
-   ([details](../Simulation#power-paths)).
+4. **Live copper under the mounting screws.** The 5V plane comes within 0.25 mm of every hole. At the hole next
+   to FAN5 the widened VIN track now passes 2.0 mm from the hole's centre on the top, well under an M3 screw
+   head (2.75 mm), and a 5V track passes 2.1 mm from it on the bottom, beside the ground plane. Only solder mask
+   separates a metal screw head from VIN and 5V, and a metal standoff from 5V and ground. Non-conductive
+   spacers, such as nylon or rubber washers, are therefore mandatory on both sides of the board: see
+   [Mounting](#mounting).
 5. **Pin 1 of every fan and LED plug is V+**, the opposite of v1.3 and of a PC fan plug, and of the five fan
    ports only FAN1 has its pins printed on the board.
 6. **No protection on the inputs:** nothing against reversed polarity, no surge clamp, no capacitors.
 7. **Everything needs the 5V input:** it feeds all drivers. Without it no fan and no LED can be switched, even if
    they run on VIN.
-8. **Live copper around the mounting holes:** the 5V plane comes within 0.25 mm of every hole, and the VIN track
-   passes 2.7 mm from the centre of the hole next to FAN5, just under the edge of an M3 screw head. Only solder mask
-   is in between. Use nylon washers.
-9. Smaller things: KiCad's ERC reports GP11 and GP14 of the module as unconnected pins without a no-connect mark.
-   The print says `+24V` where it means VIN, and the labels of the power terminals stand upside down. C1 - C8 use
-   an LED footprint, whose pads are within 0.03 mm of a 0603 capacitor's. GP11, GP14 and GP15 are unused, so
-   there is no EXP header.
+8. **The fuses have no rating** in the schematic or on the board, and the board itself names no current limit.
+   The numbers are in [Limits and safety](#limits-and-safety).
+9. Smaller things: the labels of the power terminals stand upside down. C1 - C8 use an LED footprint, whose pads
+   are within 0.03 mm of a 0603 capacitor's. The gate resistors are drawn as 500 Ω, which is not a standard
+   value. GP11, GP14 and GP15 are unused, so there is no EXP header.
+
+Fixed in the final layout: the printed limit of 12 A per rail, the thin VIN track, the `+24V` print and the two
+ERC errors.
 
 A next revision should fix 1 to 4 on the board. Until then they are rules for the user, and
 [Set it up](../Klipper) repeats them where they matter.
 
-### Checked for v1.4
+### Checked for v1.41
 
-- KiCad ERC: two errors, both the unmarked unused pins above; the warnings are about libraries that are not part
-  of the project and seven wire ends off the grid. DRC: no errors, nothing unconnected, and the board matches
-  the schematic (105 parts, 94 nets); three warnings, two for overlapping print and one for a missing library.
+- KiCad ERC: no errors; the warnings are about libraries that are not part of the project. DRC: no errors, nothing
+  unconnected, and the board matches the schematic (105 parts, 94 nets); one warning for a missing library. The
+  zone fills stored in the board are up to date.
+- The schematic connects the same 304 pins in the same 94 groups as the one of release v1.4. Three nets have new
+  names (VIN, RED, BLUE).
 - The files in this folder are generated from the delivered board without changing it. The Gerber and drill files
-  match the board: both copper layers, 141 plated and 4 unplated holes.
-- BOM and placement file: 73 parts, the same parts, positions and angles as KiCad's own placement export.
-- Fan switching, the tach inputs, the indicator LEDs, the PWM line, LED data, the RGB port, the thermistor inputs
-  and the power paths are simulated: [Simulation](../Simulation).
+  hold the same shapes and holes as the designer's own plot of the board: both copper layers, solder mask, paste,
+  print, outline, 142 plated and 4 unplated holes.
+- BOM and placement file: 73 parts, the same parts, positions and angles as KiCad's own placement export. Against
+  release v1.4 only F1 changed its place and angle.
+- Fan switching, the tach inputs, the indicator LEDs, the PWM line, LED data, the RGB port and the thermistor inputs
+  are simulated; the power paths are calculated again on the new copper: [Simulation](../Simulation).
 
 **The board has not been built or measured yet.**
 
 ## Limits and safety
 
-- **Load per input:** the parts list fits 5A fuses. Load a fuse to 75% of its rating at most, which makes **3.75A
-  the most an input should carry continuously**. Add up everything on that input: every fan whose VOLT jumper
-  points to it and every LED port that uses it. Example: 5 fans x 0.3A + an RGB strip of 2A = 3.5A on VIN.
-- **More than that:** a 7A fuse of the same series (Bourns SF-1206F700-2, 32V) allows about 5A, and that is the
-  end: at 5A the VIN track runs an estimated 12 °C warmer than the board, at the printed 12A it would be 86 °C.
-  Never fit a larger fuse because the board says 12A.
+The board prints no current limits. These are the ones to keep:
+
+|Port|Limit|Set by|
+|---|---|---|
+|Fan port on VIN|1A|the channel's 0.6 mm tracks and its jumper cap|
+|Fan port on 5V|0.5A|a 0.2 mm track on the bottom that feeds the 5V pin of each fan jumper|
+|ARGB1, ARGB2|3A each|the connector contact and the jumper cap|
+|RGB|3A for the whole strip, 1A per colour|the one V+ contact all three colours share|
+|VIN input, 5V input|3.75A each with the 5A fuses of the parts list|the fuse, loaded to 75% of its rating|
+
+- **Load per input:** add up everything on an input: every fan whose VOLT jumper points to it and every LED port
+  that uses it. With the 5A fuses of the parts list that sum may reach **3.75A continuously**. Example: 5 fans x
+  0.3A + an RGB strip of 2A = 3.5A on VIN.
+- **More than that:** 7A fuses of the same series (Bourns SF-1206F700-2, 32V) allow 5.25A per input, and that is
+  the end. The copper is not the limit there: with 5.25A on each input it loses 0.35 W in all, and even with
+  all 5.25A in the 4 mm VIN track, that track runs an estimated 6 °C warmer than the board. What sets the end
+  is the largest fuse of this series, and that nothing above it has been calculated or tested.
 - **The fuses are soldered.** A blown fuse means a soldering iron, so find the fault first. Their breaking
   capacity is 50A: behind a large supply a dead short can exceed that.
-- **Fan ports:** 1A per fan on VIN and 0.5A on 5V, as printed. There is no protection per channel: a shorted fan
-  cable on 2P can destroy that channel's MOSFET before the fuse opens.
+- **Fan ports:** there is no protection per channel: a shorted fan cable on 2P can destroy that channel's MOSFET
+  before the fuse opens.
 - **Fans on 2P:** no tach wire, and a `cycle_time` of 0.01 or longer. Both follow from the known issues above.
   To set a fan's speed and read its RPM as well, use a 4-pin PWM fan on 4P.
 - **Tach inputs:** for fans on 4P with the usual open-collector tach output, which only pulls the wire to ground.
   A fan that pulls its tach wire up to its own 12V or 24V must not be connected on any setting.
 - **LED ports:** 3A is what one connector carries, not what all ports may draw together: every load on an input
-  shares its fuse. The RGB port feeds all three colours through one V+ pin, so its 3A are for the whole strip.
-  20 addressable LEDs at full white take about 1.2A (RGBW: 1.6A); check your strip's data sheet.
+  shares its fuse. 20 addressable LEDs at full white take about 1.2A (RGBW: 1.6A); check your strip's data sheet.
 - **LED data:** driven with 5V through 330 Ω. Keep the data wire to the first LED short; about 1.5 m is a sensible
   limit (simulated, not measured).
 - **The 5V input must be on** whenever the board is in use. With VIN on and 5V off, fans on 2P stay off, fans on
@@ -195,13 +238,29 @@ A next revision should fix 1 to 4 on the board. Until then they are rules for th
 - **Wrong polarity:** nothing on the board forgives it. A reversed 5V input destroys the logic parts, a reversed
   VIN feeds every fan and strip backwards. Check with a multimeter before you connect a supply.
 - **Wrong voltage:** 12V or 24V on the 5V input destroys the board and everything on a 5V port. A 5V fan or strip
-  on a port whose jumper points to `+24V` is destroyed as well.
+  on a port whose jumper points to `VIN` is destroyed as well.
 - **VIN:** 12V or 24V from a regulated supply. The MOSFETs are rated 30V and there is no surge clamp, so 24V is the
   highest nominal supply.
-- **Mounting:** put nylon washers under the screw heads, or use nylon screws. On a metal plate or with metal
-  standoffs, a screw head that cuts through the solder mask connects 5V or VIN to the chassis.
+- **Mounting:** non-conductive spacers, such as nylon or rubber washers, are mandatory at all four mounting
+  holes. See [Mounting](#mounting).
 - **Thermistor inputs:** a thermistor wire that touches 12V does no harm. 24V overloads one resistor (170 mW in a
   part rated for 100 mW), so do not leave it there. Keep thermistor wires away from heater and 24V wiring.
+
+### Mounting
+
+**Non-conductive spacers are mandatory at all four mounting holes**, such as nylon or rubber washers. No metal
+may touch the board there, on either side:
+
+- **Top:** a non-conductive washer under every screw head, at least as wide as the head. A metal washer does
+  not count. Nylon screws do the job as well.
+- **Bottom:** the board rests on plastic or on a non-conductive washer. The printed [mount](../Mount) is
+  plastic there and keeps its brass inserts 0.4 mm below the board. On metal standoffs or a metal plate, put a
+  non-conductive washer between them and the board too, or use nylon standoffs.
+
+The reason is [known issue 4](#known-issues-in-v14): only solder mask covers the copper around the holes, and
+a screw head turns on it when it is tightened. At the hole next to FAN5 a metal screw head can join VIN to 5V,
+which destroys everything on the 5V rail, and a metal standoff can join 5V to ground. At the hole next to the
+VIN terminal a metal washer reaches the VIN copper as well.
 
 ### USB power
 
@@ -211,4 +270,3 @@ the board cannot feed power back into a USB host that is switched off.
 - No USB, no MCU: fans on 2P are off, fans on 4P run at full speed, and every LED port keeps its last colour
   (dark, if it has not been set since power-on).
 - USB connected and the 5V input off: nothing can be switched, and nothing is fed back into the board's 5V rail.
-- To run the board without a USB host, plug any 5V USB supply into the module's USB-C socket.

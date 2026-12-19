@@ -7,6 +7,9 @@ The numbers behind [Build it](../Production) and the notes in [Set it up](../Kli
 - [power_paths.py](./power_paths.py) is a DC model of the board's power copper. It writes
   [power_paths_results.txt](./power_paths_results.txt) and the four pictures in this folder.
 
+The final layout (release v1.41) has the circuit of the first one, part for part, so the SPICE results stand as
+they were. The power paths are calculated again, on the new copper.
+
 **None of this is a measurement.** The board has not been built. The models are fitted to typical datasheet curves
 and the fans are assumptions. Three results also rest on values that no data sheet gives: the voltage at which the
 MOSFET avalanches, the reverse voltage at which an LED starts to conduct, and the voltage at which an RP2350 pin
@@ -23,7 +26,7 @@ does. Use the numbers to see where the margins are thin and what to measure firs
 |[led_data.cir](./led_data.cir)|How much of a data pulse reaches the first LED|at 150 pF a 200 ns pulse keeps 154 ns. See [LED data](#led-data)|
 |[rgb_channel.cir](./rgb_channel.cir)|One channel of the RGB port: WS2811 output, 74HC14, MOSFET, 1 A strip on 24 V|the strip is on 0.65 µs longer than the WS2811 asks for (2.65 µs instead of 2 µs, 20.65 µs instead of 20 µs): about a third of one brightness step of a WS2811 that switches at 2 kHz. Gate at 5.0 V, 26 mV across the MOSFET, 24.8 V at the drain when the strip switches off|
 |[thermistor_input.cir](./thermistor_input.cir)|Error from the protection diodes, and a thermistor wire that touches 12 V or 24 V|leakage shifts the reading by 0.16 mV at most (about 0.03 K) with the board at 60 °C. 12 V on the wire: 3.88 V at the ADC pin behind 2.37 kΩ, 28 mW in R2. 24 V: 3.93 V, but 170 mW in R2, a 0603 resistor rated for 100 mW, and 13 mA into the module's 3.3 V rail|
-|[power_paths.py](./power_paths.py)|Voltage at every plug, and where the copper gets warm|a typical build loses 0.15 V at most on the way to a plug, and 0.13 W in the copper. The 12 A per rail printed on the board is far more than its copper carries. See [Power paths](#power-paths)|
+|[power_paths.py](./power_paths.py)|Voltage at every plug, and where the copper gets warm|a typical build loses 0.13 V at most on the way to a plug, and 0.09 W in the copper. With both inputs at their limit of 5.25 A it is 0.19 V and 0.35 W. No track limits this layout any more. See [Power paths](#power-paths)|
 
 ### Fan switching
 
@@ -120,37 +123,77 @@ network. Fuses, jumper caps, connector contacts and MOSFETs are single resistors
 sink. "At the plug" is the voltage between the supply pin and the return pin of a connector, with exactly 24 V
 (12 V) and 5 V at the wires in the screw terminals.
 
+The board prints no current limits, so the cases go up to the ones in
+[Limits and safety](../Production#limits-and-safety). The last three put more than 3.75 A on an input and are
+calculated with the 7 A fuses that this needs.
+
 |Case|Load|At the plug|Heat|
 |---|---|---|---|
-|[typical](./power_paths_typical.png)|five 0.2 A fans and a 1.5 A RGB strip on 24 V, two 1.2 A strips on 5 V: 2.5 A on VIN, 2.4 A on 5V|fans 23.91 - 23.94 V, RGB 23.85 V, ARGB 4.91 V|copper 0.13 W, fuses 0.14 W, jumper caps 0.08 W|
-|[heavy load](./power_paths_heavy_load.png)|five 0.6 A fans and a 3 A RGB strip on 24 V, two 1.6 A strips on 5 V: 6 A on VIN, 3.2 A on 5V|fans 23.79 - 23.84 V, RGB 23.69 V, ARGB 4.87 V|copper 0.55 W, fuses 0.56 W, jumper caps 0.27 W, MOSFETs 0.15 W|
-|[printed limits, 5V](./power_paths_printed_limits_5v.png)|what the board's print allows on 5V: five 0.5 A fans and 3 A on each of the three LED ports, 11.5 A|fans 4.73 - 4.74 V, LED ports 4.65 - 4.67 V|copper 0.73 W, fuses 1.59 W, jumper caps 0.44 W|
-|[printed limits, VIN](./power_paths_printed_limits_vin.png)|what it allows on VIN: five 1 A fans and 3 A on both ARGB ports, all on 12 V, 11 A|fans 11.62 - 11.72 V, LED ports 11.53 - 11.54 V|copper 1.70 W, fuses 1.45 W, jumper caps 0.42 W|
+|[typical](./power_paths_typical.png)|five 0.2 A fans and a 1.5 A RGB strip on 24 V, two 1.2 A strips on 5 V: 2.5 A on VIN, 2.4 A on 5V|fans 23.93 - 23.95 V, RGB 23.87 V, ARGB 4.91 V|copper 0.09 W, fuses 0.14 W, jumper caps 0.08 W|
+|[rail limit](./power_paths_rail_limit.png)|both inputs at their limit: five 0.6 A fans and a 2.25 A RGB strip on 24 V, two 2.6 A strips on 5 V: 5.25 A on VIN, 5.2 A on 5V|fans 23.86 - 23.88 V, RGB 23.81 V, ARGB 4.82 - 4.83 V|copper 0.35 W, fuses 0.41 W, jumper caps 0.33 W, MOSFETs 0.11 W|
+|[fans on 5V](./power_paths_fans_on_5v.png)|everything on the 5V input: five 0.5 A fans and two 1.3 A strips, 5.1 A|fans 4.86 V, ARGB 4.88 V|copper 0.19 W, fuses 0.20 W, jumper caps 0.09 W|
+|[1 A fans on 12 V](./power_paths_fans_1a_12v.png)|five 1 A fans on a 12 V supply, 5 A on VIN|fans 11.84 - 11.85 V|copper 0.15 W, fuses 0.19 W, MOSFETs 0.16 W, jumper caps 0.15 W|
 
-The voltage holds up in every case. What limits the board is heat in one place: VIN reaches all ports through a
-single 2.5 mm track on 35 µm copper, down the right edge and along the bottom edge. In the last case 1.38 W of the
-1.70 W is lost in that one net. The IPC-2221 estimate for a track of that size on an outer layer:
+The voltage holds up in every case and the copper stays cool: with both inputs at their limit the whole board
+turns 0.35 W into heat in its copper and 0.85 W in its fuses, jumper caps and MOSFETs. No track limits this
+layout. The limits come from the fuse of each input, from the 3 A of a connector contact and a jumper cap, and
+for a single port from its own short tracks. The IPC-2221 estimate for those, on 35 µm copper of an outer layer:
 
-|Current|3.75 A|5 A|6 A|7.5 A|11 A|12 A|
-|---|---|---|---|---|---|---|
-|Warmer than the board around it|6 K|12 K|18 K|30 K|71 K|86 K|
+|Copper|Width|Carries|Warmer than the board around it|
+|---|---|---|---|
+|VIN to the LED ports, along the bottom edge|4 mm|5.25 A, if the LED ports draw all of it|6 K|
+|Supply of one LED port|1.5 mm|3 A|9 K|
+|One colour of the RGB port|1.0 mm|1 A|1 K|
+|One fan channel|0.6 mm|1 A|3 K|
+|5V to the VOLT jumper of one fan, on the bottom|0.2 mm|0.5 A|4 K (at 1 A: 20 K)|
 
-The board prints "each rail upto 12A". For this track 5 A is a sensible ceiling, and the fuse you fit sets the
-real limit: see [Limits and safety](../Production#limits-and-safety).
-A 0.05 mm grid gives the same plug voltages within 2 mV (`python power_paths.py 0.05`).
+The fans take VIN from a copper area 9 mm wide, which stays cooler than any of these. Only two kinds of place
+carry more than 3 A per mm of copper width, and both are short:
 
-Current per millimetre of copper width, typical build (top) and the printed limit on VIN (bottom):
+- the 0.2 mm link from each fan MOSFET's source to ground, 1.3 mm long: 5 A/mm with a 1 A fan, about 3 mW;
+- a neck in the 5V plane between the top board edge and pin 1 of the module socket, 0.23 mm wide and 1.5 mm
+  long: with 5.1 A on the 5V input it carries about 1.2 A, which is 5 A/mm and 7 mW.
+
+A 0.05 mm grid gives the same plug voltages within 3 mV and the same heat in the copper within 0.01 W
+(`python power_paths.py 0.05`).
+
+**Against the first layout.** In release v1.4 a single 2.5 mm track carried VIN to every port. The same loads
+on both layouts: the first one from the
+[results of release v1.4](https://github.com/mokshmridul/TinyFan2350/blob/v1.4/Simulation/power_paths_results.txt),
+the final one from [power_paths_results_v1.4_cases.txt](./power_paths_results_v1.4_cases.txt), which
+`python power_paths.py v1.4-cases` writes.
+
+|Load|Heat in the copper, first layout|Final layout|
+|---|---|---|
+|typical, as above|0.13 W, of which 0.07 W in the VIN copper|0.09 W, 0.03 W|
+|6 A on VIN, 3.2 A on 5V|0.55 W, 0.36 W|0.33 W, 0.16 W|
+|11 A on VIN, from 12 V|1.70 W, 1.38 W|0.88 W, 0.62 W|
+|11.5 A on 5V|0.73 W|0.69 W|
+
+The last three loads are more than the board may carry and are here only to compare the copper. The VIN copper
+loses less than half of what it did. The 5V copper loses about the same: the wide VIN area took room from the 5V
+plane on the top, and the new 5V tracks on the bottom make up for it.
+
+The IPC-2221 estimate for the VIN track itself. In the first layout it carried every load on VIN, now only what
+the LED ports draw:
+
+|Current in the track|3.75 A|5.25 A|7 A|9 A|12 A|
+|---|---|---|---|---|---|
+|2.5 mm, first layout|6 K|13 K|25 K|45 K|86 K|
+|4 mm, final layout|3 K|6 K|12 K|21 K|40 K|
+
+Current per millimetre of copper width, typical build (top) and both inputs at their limit (bottom):
 
 ![Current density, typical build](./power_paths_typical.png)
-![Current density, printed limit on VIN](./power_paths_printed_limits_vin.png)
+![Current density, both inputs at their limit](./power_paths_rail_limit.png)
 
 ## Assumptions
 
 - **Copper:** as drawn in the board file, 35 µm (1 oz) at 20 °C, 0.49 mΩ per square; via barrels with 20 µm of
   plating. A finished board has 30 - 40 µm, and copper at 60 °C has 16 % more resistance.
-- **Contacts and parts:** screw terminal 1.5 mΩ, chip fuse 12 mΩ (the 5 A fuse of the parts list, cold),
-  jumper cap 15 mΩ, JST-XH contact 10 mΩ, AO3400A 32 mΩ (the data sheet's maximum at 4.5 V gate drive).
-  Typical values, not measured ones.
+- **Contacts and parts:** screw terminal 1.5 mΩ, chip fuse 12 mΩ (the 5 A fuse of the parts list, cold; the
+  7 A fuse of the same series has 7.5 mΩ), jumper cap 15 mΩ, JST-XH contact 10 mΩ, AO3400A 32 mΩ (the data
+  sheet's maximum at 4.5 V gate drive). Typical values, not measured ones.
 - **Loads:** ideal current sinks. A real strip or fan draws less when its voltage sags.
 - **MOSFET:** a simple model fitted to the AO3400A data sheet (threshold 0.9 V, 26 mΩ at 5 V gate drive,
   its gate and output capacitances). It has no breakdown of its own; a diode that conducts at 34 V stands for it.

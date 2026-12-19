@@ -10,7 +10,8 @@ Top side with the RP2350-Zero unplugged:
 ![](./TinyFan2350_top_no_module.png)
 
 The board pictures are renders of the KiCad project with a black solder mask. The project itself sets no colour,
-so they are made from a temporary copy that does. The RP2350-Zero in them is a simplified stand-in model.
+so they are made from a temporary copy that does. The module in them is the 3D model that came with the project:
+an RP2040-Zero, which has the outline and the pins of the RP2350-Zero.
 
 ### Pinout, jumpers, wiring
 ![](./TinyFan2350_Pinout.png)

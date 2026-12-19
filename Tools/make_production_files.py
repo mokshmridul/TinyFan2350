@@ -55,7 +55,7 @@ PARTS = {
     "74AHCT125PW": ("74AHCT125PW", "C148198", "Extended"),
     "74HC14PW": ("74HC14PW", "C5606", "Extended"),
     "WS2811": ("WS2811 SOP-8", "C114581", "Extended"),
-    # the schematic gives no rating: 5 A is what Production/README.md recommends as the largest fuse
+    # the schematic gives no rating: Production/README.md explains the 5 A that is fitted here
     "Fuse": ("5A 32V fast 1206 fuse (SF-1206F500-2)", "C48332", "Extended"),
 }
 # The SOIC-8 model of U2 comes from a plugin library that is only on the designer's PC. For the pictures the
@@ -122,9 +122,10 @@ def main():
     # Gerbers + drill
     tmp = tempfile.mkdtemp()
     try:
+        # the layers and options of the designer's own plot, so that these files hold the same shapes
         subprocess.run([KICAD_CLI, "pcb", "export", "gerbers", "--output", tmp + os.sep, "--layers",
                         "F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts",
-                        "--subtract-soldermask", BOARD], check=True, capture_output=True)
+                        BOARD], check=True, capture_output=True)
         subprocess.run([KICAD_CLI, "pcb", "export", "drill", "--output", tmp + os.sep, "--format", "excellon",
                         "--excellon-separate-th", "--generate-map", "--map-format", "gerberx2", BOARD],
                        check=True, capture_output=True)

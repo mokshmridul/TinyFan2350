@@ -1,4 +1,4 @@
-"""DC model of the TinyFan2350 v1.4 power copper: voltage at every port, loss and current density.
+"""DC model of the TinyFan2350 power copper (board v1.4, final layout): voltage at every port, loss and current density.
 
 The copper of the board (tracks, pads, vias and the filled zones, from copper.json) is cut into square
 cells. Neighbouring cells of one net are joined by the sheet resistance of the copper, the two layers by
@@ -7,7 +7,10 @@ contacts and MOSFETs are single resistors between pads; every load is an ideal c
 supply pin and the return pin of its connector. Both inputs are ideal sources at the screw terminals.
 
     python power_paths.py              all cases, writes power_paths_results.txt and the pictures
-    python power_paths.py 0.05         the same on a 0.05 mm grid (slow, to check the 0.1 mm result)
+    python power_paths.py 0.05         the same on a 0.05 mm grid (slow, to check the 0.1 mm result);
+                                       writes power_paths_results_0.05mm.txt and no pictures
+    python power_paths.py v1.4-cases   the loads of release v1.4's cases on this copper, to compare the
+                                       two layouts; writes power_paths_results_v1.4_cases.txt, no pictures
 
 Needs numpy, scipy, pillow and matplotlib; pyamg makes it fast and is used when it is installed.
 copper.json is written by Tools/dump_copper.py from the KiCad board.
@@ -32,7 +35,9 @@ except ImportError:
     pyamg = None
 
 HERE = Path(__file__).resolve().parent
-GRID = float(sys.argv[1]) if len(sys.argv) > 1 else 0.1     # mm per cell
+OLD_LOADS = "v1.4-cases" in sys.argv[1:]                     # the loads of release v1.4 instead of CASES
+GRID_ARGUMENTS = [argument for argument in sys.argv[1:] if argument != "v1.4-cases"]
+GRID = float(GRID_ARGUMENTS[0]) if GRID_ARGUMENTS else 0.1   # mm per cell
 SUPERSAMPLE = 4 if GRID >= 0.1 else 2                         # drawing resolution per cell
 COPPER_UM = 35.0
 PLATING_UM = 20.0
@@ -46,7 +51,8 @@ TERMINAL_OHMS = 0.0015          # screw terminal, wire to pin
 JUMPER_OHMS = 0.015             # jumper cap on two header pins
 XH_CONTACT_OHMS = 0.010         # JST-XH contact
 MOSFET_OHMS = 0.032             # AO3400A at 4.5 V gate drive, the data sheet's maximum
-FUSE_OHMS = {"F1": 0.012, "F2": 0.012}      # Bourns SF-1206F500-2 (5 A), typical, cold; the 7 A type has 7.5 mohm
+FUSE_OHMS = {"F1": 0.012, "F2": 0.012}      # Bourns SF-1206F500-2 (5 A), typical, cold
+FUSE_7A_OHMS = 0.0075                       # SF-1206F700-2 (7 A), for the cases that load an input above 3.75 A
 
 FANS = {
     1: {"plug": "J5", "mode": "J6", "volt": "J7", "fet": "Q1"},
@@ -269,10 +275,11 @@ def net_of(pad):
     return PADS[pad]["net"]
 
 
-def build_case(fans, leds, rgb, vin=24.0, v5=5.0):
+def build_case(fans, leds, rgb, vin=24.0, v5=5.0, fuse_ohms=None):
     """fans: {number: (amps, "VIN" or "5V", "4P" or "2P")}; leds: {"ARGB1": (amps, "VIN" or "5V")};
-    rgb: (amps on each of the three channels, "VIN" or "5V") or None."""
-    resistors = [("F1.2", "F1.1", FUSE_OHMS["F1"]), ("F2.2", "F2.1", FUSE_OHMS["F2"])]
+    rgb: (amps on each of the three channels, "VIN" or "5V") or None; fuse_ohms: both fuses, when the case
+    needs larger fuses than the parts list has."""
+    resistors = [("F1.2", "F1.1", fuse_ohms or FUSE_OHMS["F1"]), ("F2.2", "F2.1", fuse_ohms or FUSE_OHMS["F2"])]
     loads, ports = [], []
     for number, (amps, rail, mode) in fans.items():
         part = FANS[number]
@@ -312,13 +319,33 @@ CASES = {
         "fans": {1: (0.2, "VIN", "4P"), 2: (0.2, "VIN", "4P"), 3: (0.2, "VIN", "4P"), 4: (0.2, "VIN", "2P"), 5: (0.2, "VIN", "2P")},
         "leds": {"ARGB1": (1.2, "5V"), "ARGB2": (1.2, "5V")}, "rgb": (0.5, "VIN"),
     },
+    "rail_limit": {
+        "what": "both inputs at what a 7 A fuse allows: five 0.6 A fans and an RGB strip of 3 x 0.75 A on 24 V (5.25 A), two strips of 2.6 A on 5 V (5.2 A)",
+        "fans": {number: (0.6, "VIN", "2P") for number in FANS},
+        "leds": {"ARGB1": (2.6, "5V"), "ARGB2": (2.6, "5V")}, "rgb": (0.75, "VIN"), "fuse_ohms": FUSE_7A_OHMS,
+    },
+    "fans_on_5v": {
+        "what": "everything on the 5 V input: five 0.5 A fans and two strips of 1.3 A (5.1 A)",
+        "fans": {number: (0.5, "5V", "2P") for number in FANS},
+        "leds": {"ARGB1": (1.3, "5V"), "ARGB2": (1.3, "5V")}, "rgb": None, "fuse_ohms": FUSE_7A_OHMS,
+    },
+    "fans_1a_12v": {
+        "what": "five 1 A fans on a 12 V supply (5 A on VIN)",
+        "fans": {number: (1.0, "VIN", "2P") for number in FANS},
+        "leds": {}, "rgb": None, "vin": 12.0, "fuse_ohms": FUSE_7A_OHMS,
+    },
+}
+
+# The loads that release v1.4 calculated on the first layout (its typical case is the one above). They only
+# serve to compare the copper of the two layouts: all three exceed the limits that apply to the board.
+V14_CASES = {
     "printed_limits_5v": {
-        "what": "what the board's print allows on 5 V: five 0.5 A fans and 3 A on each of the three LED ports, all on 5 V (11.5 A)",
+        "what": "what the first layout's print allowed on 5 V: five 0.5 A fans and 3 A on each of the three LED ports, all on 5 V (11.5 A)",
         "fans": {number: (0.5, "5V", "2P") for number in FANS},
         "leds": {"ARGB1": (3.0, "5V"), "ARGB2": (3.0, "5V")}, "rgb": (1.0, "5V"),
     },
     "printed_limits_vin": {
-        "what": "what the board's print allows on VIN: five 1 A fans and 3 A on two LED ports, all on 12 V (11 A)",
+        "what": "what the first layout's print allowed on VIN: five 1 A fans and 3 A on two LED ports, all on 12 V (11 A)",
         "fans": {number: (1.0, "VIN", "2P") for number in FANS},
         "leds": {"ARGB1": (3.0, "VIN"), "ARGB2": (3.0, "VIN")}, "rgb": None, "vin": 12.0,
     },
@@ -380,22 +407,30 @@ def picture(model, volts, nets, path, title, top=4.0):
 def main():
     started = time.time()
     lines = [
-        "TinyFan2350 v1.4 - DC model of the power copper (power_paths.py)",
+        "TinyFan2350 v1.4, final layout (release v1.41) - DC model of the power copper (power_paths.py)",
         "grid %.2f mm, %g um copper at 20 C (%.3f mohm per square), via barrels with %g um of plating" % (
             GRID, COPPER_UM, SHEET_OHMS * 1e3, PLATING_UM),
-        "fuse %.0f mohm, jumper cap %.0f mohm, JST-XH contact %.0f mohm, MOSFET %.0f mohm, screw terminal %.1f mohm" % (
-            FUSE_OHMS["F1"] * 1e3, JUMPER_OHMS * 1e3, XH_CONTACT_OHMS * 1e3, MOSFET_OHMS * 1e3, TERMINAL_OHMS * 1e3),
+        "fuse %.0f mohm (5 A; %.1f mohm in the cases with 7 A fuses), jumper cap %.0f mohm, JST-XH contact %.0f mohm," % (
+            FUSE_OHMS["F1"] * 1e3, FUSE_7A_OHMS * 1e3, JUMPER_OHMS * 1e3, XH_CONTACT_OHMS * 1e3),
+        "MOSFET %.0f mohm, screw terminal %.1f mohm" % (MOSFET_OHMS * 1e3, TERMINAL_OHMS * 1e3),
         "Port voltage: between the supply pin and the return pin of the connector, less the connector's contacts,",
         "with exactly 24 V (12 V) and 5 V at the wires in the screw terminals.",
         "",
     ]
-    for name, case in CASES.items():
+    if OLD_LOADS:
+        lines[-1:] = [
+            "The loads of the cases of release v1.4 (first layout), with the 12 mohm fuses of that calculation: only to",
+            "compare the copper of the two layouts. All three exceed the limits that apply to the board.",
+            "",
+        ]
+    for name, case in (V14_CASES if OLD_LOADS else CASES).items():
         vin, v5 = case.get("vin", 24.0), case.get("v5", 5.0)
-        nets, resistors, loads, supplies, ports = build_case(case["fans"], case["leds"], case["rgb"], vin, v5)
+        nets, resistors, loads, supplies, ports = build_case(
+            case["fans"], case["leds"], case["rgb"], vin, v5, case.get("fuse_ohms"))
         model = Model(nets)
         volts = model.solve(resistors, loads, supplies)
         amps = {rail: sum(port["amps"] for port in ports if port["rail"] == rail) for rail in ("VIN", "5V")}
-        lines.append("== %s: %s" % (name, case["what"]))
+        lines.append("== %s: %s%s" % (name, case["what"], "; 7 A fuses" if case.get("fuse_ohms") else ""))
         lines.append("   VIN %.0f V: %.2f A, 5 V: %.2f A   (%d nets, %d cells, residual %.0e)" % (
             vin, amps["VIN"], amps["5V"], len(nets), model.cell_count, model.residual))
         for port in ports:
@@ -415,7 +450,7 @@ def main():
             sum(copper_loss.values()),
             ", ".join("%s %.2f" % (net, watts) for net, watts in sorted(copper_loss.items(), key=lambda item: -item[1])[:4])))
         lines.append("   heat in the parts: " + ", ".join("%s %.2f W" % item for item in sorted(part_loss.items())))
-        for net in ("+5V", "+24V", "GND"):
+        for net in ("+5V", "VIN", "GND"):
             for layer in ("F.Cu", "B.Cu"):
                 if net not in nets:
                     continue
@@ -423,9 +458,10 @@ def main():
                     lines.append("   over 3 A/mm: %s %s near %s at (%.1f, %.1f): peak %.1f A/mm, %.2f mm2, %.0f mW" % (
                         net, layer, place["near"], place["at"][0], place["at"][1], place["peak"], place["area"], place["watts"] * 1e3))
         lines.append("")
-        picture(model, volts, nets, HERE / ("power_paths_%s.png" % name), name)
+        if GRID == 0.1 and not OLD_LOADS:
+            picture(model, volts, nets, HERE / ("power_paths_%s.png" % name), name)
         print("%s done after %.0f s" % (name, time.time() - started))
-    suffix = "" if GRID == 0.1 else "_%gmm" % GRID
+    suffix = ("_v1.4_cases" if OLD_LOADS else "") + ("" if GRID == 0.1 else "_%gmm" % GRID)
     (HERE / ("power_paths_results%s.txt" % suffix)).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print("\n".join(lines))
 

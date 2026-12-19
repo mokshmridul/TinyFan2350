@@ -398,7 +398,7 @@
       30.1,
       36.537
      ],
-     "net": "Net-(U2-OUTB)",
+     "net": "/BLUE",
      "size": [
       0.8,
       0.95
@@ -675,7 +675,7 @@
       35.5,
       63.0
      ],
-     "net": "+24V",
+     "net": "VIN",
      "size": [
       1.7,
       1.7
@@ -881,7 +881,7 @@
       38.0,
       44.175
      ],
-     "net": "Net-(U2-OUTB)",
+     "net": "/BLUE",
      "size": [
       1.48,
       0.4
@@ -937,7 +937,7 @@
       40.6,
       44.175
      ],
-     "net": "Net-(U2-OUTR)",
+     "net": "/RED",
      "size": [
       1.48,
       0.4
@@ -1031,7 +1031,7 @@
       33.1,
       36.537
      ],
-     "net": "Net-(U2-OUTR)",
+     "net": "/RED",
      "size": [
       0.8,
       0.95
@@ -2697,7 +2697,7 @@
       70.7,
       24.61
      ],
-     "net": "+24V",
+     "net": "VIN",
      "size": [
       1.7,
       1.7
@@ -2974,7 +2974,7 @@
       70.85,
       48.96
      ],
-     "net": "+24V",
+     "net": "VIN",
      "size": [
       1.7,
       1.7
@@ -3035,7 +3035,7 @@
       6.1,
       54.517
      ],
-     "net": "+24V",
+     "net": "VIN",
      "size": [
       1.7,
       1.7
@@ -3115,7 +3115,7 @@
       32.905,
       38.613
      ],
-     "net": "Net-(U2-OUTR)",
+     "net": "/RED",
      "size": [
       2.0,
       0.8
@@ -3143,7 +3143,7 @@
       30.365,
       38.613
      ],
-     "net": "Net-(U2-OUTB)",
+     "net": "/BLUE",
      "size": [
       2.0,
       0.8
@@ -3631,7 +3631,7 @@
       70.9,
       61.31
      ],
-     "net": "+24V",
+     "net": "VIN",
      "size": [
       1.7,
       1.7
@@ -3647,24 +3647,24 @@
    "package": "Fuse_1206_3216Metric",
    "top": true,
    "at": [
-    69.1,
-    5.5
+    69.08,
+    5.79
    ],
-   "rotation": 135.0,
+   "rotation": 90.0,
    "fab": [
-    67.403,
-    3.803,
-    70.797,
-    7.197
+    68.28,
+    4.19,
+    69.88,
+    7.39
    ],
    "pads": [
     {
      "number": "1",
      "at": [
-      70.09,
-      6.49
+      69.08,
+      7.19
      ],
-     "net": "+24V",
+     "net": "VIN",
      "size": [
       1.25,
       1.75
@@ -3675,8 +3675,8 @@
     {
      "number": "2",
      "at": [
-      68.11,
-      4.51
+      69.08,
+      4.39
      ],
      "net": "Net-(J25-Pin_1)",
      "size": [
@@ -3739,7 +3739,7 @@
       70.68,
       36.555
      ],
-     "net": "+24V",
+     "net": "VIN",
      "size": [
       1.7,
       1.7
@@ -4584,7 +4584,7 @@
       70.785,
       12.135
      ],
-     "net": "+24V",
+     "net": "VIN",
      "size": [
       1.7,
       1.7
@@ -6023,7 +6023,7 @@
       23.277,
       62.9
      ],
-     "net": "+24V",
+     "net": "VIN",
      "size": [
       1.7,
       1.7
@@ -6350,13 +6350,13 @@
    "knockout": true
   },
   {
-   "text": "+5V  V +24V",
+   "text": "+5V  V  VIN",
    "at": [
     15.67,
     65.46
    ],
    "centre": [
-    20.815,
+    20.387,
     65.46
    ],
    "size": 1.0,
@@ -6364,14 +6364,14 @@
    "knockout": true
   },
   {
-   "text": "+5V  V +24V",
+   "text": "+5V  V  VIN",
    "at": [
-    27.93,
-    65.58
+    27.91,
+    65.57
    ],
    "centre": [
-    33.075,
-    65.58
+    32.627,
+    65.57
    ],
    "size": 1.0,
    "angle": 0.0,
@@ -6434,34 +6434,6 @@
    "knockout": true
   },
   {
-   "text": "+24V",
-   "at": [
-    72.4,
-    12.14
-   ],
-   "centre": [
-    74.45,
-    12.14
-   ],
-   "size": 1.0,
-   "angle": 0.0,
-   "knockout": true
-  },
-  {
-   "text": "+24V",
-   "at": [
-    72.4,
-    24.66
-   ],
-   "centre": [
-    74.45,
-    24.66
-   ],
-   "size": 1.0,
-   "angle": 0.0,
-   "knockout": true
-  },
-  {
    "text": "+5V",
    "at": [
     72.45,
@@ -6484,20 +6456,6 @@
    "centre": [
     74.024,
     29.75
-   ],
-   "size": 1.0,
-   "angle": 0.0,
-   "knockout": true
-  },
-  {
-   "text": "+24V",
-   "at": [
-    72.48,
-    36.56
-   ],
-   "centre": [
-    74.53,
-    36.56
    ],
    "size": 1.0,
    "angle": 0.0,
@@ -6518,6 +6476,34 @@
    "knockout": true
   },
   {
+   "text": "VIN",
+   "at": [
+    72.55,
+    12.12
+   ],
+   "centre": [
+    73.79,
+    12.12
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "VIN",
+   "at": [
+    72.55,
+    24.63
+   ],
+   "centre": [
+    73.79,
+    24.63
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
    "text": "V",
    "at": [
     72.59,
@@ -6546,28 +6532,14 @@
    "knockout": true
   },
   {
-   "text": "+24V",
+   "text": "VIN",
    "at": [
-    72.65,
-    48.95
+    72.63,
+    36.54
    ],
    "centre": [
-    74.7,
-    48.95
-   ],
-   "size": 1.0,
-   "angle": 0.0,
-   "knockout": true
-  },
-  {
-   "text": "+24V",
-   "at": [
-    72.65,
-    61.33
-   ],
-   "centre": [
-    74.7,
-    61.33
+    73.87,
+    36.54
    ],
    "size": 1.0,
    "angle": 0.0,
@@ -6616,6 +6588,20 @@
    "knockout": true
   },
   {
+   "text": "VIN",
+   "at": [
+    72.8,
+    48.92
+   ],
+   "centre": [
+    74.04,
+    48.92
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
    "text": "V",
    "at": [
     72.83,
@@ -6644,6 +6630,48 @@
    "knockout": true
   },
   {
+   "text": "VIN",
+   "at": [
+    72.86,
+    61.32
+   ],
+   "centre": [
+    74.1,
+    61.32
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": true
+  },
+  {
+   "text": "F2",
+   "at": [
+    4.09,
+    9.93
+   ],
+   "centre": [
+    5.045,
+    9.391
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": false
+  },
+  {
+   "text": "F1",
+   "at": [
+    68.14,
+    3.34
+   ],
+   "centre": [
+    69.095,
+    2.8
+   ],
+   "size": 1.0,
+   "angle": 0.0,
+   "knockout": false
+  },
+  {
    "text": "2P    4P",
    "at": [
     59.667,
@@ -6714,14 +6742,14 @@
    "knockout": true
   },
   {
-   "text": "+5V  V +24V",
+   "text": "+5V  V  VIN",
    "at": [
     3.5,
     46.84
    ],
    "centre": [
     3.5,
-    51.985
+    51.557
    ],
    "size": 1.0,
    "angle": 270.0,
@@ -6840,14 +6868,14 @@
    "knockout": true
   },
   {
-   "text": "Max Current per port\nFan: 12V- 1A, 5V- 0.5A | LEDS: 3A \nTotal max current each rail upto 12A    \nSelect jumpers suitable to your voltage and fan type",
+   "text": "VIN = Upto 24V\nPlease refer to documentation for current capacity\nSelect jumpers suitable to your voltage and fan type",
    "at": [
-    8.51,
-    73.65
+    10.04,
+    73.29
    ],
    "centre": [
-    29.139,
-    70.571
+    30.669,
+    71.016
    ],
    "size": 1.0,
    "angle": 0.0,
@@ -6982,11 +7010,11 @@
   {
    "text": "GND",
    "at": [
-    48.85,
+    48.88,
     0.11
    ],
    "centre": [
-    47.126,
+    47.156,
     0.774
    ],
    "size": 1.0,
@@ -6994,9 +7022,9 @@
    "knockout": true
   },
   {
-   "text": "+24V",
+   "text": "VIN",
    "at": [
-    68.37,
+    67.56,
     0.1
    ],
    "centre": [

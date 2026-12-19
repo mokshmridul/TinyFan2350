@@ -125,7 +125,11 @@ def make_pinout():
         "GP11, GP14 and GP15 are not connected",
     ]
     for index, content in enumerate(notes):
-        art.label(axes, 40, 1404 + index * 28, content, size=16, colour=NOTE)
+        art.label(axes, 40, 1392 + index * 27, content, size=16, colour=NOTE)
+    art.label(
+        axes, 40, 1392 + len(notes) * 27,
+        "Mounting holes: non-conductive washers (nylon or rubber) are mandatory", size=16, colour=RED,
+    )
 
     # Jumper legend, bottom right
     art.label(axes, 1440, 1262, "Jumpers", size=24)
@@ -141,10 +145,10 @@ def make_pinout():
         art.draw_header_cell(axes, volt, (0, row * CELL))
     art.draw_jumper_cap(axes, volt, (0, 0), (0, CELL), RED)
     art.label(axes, 1600, 1410, "VOLT  (right of each fan port)", size=17)
-    art.label(axes, 1600, 1438, "upper pair = VIN  (printed +24V)", size=15)
+    art.label(axes, 1600, 1438, "upper pair = VIN  (12V or 24V)", size=15)
     art.label(axes, 1600, 1464, "lower pair = 5V", size=15)
     art.label(axes, 1600, 1504, "LED ports: one VOLT jumper each,", size=14, colour=NOTE)
-    art.label(axes, 1600, 1528, "printed  +5V  V  +24V", size=14, colour=NOTE)
+    art.label(axes, 1600, 1528, "printed  +5V  V  VIN", size=14, colour=NOTE)
 
     art.save_sheet(figure, IMAGES / "TinyFan2350_Pinout.png")
 
@@ -216,7 +220,7 @@ def make_jumpers():
         art.draw_jumper_cap(axes, leds, *art.jumper_pads(reference, 1, 2), colour=RED)
     led_notes = [
         "The cap sits on the middle pin and on the",
-        "pin printed +5V or +24V.",
+        "pin printed +5V or VIN.",
         "+5V is at the top of the ARGB1 jumper and",
         "at the bottom of the fan jumpers:",
         "read the print, not the position.",
@@ -238,12 +242,12 @@ def make_jumpers():
          "  pin: tinyfan:FAN1_PWM", "  cycle_time: 0.01"],
     )
     option_card(
-        axes, 1296, 176, RED, False, 0, ("+24V", "+5V"), "VIN  =  12V or 24V",
-        ["The port is fed from the VIN input,", "so it gets whatever you connect", "there: 12V or 24V. The board", "prints it as +24V.",
+        axes, 1296, 176, RED, False, 0, ("VIN", "+5V"), "VIN  =  12V or 24V",
+        ["The port is fed from the VIN input,", "so it gets whatever you connect", "there: 12V or 24V.", "",
          "12V / 24V fans and LED strips"],
     )
     option_card(
-        axes, 1296, 526, RED, False, 1, ("+24V", "+5V"), "5V  =  5V input",
+        axes, 1296, 526, RED, False, 1, ("VIN", "+5V"), "5V  =  5V input",
         ["The port is fed from the 5V input.", "", "", "",
          "5V fans, WS2812B / SK6812 strips"],
     )
@@ -259,7 +263,7 @@ def make_jumpers():
         "A 3-pin fan: on 4P its RPM can be read, but it always runs at full speed. On 2P its speed can be set,",
         "but its tach wire has to stay out of the plug.",
         "Nothing can be switched without the 5V input: it feeds the drivers of the fan and LED outputs.",
-        "+24V on the board means VIN: the port gets 12V if that is what you feed into VIN.",
+        "VIN is whatever you feed into the VIN input: a port on VIN gets 12V if that input gets 12V.",
     ]
     for index, content in enumerate(warnings):
         art.label(axes, 620, 984 + index * 38, content, size=17.5)
@@ -334,7 +338,7 @@ def make_wiring():
     art.draw_board_piece(
         axes, power, region,
         [art.POWER_5V, art.POWER_VIN, art.MODULE_REFERENCE, "F1", "F2", "H1", "H3", "C1", "C2", "C3", "C4"],
-        skip=("P", "T", "G", "V", "FAN1", "TH1", "2P    4P", "+24V", "+5V", "GND"),
+        skip=("P", "T", "G", "V", "FAN1", "TH1", "2P    4P", "VIN", "+5V", "GND"),
     )
     supply = [
         (art.POWER_5V, 2, RED, "+5V", -1), (art.POWER_5V, 1, BLUE, "GND", 1),
@@ -376,9 +380,10 @@ def make_wiring():
         "3.  No fan on 2P has its tach wire in the plug.",
         "4.  Each input loaded to 3.75A at most with its 5A fuse (5 fans x 0.6A = 3A).",
         "5.  RP2350-Zero in its socket, USB-C pointing off the board edge.",
+        "6.  Non-conductive washers (nylon or rubber) at all four mounting holes.",
     ]
     for index, content in enumerate(checklist):
-        art.label(axes, 66, 1016 + index * 34, content, size=16)
+        art.label(axes, 66, 1014 + index * 30, content, size=16)
 
     art.rect(axes, 40, 1220, 850, 240, "#fff4f2", radius=14, line=1.8, edge=RED, z=1)
     art.label(axes, 66, 1260, "Fan plugs are wired differently from v1.3", size=24, colour=RED)

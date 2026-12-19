@@ -8,7 +8,6 @@ Scripts that regenerate the outputs after a change to the KiCad board. Nothing h
 |`dump_layout.py`|KiCad's Python|`layout.json`, the part positions used by the drawings|
 |`make_illustrations.py`|Python with matplotlib|pinout, jumper, wiring, flashing and menuconfig pictures in [Images](../Images)|
 |`dump_copper.py`|KiCad's Python|`copper.json` in [Simulation](../Simulation), the copper that `power_paths.py` there works on|
-|`make_rp2350_zero_model.py`|Python with CadQuery|the simplified RP2350-Zero 3D model in [KiCad](../KiCad)|
 |`check_mount_fit.py`|Python with CadQuery|nothing: prints the clearances between the board's 3D model and the [DIN rail mount](../Mount)|
 |`make_mount_pictures.py`|Python with CadQuery|the three pictures of the DIN rail mount in [Images](../Images)|
 |`board_for_pictures.py`|-|nothing on its own: gives the two picture scripts a copy of the board with a black solder mask|
@@ -34,6 +33,8 @@ python Tools\make_mount_pictures.py --clip din_clip_heat_insert.stl
   table does not know. That table is at the top of the script: the schematic names values, the table names the
   part that is ordered for each value, its LCSC number and whether it is a Basic part.
 - Parts marked *do not populate* in KiCad are left out of the BOM and the placement file.
+- The Gerber zip is plotted with the layers and options of the designer's own plot of the board, so both hold
+  the same shapes.
 - The board file sets no colours, so KiCad would draw it green. All pictures are made from temporary copies of
   the board that have a stackup with a black solder mask and white print added; for the picture of the top side
   without the RP2350-Zero the copy also has the module's 3D model taken out. The copies are written next to

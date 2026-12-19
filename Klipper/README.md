@@ -8,8 +8,9 @@
 6. [Pinout](#6-pinout)
 7. [Notes](#7-notes)
 
-This page is for board **v1.4**. The connectors are wired differently from v1.3, and so are several GPIOs:
-a plug or a config file made for v1.3 does not fit. The v1.3 pages are in
+This page is for board **v1.4**, in both of its layouts (release v1.4 and the final one, release v1.41): they
+have the same pins and plugs. The connectors are wired differently from v1.3, and so are several GPIOs: a plug
+or a config file made for v1.3 does not fit. The v1.3 pages are in
 [release v1.31](https://github.com/mokshmridul/TinyFan2350/tree/v1.31).
 
 ## 1. Flash the RP2350-Zero
@@ -98,8 +99,9 @@ Klipper is flashed directly with the BOOT button.
 
 ## 2. Set the jumpers
 
-Every fan has a MODE jumper under its connector (printed `2P  4P`) and a VOLT jumper beside it (printed `+24V  V  +5V`).
-Each of the three LED ports has a VOLT jumper (printed `+5V  V  +24V`). `+24V` on the board means the VIN input.
+Every fan has a MODE jumper under its connector (printed `2P  4P`) and a VOLT jumper beside it (printed `VIN  V  +5V`).
+Each of the three LED ports has a VOLT jumper (printed `+5V  V  VIN`). A board made from the first layout
+(release v1.4) prints `+24V` in place of `VIN`; it is the same pin.
 
 ![Jumpers](../Images/TinyFan2350_Jumpers.png)
 
@@ -109,7 +111,7 @@ Each of the three LED ports has a VOLT jumper (printed `+5V  V  +24V`). `+24V` o
 
 - **Power:** the RP2350-Zero runs from its USB-C cable. The **5V input is always needed**: it feeds the drivers of
   all fan and LED outputs, so without it no port can be switched. VIN (12V or 24V) is only needed for ports whose
-  VOLT jumper points to `+24V`. Neither input is protected against reversed polarity.
+  VOLT jumper points to `VIN`. Neither input is protected against reversed polarity.
 - **Fans:** every fan needs a **4-position JST-XH housing**: pin 1 V+, pin 2 GND, pin 3 TACH, pin 4 PWM. That is
   **not** the order of v1.3 or of a PC fan plug, where pin 1 is GND: a plug wired for v1.3 feeds the fan backwards.
   A 2-wire fan uses positions 1-2.
@@ -120,6 +122,8 @@ Each of the three LED ports has a VOLT jumper (printed `+5V  V  +24V`). `+24V` o
 - **LED strips:** ARGB1 and ARGB2 take addressable strips (pin 1 V+, pin 2 DATA, pin 3 GND). RGB takes a plain
   4-wire strip with a common plus (pin 1 V+, pin 2 B, pin 3 G, pin 4 R). Keep the data wire to the first LED short
   (about 1.5 m at most).
+- **Mounting:** non-conductive spacers are mandatory at all four mounting holes, such as nylon or rubber washers
+  under the screw heads. Metal there can short VIN to 5V. See [Mounting](../Production#mounting).
 - **Switch both supplies off and unplug USB** before you plug or unplug anything.
 
 ## 4. Klipper config
@@ -234,9 +238,9 @@ GP11, GP14 and GP15 are not connected; GP16 is the LED on the module.
 - **RP2350 A2 errata (E9):** early RP2350 chips (marked `A2`) have a GPIO input leakage bug. The fan and LED outputs
   have 4.7k pull-downs and the tacho inputs use pull-ups, so they are fine. Check that the thermistors read room
   temperature correctly; modules with `A4` chips are not affected.
-- **Fuses:** two soldered 1206 chip fuses, 5A in the parts list. That makes 3.75A the most an input should carry
-  continuously, see [Build it](../Production#limits-and-safety). The board's print allows 12A per input; its
-  copper does not.
+- **Current limits:** the board prints none and refers to the documentation: 1A per fan on VIN, 0.5A per fan on
+  5V, 3A per LED port, and 3.75A per input with the 5A fuses of the parts list. The table is in
+  [Build it](../Production#limits-and-safety).
 - **Green LEDs:** the LED beside a fan port is lit while that port's MOSFET is on. On 2P it follows the fan's
   speed. On 4P it is the other way round: dark at full speed, brightest when the fan is told to stop.
 - **LED ports:** 3A is the limit of one connector; all loads on an input together have to fit its fuse. 20 LEDs at

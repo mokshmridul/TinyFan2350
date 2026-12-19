@@ -49,6 +49,10 @@ STANDOFF_BASE_FLARE = 1.5       # 45 degree cone at the foot of each standoff
 INSERT_HOLE_DIAMETER = 4.2      # for M3 x D4.6 x L4.0 inserts; use 4.3 for 4.8 mm OD inserts
 INSERT_HOLE_DEPTH = 7.0         # the whole standoff: an M3x8 with a washer under its head still fits
 INSERT_LEAD_IN = 0.4            # chamfer at the hole mouth
+INSERT_RECESS_DIAMETER = 5.6    # pocket in the top of each standoff. The insert is pressed in until it is flush
+INSERT_RECESS_DEPTH = 0.4       # with the pocket's floor, so it stays below the PCB and only plastic touches the
+                                # board: next to FAN5 the board has +5V and ground copper where a flush insert
+                                # would press, with only solder mask in between. 0 = no pocket
 
 # DIN clip (measured from din_clip_heat_insert.stl)
 CLIP_LENGTH = 60.0              # across the rail (Y)
@@ -94,6 +98,7 @@ CLIP_SCREWS = [
 ]
 SPINE_TOP_Z = PLATE_THICKNESS + SPINE_HEIGHT
 STANDOFF_TOP_Z = PLATE_THICKNESS + STANDOFF_HEIGHT
+INSERT_SEAT_Z = STANDOFF_TOP_Z - INSERT_RECESS_DEPTH      # where the top of a pressed-in insert ends up
 SPINE_X_START = CLIP_CENTRE_X - SPINE_WIDTH / 2
 SPINE_X_END = CLIP_CENTRE_X + SPINE_WIDTH / 2
 SPINE_Y_START = CLIP_HOOK_END_Y - CLIP_LENGTH - SPINE_END_MARGIN
@@ -164,14 +169,18 @@ def build_mount():
     envelope = rounded_box(*TRAY, 0, STANDOFF_TOP_Z, TRAY_CORNER_RADIUS)
     mount = mount.intersect(envelope)
 
-    # Heat-set insert holes in the standoffs
+    # Heat-set insert holes in the standoffs, each under a shallow pocket that keeps the insert off the PCB
     for x, y in BOARD_HOLES:
         mount = mount.cut(
             cylinder(x, y, STANDOFF_TOP_Z - INSERT_HOLE_DEPTH, INSERT_HOLE_DIAMETER, INSERT_HOLE_DEPTH)
         )
+        if INSERT_RECESS_DEPTH > 0:
+            mount = mount.cut(
+                cylinder(x, y, INSERT_SEAT_Z, INSERT_RECESS_DIAMETER, INSERT_RECESS_DEPTH)
+            )
         mount = mount.cut(
             cone(
-                x, y, STANDOFF_TOP_Z - INSERT_LEAD_IN,
+                x, y, INSERT_SEAT_Z - INSERT_LEAD_IN,
                 INSERT_HOLE_DIAMETER, INSERT_HOLE_DIAMETER + 2 * INSERT_LEAD_IN, INSERT_LEAD_IN,
             )
         )
@@ -232,3 +241,5 @@ if __name__ == "__main__":
     print(f"clip screws at {CLIP_SCREWS}, rail centre at Y = {BOARD_WIDTH / 2:.1f}")
     wall = min(BOARD_HOLE_INSET + EDGE_MARGIN, STANDOFF_DIAMETER / 2) - INSERT_HOLE_DIAMETER / 2
     print(f"thinnest wall around an insert hole: {wall:.2f} mm")
+    rim = min(BOARD_HOLE_INSET + EDGE_MARGIN, STANDOFF_DIAMETER / 2) - INSERT_RECESS_DIAMETER / 2
+    print(f"rim the PCB rests on: {rim:.2f} mm wide, the inserts sit {INSERT_RECESS_DEPTH:.1f} mm below the PCB")
